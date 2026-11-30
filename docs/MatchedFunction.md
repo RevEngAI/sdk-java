@@ -12,6 +12,7 @@
 |**binaryName** | **String** | Binary name |  |
 |**confidence** | **Double** | Softmax-normalised confidence over the candidate pool |  |
 |**debug** | **Boolean** | Whether the candidate&#39;s name came from debug info |  |
+|**functionAddressSpace** | **String** | The candidate&#39;s address space. Absent for its binary&#39;s primary address space. |  [optional] |
 |**functionId** | **Long** | Candidate function ID |  |
 |**functionName** | **String** | Candidate function name |  |
 |**functionVaddr** | **Long** | Candidate&#39;s virtual address inside its binary |  |

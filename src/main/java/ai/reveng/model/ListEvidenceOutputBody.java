@@ -13,7 +13,7 @@
 package ai.reveng.model;
 
 import java.util.Objects;
-import ai.reveng.model.Function;
+import ai.reveng.model.EvidenceBody;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -48,42 +48,42 @@ import java.util.Set;
 import ai.reveng.invoker.JSON;
 
 /**
- * AnalysisFunctions
+ * ListEvidenceOutputBody
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class AnalysisFunctions {
-  public static final String SERIALIZED_NAME_FUNCTIONS = "functions";
-  @SerializedName(SERIALIZED_NAME_FUNCTIONS)
+public class ListEvidenceOutputBody {
+  public static final String SERIALIZED_NAME_RESULTS = "results";
+  @SerializedName(SERIALIZED_NAME_RESULTS)
   @javax.annotation.Nonnull
-  private List<Function> functions = new ArrayList<>();
+  private List<EvidenceBody> results = new ArrayList<>();
 
-  public AnalysisFunctions() {
+  public ListEvidenceOutputBody() {
   }
 
-  public AnalysisFunctions functions(@javax.annotation.Nonnull List<Function> functions) {
-    this.functions = functions;
+  public ListEvidenceOutputBody results(@javax.annotation.Nonnull List<EvidenceBody> results) {
+    this.results = results;
     return this;
   }
 
-  public AnalysisFunctions addFunctionsItem(Function functionsItem) {
-    if (this.functions == null) {
-      this.functions = new ArrayList<>();
+  public ListEvidenceOutputBody addResultsItem(EvidenceBody resultsItem) {
+    if (this.results == null) {
+      this.results = new ArrayList<>();
     }
-    this.functions.add(functionsItem);
+    this.results.add(resultsItem);
     return this;
   }
 
   /**
-   * The functions associated with the analysis
-   * @return functions
+   * Get results
+   * @return results
    */
   @javax.annotation.Nonnull
-  public List<Function> getFunctions() {
-    return functions;
+  public List<EvidenceBody> getResults() {
+    return results;
   }
 
-  public void setFunctions(@javax.annotation.Nonnull List<Function> functions) {
-    this.functions = functions;
+  public void setResults(@javax.annotation.Nonnull List<EvidenceBody> results) {
+    this.results = results;
   }
 
   /**
@@ -99,9 +99,9 @@ public class AnalysisFunctions {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the AnalysisFunctions instance itself
+   * @return the ListEvidenceOutputBody instance itself
    */
-  public AnalysisFunctions putAdditionalProperty(String key, Object value) {
+  public ListEvidenceOutputBody putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -140,21 +140,21 @@ public class AnalysisFunctions {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    AnalysisFunctions analysisFunctions = (AnalysisFunctions) o;
-    return Objects.equals(this.functions, analysisFunctions.functions)&&
-        Objects.equals(this.additionalProperties, analysisFunctions.additionalProperties);
+    ListEvidenceOutputBody listEvidenceOutputBody = (ListEvidenceOutputBody) o;
+    return Objects.equals(this.results, listEvidenceOutputBody.results)&&
+        Objects.equals(this.additionalProperties, listEvidenceOutputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(functions, additionalProperties);
+    return Objects.hash(results, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class AnalysisFunctions {\n");
-    sb.append("    functions: ").append(toIndentedString(functions)).append("\n");
+    sb.append("class ListEvidenceOutputBody {\n");
+    sb.append("    results: ").append(toIndentedString(results)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -174,41 +174,37 @@ public class AnalysisFunctions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("functions"));
+    openapiFields = new HashSet<String>(Arrays.asList("results"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("functions"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("results"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to AnalysisFunctions
+   * @throws IOException if the JSON Element is invalid with respect to ListEvidenceOutputBody
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!AnalysisFunctions.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in AnalysisFunctions is not found in the empty JSON string", AnalysisFunctions.openapiRequiredFields.toString()));
+        if (!ListEvidenceOutputBody.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in ListEvidenceOutputBody is not found in the empty JSON string", ListEvidenceOutputBody.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : AnalysisFunctions.openapiRequiredFields) {
+      for (String requiredField : ListEvidenceOutputBody.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (jsonObj.get("functions") != null) {
-        if (!jsonObj.get("functions").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `functions` to be an array in the JSON string but got `%s`", jsonObj.get("functions").toString()));
-        }
-        JsonArray jsonArrayfunctions = jsonObj.getAsJsonArray("functions");
-        // validate the required field `functions` (array)
-        for (int i = 0; i < jsonArrayfunctions.size(); i++) {
-          Function.validateJsonElement(jsonArrayfunctions.get(i));
-        }
+      // ensure the required json array is present
+      if (jsonObj.get("results") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("results").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `results` to be an array in the JSON string but got `%s`", jsonObj.get("results").toString()));
       }
   }
 
@@ -216,16 +212,16 @@ public class AnalysisFunctions {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!AnalysisFunctions.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'AnalysisFunctions' and its subtypes
+       if (!ListEvidenceOutputBody.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'ListEvidenceOutputBody' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<AnalysisFunctions> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(AnalysisFunctions.class));
+       final TypeAdapter<ListEvidenceOutputBody> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(ListEvidenceOutputBody.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<AnalysisFunctions>() {
+       return (TypeAdapter<T>) new TypeAdapter<ListEvidenceOutputBody>() {
            @Override
-           public void write(JsonWriter out, AnalysisFunctions value) throws IOException {
+           public void write(JsonWriter out, ListEvidenceOutputBody value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              obj.remove("additionalProperties");
              // serialize additional properties
@@ -253,12 +249,12 @@ public class AnalysisFunctions {
            }
 
            @Override
-           public AnalysisFunctions read(JsonReader in) throws IOException {
+           public ListEvidenceOutputBody read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             AnalysisFunctions instance = thisAdapter.fromJsonTree(jsonObj);
+             ListEvidenceOutputBody instance = thisAdapter.fromJsonTree(jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type
@@ -285,18 +281,18 @@ public class AnalysisFunctions {
   }
 
   /**
-   * Create an instance of AnalysisFunctions given an JSON string
+   * Create an instance of ListEvidenceOutputBody given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of AnalysisFunctions
-   * @throws IOException if the JSON string is invalid with respect to AnalysisFunctions
+   * @return An instance of ListEvidenceOutputBody
+   * @throws IOException if the JSON string is invalid with respect to ListEvidenceOutputBody
    */
-  public static AnalysisFunctions fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, AnalysisFunctions.class);
+  public static ListEvidenceOutputBody fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, ListEvidenceOutputBody.class);
   }
 
   /**
-   * Convert an instance of AnalysisFunctions to an JSON string
+   * Convert an instance of ListEvidenceOutputBody to an JSON string
    *
    * @return JSON string
    */

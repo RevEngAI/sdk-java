@@ -147,7 +147,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **0** | Error |  -  |
+| **500** | Internal Server Error |  -  |
 
 <a id="v3GetModels"></a>
 # **v3GetModels**

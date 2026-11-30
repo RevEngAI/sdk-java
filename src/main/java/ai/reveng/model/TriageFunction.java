@@ -58,6 +58,11 @@ public class TriageFunction {
   @javax.annotation.Nonnull
   private Long address;
 
+  public static final String SERIALIZED_NAME_ADDRESS_SPACE = "address_space";
+  @SerializedName(SERIALIZED_NAME_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String addressSpace;
+
   public static final String SERIALIZED_NAME_CAPABILITIES = "capabilities";
   @SerializedName(SERIALIZED_NAME_CAPABILITIES)
   @javax.annotation.Nullable
@@ -102,6 +107,25 @@ public class TriageFunction {
 
   public void setAddress(@javax.annotation.Nonnull Long address) {
     this.address = address;
+  }
+
+
+  public TriageFunction addressSpace(@javax.annotation.Nullable String addressSpace) {
+    this.addressSpace = addressSpace;
+    return this;
+  }
+
+  /**
+   * The function&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return addressSpace
+   */
+  @javax.annotation.Nullable
+  public String getAddressSpace() {
+    return addressSpace;
+  }
+
+  public void setAddressSpace(@javax.annotation.Nullable String addressSpace) {
+    this.addressSpace = addressSpace;
   }
 
 
@@ -271,6 +295,7 @@ public class TriageFunction {
     }
     TriageFunction triageFunction = (TriageFunction) o;
     return Objects.equals(this.address, triageFunction.address) &&
+        Objects.equals(this.addressSpace, triageFunction.addressSpace) &&
         Objects.equals(this.capabilities, triageFunction.capabilities) &&
         Objects.equals(this.capabilityImplementations, triageFunction.capabilityImplementations) &&
         Objects.equals(this.id, triageFunction.id) &&
@@ -285,7 +310,7 @@ public class TriageFunction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(address, capabilities, capabilityImplementations, id, score, summary, additionalProperties);
+    return Objects.hash(address, addressSpace, capabilities, capabilityImplementations, id, score, summary, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -300,6 +325,7 @@ public class TriageFunction {
     StringBuilder sb = new StringBuilder();
     sb.append("class TriageFunction {\n");
     sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append("    addressSpace: ").append(toIndentedString(addressSpace)).append("\n");
     sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     sb.append("    capabilityImplementations: ").append(toIndentedString(capabilityImplementations)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
@@ -324,7 +350,7 @@ public class TriageFunction {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("address", "capabilities", "capability_implementations", "id", "score", "summary"));
+    openapiFields = new HashSet<String>(Arrays.asList("address", "address_space", "capabilities", "capability_implementations", "id", "score", "summary"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("address", "capabilities", "id", "score", "summary"));
@@ -350,6 +376,9 @@ public class TriageFunction {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("address_space") != null && !jsonObj.get("address_space").isJsonNull()) && !jsonObj.get("address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("address_space").toString()));
+      }
       // ensure the required json array is present
       if (jsonObj.get("capabilities") == null) {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");

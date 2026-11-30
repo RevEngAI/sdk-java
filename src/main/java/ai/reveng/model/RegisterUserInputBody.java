@@ -13,6 +13,7 @@
 package ai.reveng.model;
 
 import java.util.Objects;
+import ai.reveng.model.RegistrationProfile;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -78,6 +79,11 @@ public class RegisterUserInputBody {
   @SerializedName(SERIALIZED_NAME_PASSWORD)
   @javax.annotation.Nonnull
   private String password;
+
+  public static final String SERIALIZED_NAME_PROFILE = "profile";
+  @SerializedName(SERIALIZED_NAME_PROFILE)
+  @javax.annotation.Nullable
+  private RegistrationProfile profile;
 
   public static final String SERIALIZED_NAME_USERNAME = "username";
   @SerializedName(SERIALIZED_NAME_USERNAME)
@@ -201,6 +207,25 @@ public class RegisterUserInputBody {
   }
 
 
+  public RegisterUserInputBody profile(@javax.annotation.Nullable RegistrationProfile profile) {
+    this.profile = profile;
+    return this;
+  }
+
+  /**
+   * Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured.
+   * @return profile
+   */
+  @javax.annotation.Nullable
+  public RegistrationProfile getProfile() {
+    return profile;
+  }
+
+  public void setProfile(@javax.annotation.Nullable RegistrationProfile profile) {
+    this.profile = profile;
+  }
+
+
   public RegisterUserInputBody username(@javax.annotation.Nonnull String username) {
     this.username = username;
     return this;
@@ -280,13 +305,14 @@ public class RegisterUserInputBody {
         Objects.equals(this.inviteCode, registerUserInputBody.inviteCode) &&
         Objects.equals(this.lastName, registerUserInputBody.lastName) &&
         Objects.equals(this.password, registerUserInputBody.password) &&
+        Objects.equals(this.profile, registerUserInputBody.profile) &&
         Objects.equals(this.username, registerUserInputBody.username)&&
         Objects.equals(this.additionalProperties, registerUserInputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(captchaToken, email, firstName, inviteCode, lastName, password, username, additionalProperties);
+    return Objects.hash(captchaToken, email, firstName, inviteCode, lastName, password, profile, username, additionalProperties);
   }
 
   @Override
@@ -299,6 +325,7 @@ public class RegisterUserInputBody {
     sb.append("    inviteCode: ").append(toIndentedString(inviteCode)).append("\n");
     sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
+    sb.append("    profile: ").append(toIndentedString(profile)).append("\n");
     sb.append("    username: ").append(toIndentedString(username)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -319,7 +346,7 @@ public class RegisterUserInputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("captcha_token", "email", "first_name", "invite_code", "last_name", "password", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("captcha_token", "email", "first_name", "invite_code", "last_name", "password", "profile", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("email", "first_name", "last_name", "password", "username"));

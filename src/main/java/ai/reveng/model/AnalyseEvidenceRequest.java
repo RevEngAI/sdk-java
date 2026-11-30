@@ -13,13 +13,16 @@
 package ai.reveng.model;
 
 import java.util.Objects;
+import ai.reveng.model.AnalyseEvidenceOperation;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -45,154 +48,122 @@ import java.util.Set;
 import ai.reveng.invoker.JSON;
 
 /**
- * Function
+ * AnalyseEvidenceRequest
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class Function {
-  public static final String SERIALIZED_NAME_FUNCTION_ID = "function_id";
-  @SerializedName(SERIALIZED_NAME_FUNCTION_ID)
-  @javax.annotation.Nonnull
-  private Long functionId;
+public class AnalyseEvidenceRequest {
+  /**
+   * Visibility of the new analysis. Defaults to TEAM for an investigation shared with a team, and to PRIVATE otherwise.
+   */
+  @JsonAdapter(AnalysisScopeEnum.Adapter.class)
+  public enum AnalysisScopeEnum {
+    PRIVATE("PRIVATE"),
+    
+    PUBLIC("PUBLIC"),
+    
+    TEAM("TEAM"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
-  public static final String SERIALIZED_NAME_FUNCTION_NAME = "function_name";
-  @SerializedName(SERIALIZED_NAME_FUNCTION_NAME)
-  @javax.annotation.Nonnull
-  private String functionName;
+    private String value;
 
-  public static final String SERIALIZED_NAME_FUNCTION_MANGLED_NAME = "function_mangled_name";
-  @SerializedName(SERIALIZED_NAME_FUNCTION_MANGLED_NAME)
-  @javax.annotation.Nonnull
-  private String functionMangledName;
+    AnalysisScopeEnum(String value) {
+      this.value = value;
+    }
 
-  public static final String SERIALIZED_NAME_FUNCTION_VADDR = "function_vaddr";
-  @SerializedName(SERIALIZED_NAME_FUNCTION_VADDR)
-  @javax.annotation.Nonnull
-  private Long functionVaddr;
+    public String getValue() {
+      return value;
+    }
 
-  public static final String SERIALIZED_NAME_FUNCTION_SIZE = "function_size";
-  @SerializedName(SERIALIZED_NAME_FUNCTION_SIZE)
-  @javax.annotation.Nonnull
-  private Integer functionSize;
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
 
-  public static final String SERIALIZED_NAME_DEBUG = "debug";
-  @SerializedName(SERIALIZED_NAME_DEBUG)
-  @javax.annotation.Nonnull
-  private Boolean debug;
+    public static AnalysisScopeEnum fromValue(String value) {
+      for (AnalysisScopeEnum b : AnalysisScopeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
 
-  public Function() {
+    public static class Adapter extends TypeAdapter<AnalysisScopeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final AnalysisScopeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public AnalysisScopeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return AnalysisScopeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      AnalysisScopeEnum.fromValue(value);
+    }
   }
 
-  public Function functionId(@javax.annotation.Nonnull Long functionId) {
-    this.functionId = functionId;
+  public static final String SERIALIZED_NAME_ANALYSIS_SCOPE = "analysis_scope";
+  @SerializedName(SERIALIZED_NAME_ANALYSIS_SCOPE)
+  @javax.annotation.Nullable
+  private AnalysisScopeEnum analysisScope;
+
+  public static final String SERIALIZED_NAME_OPERATIONS = "operations";
+  @SerializedName(SERIALIZED_NAME_OPERATIONS)
+  @javax.annotation.Nonnull
+  private List<AnalyseEvidenceOperation> operations = new ArrayList<>();
+
+  public AnalyseEvidenceRequest() {
+  }
+
+  public AnalyseEvidenceRequest analysisScope(@javax.annotation.Nullable AnalysisScopeEnum analysisScope) {
+    this.analysisScope = analysisScope;
     return this;
   }
 
   /**
-   * Function id
-   * @return functionId
+   * Visibility of the new analysis. Defaults to TEAM for an investigation shared with a team, and to PRIVATE otherwise.
+   * @return analysisScope
    */
-  @javax.annotation.Nonnull
-  public Long getFunctionId() {
-    return functionId;
+  @javax.annotation.Nullable
+  public AnalysisScopeEnum getAnalysisScope() {
+    return analysisScope;
   }
 
-  public void setFunctionId(@javax.annotation.Nonnull Long functionId) {
-    this.functionId = functionId;
+  public void setAnalysisScope(@javax.annotation.Nullable AnalysisScopeEnum analysisScope) {
+    this.analysisScope = analysisScope;
   }
 
 
-  public Function functionName(@javax.annotation.Nonnull String functionName) {
-    this.functionName = functionName;
+  public AnalyseEvidenceRequest operations(@javax.annotation.Nonnull List<AnalyseEvidenceOperation> operations) {
+    this.operations = operations;
+    return this;
+  }
+
+  public AnalyseEvidenceRequest addOperationsItem(AnalyseEvidenceOperation operationsItem) {
+    if (this.operations == null) {
+      this.operations = new ArrayList<>();
+    }
+    this.operations.add(operationsItem);
     return this;
   }
 
   /**
-   * Demangled name of the function
-   * @return functionName
+   * Operations to run on the file. Leave out static-analysis to only run it in the sandbox. The server always adds an unpack attempt. Each operation&#39;s prerequisites must also be requested.
+   * @return operations
    */
   @javax.annotation.Nonnull
-  public String getFunctionName() {
-    return functionName;
+  public List<AnalyseEvidenceOperation> getOperations() {
+    return operations;
   }
 
-  public void setFunctionName(@javax.annotation.Nonnull String functionName) {
-    this.functionName = functionName;
-  }
-
-
-  public Function functionMangledName(@javax.annotation.Nonnull String functionMangledName) {
-    this.functionMangledName = functionMangledName;
-    return this;
-  }
-
-  /**
-   * Mangled name of the function
-   * @return functionMangledName
-   */
-  @javax.annotation.Nonnull
-  public String getFunctionMangledName() {
-    return functionMangledName;
-  }
-
-  public void setFunctionMangledName(@javax.annotation.Nonnull String functionMangledName) {
-    this.functionMangledName = functionMangledName;
-  }
-
-
-  public Function functionVaddr(@javax.annotation.Nonnull Long functionVaddr) {
-    this.functionVaddr = functionVaddr;
-    return this;
-  }
-
-  /**
-   * Function virtual address
-   * @return functionVaddr
-   */
-  @javax.annotation.Nonnull
-  public Long getFunctionVaddr() {
-    return functionVaddr;
-  }
-
-  public void setFunctionVaddr(@javax.annotation.Nonnull Long functionVaddr) {
-    this.functionVaddr = functionVaddr;
-  }
-
-
-  public Function functionSize(@javax.annotation.Nonnull Integer functionSize) {
-    this.functionSize = functionSize;
-    return this;
-  }
-
-  /**
-   * Function size
-   * @return functionSize
-   */
-  @javax.annotation.Nonnull
-  public Integer getFunctionSize() {
-    return functionSize;
-  }
-
-  public void setFunctionSize(@javax.annotation.Nonnull Integer functionSize) {
-    this.functionSize = functionSize;
-  }
-
-
-  public Function debug(@javax.annotation.Nonnull Boolean debug) {
-    this.debug = debug;
-    return this;
-  }
-
-  /**
-   * Whether the function is debug
-   * @return debug
-   */
-  @javax.annotation.Nonnull
-  public Boolean getDebug() {
-    return debug;
-  }
-
-  public void setDebug(@javax.annotation.Nonnull Boolean debug) {
-    this.debug = debug;
+  public void setOperations(@javax.annotation.Nonnull List<AnalyseEvidenceOperation> operations) {
+    this.operations = operations;
   }
 
   /**
@@ -208,9 +179,9 @@ public class Function {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the Function instance itself
+   * @return the AnalyseEvidenceRequest instance itself
    */
-  public Function putAdditionalProperty(String key, Object value) {
+  public AnalyseEvidenceRequest putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -249,31 +220,23 @@ public class Function {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    Function function = (Function) o;
-    return Objects.equals(this.functionId, function.functionId) &&
-        Objects.equals(this.functionName, function.functionName) &&
-        Objects.equals(this.functionMangledName, function.functionMangledName) &&
-        Objects.equals(this.functionVaddr, function.functionVaddr) &&
-        Objects.equals(this.functionSize, function.functionSize) &&
-        Objects.equals(this.debug, function.debug)&&
-        Objects.equals(this.additionalProperties, function.additionalProperties);
+    AnalyseEvidenceRequest analyseEvidenceRequest = (AnalyseEvidenceRequest) o;
+    return Objects.equals(this.analysisScope, analyseEvidenceRequest.analysisScope) &&
+        Objects.equals(this.operations, analyseEvidenceRequest.operations)&&
+        Objects.equals(this.additionalProperties, analyseEvidenceRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(functionId, functionName, functionMangledName, functionVaddr, functionSize, debug, additionalProperties);
+    return Objects.hash(analysisScope, operations, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class Function {\n");
-    sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
-    sb.append("    functionName: ").append(toIndentedString(functionName)).append("\n");
-    sb.append("    functionMangledName: ").append(toIndentedString(functionMangledName)).append("\n");
-    sb.append("    functionVaddr: ").append(toIndentedString(functionVaddr)).append("\n");
-    sb.append("    functionSize: ").append(toIndentedString(functionSize)).append("\n");
-    sb.append("    debug: ").append(toIndentedString(debug)).append("\n");
+    sb.append("class AnalyseEvidenceRequest {\n");
+    sb.append("    analysisScope: ").append(toIndentedString(analysisScope)).append("\n");
+    sb.append("    operations: ").append(toIndentedString(operations)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -293,37 +256,44 @@ public class Function {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("function_id", "function_name", "function_mangled_name", "function_vaddr", "function_size", "debug"));
+    openapiFields = new HashSet<String>(Arrays.asList("analysis_scope", "operations"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("function_id", "function_name", "function_mangled_name", "function_vaddr", "function_size", "debug"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("operations"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to Function
+   * @throws IOException if the JSON Element is invalid with respect to AnalyseEvidenceRequest
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!Function.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Function is not found in the empty JSON string", Function.openapiRequiredFields.toString()));
+        if (!AnalyseEvidenceRequest.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in AnalyseEvidenceRequest is not found in the empty JSON string", AnalyseEvidenceRequest.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Function.openapiRequiredFields) {
+      for (String requiredField : AnalyseEvidenceRequest.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("function_name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_name").toString()));
+      if ((jsonObj.get("analysis_scope") != null && !jsonObj.get("analysis_scope").isJsonNull()) && !jsonObj.get("analysis_scope").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `analysis_scope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("analysis_scope").toString()));
       }
-      if (!jsonObj.get("function_mangled_name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_mangled_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_mangled_name").toString()));
+      // validate the optional field `analysis_scope`
+      if (jsonObj.get("analysis_scope") != null && !jsonObj.get("analysis_scope").isJsonNull()) {
+        AnalysisScopeEnum.validateJsonElement(jsonObj.get("analysis_scope"));
+      }
+      // ensure the required json array is present
+      if (jsonObj.get("operations") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("operations").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `operations` to be an array in the JSON string but got `%s`", jsonObj.get("operations").toString()));
       }
   }
 
@@ -331,16 +301,16 @@ public class Function {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Function.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'Function' and its subtypes
+       if (!AnalyseEvidenceRequest.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'AnalyseEvidenceRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<Function> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(Function.class));
+       final TypeAdapter<AnalyseEvidenceRequest> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(AnalyseEvidenceRequest.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<Function>() {
+       return (TypeAdapter<T>) new TypeAdapter<AnalyseEvidenceRequest>() {
            @Override
-           public void write(JsonWriter out, Function value) throws IOException {
+           public void write(JsonWriter out, AnalyseEvidenceRequest value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              obj.remove("additionalProperties");
              // serialize additional properties
@@ -368,12 +338,12 @@ public class Function {
            }
 
            @Override
-           public Function read(JsonReader in) throws IOException {
+           public AnalyseEvidenceRequest read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             Function instance = thisAdapter.fromJsonTree(jsonObj);
+             AnalyseEvidenceRequest instance = thisAdapter.fromJsonTree(jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type
@@ -400,18 +370,18 @@ public class Function {
   }
 
   /**
-   * Create an instance of Function given an JSON string
+   * Create an instance of AnalyseEvidenceRequest given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of Function
-   * @throws IOException if the JSON string is invalid with respect to Function
+   * @return An instance of AnalyseEvidenceRequest
+   * @throws IOException if the JSON string is invalid with respect to AnalyseEvidenceRequest
    */
-  public static Function fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, Function.class);
+  public static AnalyseEvidenceRequest fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, AnalyseEvidenceRequest.class);
   }
 
   /**
-   * Convert an instance of Function to an JSON string
+   * Convert an instance of AnalyseEvidenceRequest to an JSON string
    *
    * @return JSON string
    */

@@ -13,6 +13,7 @@
 package ai.reveng.model;
 
 import java.util.Objects;
+import ai.reveng.model.TraceTruncationResult;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -53,6 +54,69 @@ public class DecompilationData {
   @SerializedName(SERIALIZED_NAME_DECOMPILATION)
   @javax.annotation.Nullable
   private String decompilation;
+
+  /**
+   * What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model&#39;s output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model&#39;s place. Absent until a run has succeeded.
+   */
+  @JsonAdapter(SourceEnum.Adapter.class)
+  public enum SourceEnum {
+    MODEL("model"),
+    
+    LLM_FALLBACK("llm_fallback"),
+    
+    MODEL_REPAIRED_BY_LLM("model_repaired_by_llm"),
+    
+    LLM_REPAIRED("llm_repaired"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    SourceEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SourceEnum fromValue(String value) {
+      for (SourceEnum b : SourceEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<SourceEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SourceEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SourceEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SourceEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SourceEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SOURCE = "source";
+  @SerializedName(SERIALIZED_NAME_SOURCE)
+  @javax.annotation.Nullable
+  private SourceEnum source;
 
   /**
    * Task status
@@ -119,6 +183,11 @@ public class DecompilationData {
   @javax.annotation.Nonnull
   private StatusEnum status;
 
+  public static final String SERIALIZED_NAME_TRUNCATION = "truncation";
+  @SerializedName(SERIALIZED_NAME_TRUNCATION)
+  @javax.annotation.Nullable
+  private TraceTruncationResult truncation;
+
   public DecompilationData() {
   }
 
@@ -141,6 +210,25 @@ public class DecompilationData {
   }
 
 
+  public DecompilationData source(@javax.annotation.Nullable SourceEnum source) {
+    this.source = source;
+    return this;
+  }
+
+  /**
+   * What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model&#39;s output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model&#39;s place. Absent until a run has succeeded.
+   * @return source
+   */
+  @javax.annotation.Nullable
+  public SourceEnum getSource() {
+    return source;
+  }
+
+  public void setSource(@javax.annotation.Nullable SourceEnum source) {
+    this.source = source;
+  }
+
+
   public DecompilationData status(@javax.annotation.Nonnull StatusEnum status) {
     this.status = status;
     return this;
@@ -157,6 +245,25 @@ public class DecompilationData {
 
   public void setStatus(@javax.annotation.Nonnull StatusEnum status) {
     this.status = status;
+  }
+
+
+  public DecompilationData truncation(@javax.annotation.Nullable TraceTruncationResult truncation) {
+    this.truncation = truncation;
+    return this;
+  }
+
+  /**
+   * Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.
+   * @return truncation
+   */
+  @javax.annotation.Nullable
+  public TraceTruncationResult getTruncation() {
+    return truncation;
+  }
+
+  public void setTruncation(@javax.annotation.Nullable TraceTruncationResult truncation) {
+    this.truncation = truncation;
   }
 
   /**
@@ -215,13 +322,15 @@ public class DecompilationData {
     }
     DecompilationData decompilationData = (DecompilationData) o;
     return Objects.equals(this.decompilation, decompilationData.decompilation) &&
-        Objects.equals(this.status, decompilationData.status)&&
+        Objects.equals(this.source, decompilationData.source) &&
+        Objects.equals(this.status, decompilationData.status) &&
+        Objects.equals(this.truncation, decompilationData.truncation)&&
         Objects.equals(this.additionalProperties, decompilationData.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(decompilation, status, additionalProperties);
+    return Objects.hash(decompilation, source, status, truncation, additionalProperties);
   }
 
   @Override
@@ -229,7 +338,9 @@ public class DecompilationData {
     StringBuilder sb = new StringBuilder();
     sb.append("class DecompilationData {\n");
     sb.append("    decompilation: ").append(toIndentedString(decompilation)).append("\n");
+    sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    truncation: ").append(toIndentedString(truncation)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -249,7 +360,7 @@ public class DecompilationData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("decompilation", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("decompilation", "source", "status", "truncation"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("status"));
@@ -277,6 +388,13 @@ public class DecompilationData {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("decompilation") != null && !jsonObj.get("decompilation").isJsonNull()) && !jsonObj.get("decompilation").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `decompilation` to be a primitive type in the JSON string but got `%s`", jsonObj.get("decompilation").toString()));
+      }
+      if ((jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) && !jsonObj.get("source").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("source").toString()));
+      }
+      // validate the optional field `source`
+      if (jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) {
+        SourceEnum.validateJsonElement(jsonObj.get("source"));
       }
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));

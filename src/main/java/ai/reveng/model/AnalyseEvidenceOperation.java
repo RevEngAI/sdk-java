@@ -13,6 +13,7 @@
 package ai.reveng.model;
 
 import java.util.Objects;
+import ai.reveng.model.EvidenceSandboxConfig;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -45,87 +46,140 @@ import java.util.Set;
 import ai.reveng.invoker.JSON;
 
 /**
- * Created
+ * AnalyseEvidenceOperation
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class Created {
-  public static final String SERIALIZED_NAME_ANALYSIS_ID = "analysis_id";
-  @SerializedName(SERIALIZED_NAME_ANALYSIS_ID)
-  @javax.annotation.Nonnull
-  private Integer analysisId;
+public class AnalyseEvidenceOperation {
+  public static final String SERIALIZED_NAME_CONFIG = "config";
+  @SerializedName(SERIALIZED_NAME_CONFIG)
+  @javax.annotation.Nullable
+  private EvidenceSandboxConfig config;
 
-  public static final String SERIALIZED_NAME_BINARY_ID = "binary_id";
-  @SerializedName(SERIALIZED_NAME_BINARY_ID)
-  @javax.annotation.Nonnull
-  private Integer binaryId;
+  /**
+   * Gets or Sets operation
+   */
+  @JsonAdapter(OperationEnum.Adapter.class)
+  public enum OperationEnum {
+    STATIC_ANALYSIS("static-analysis"),
+    
+    DYNAMIC_EXECUTION("dynamic-execution"),
+    
+    THIRD_PARTY_SCRAPE("third-party-scrape"),
+    
+    TRIAGE("triage"),
+    
+    CAPABILITIES("capabilities"),
+    
+    REPORT_ANALYSIS("report-analysis"),
+    
+    REMEDIATION("remediation"),
+    
+    PROTOCOLS("protocols"),
+    
+    SECRETS("secrets"),
+    
+    CRYPTOGRAPHY("cryptography"),
+    
+    RENAME_UNNAMED_FUNCTIONS("rename-unnamed-functions"),
+    
+    SECURITY_SCAN("security-scan"),
+    
+    CRYPTO_SCAN("crypto-scan"),
+    
+    NETWORKING_SCAN("networking-scan"),
+    
+    FILESYSTEM_SCAN("filesystem-scan"),
+    
+    EXECUTION_SCAN("execution-scan"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
-  public static final String SERIALIZED_NAME_REFERENCE = "reference";
-  @Deprecated
-  @SerializedName(SERIALIZED_NAME_REFERENCE)
-  @javax.annotation.Nonnull
-  private String reference;
+    private String value;
 
-  public Created() {
+    OperationEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static OperationEnum fromValue(String value) {
+      for (OperationEnum b : OperationEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<OperationEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final OperationEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public OperationEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return OperationEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OperationEnum.fromValue(value);
+    }
   }
 
-  public Created analysisId(@javax.annotation.Nonnull Integer analysisId) {
-    this.analysisId = analysisId;
+  public static final String SERIALIZED_NAME_OPERATION = "operation";
+  @SerializedName(SERIALIZED_NAME_OPERATION)
+  @javax.annotation.Nonnull
+  private OperationEnum operation;
+
+  public AnalyseEvidenceOperation() {
+  }
+
+  public AnalyseEvidenceOperation config(@javax.annotation.Nullable EvidenceSandboxConfig config) {
+    this.config = config;
     return this;
   }
 
   /**
-   * The ID corresponding to the newly created analysis
-   * @return analysisId
+   * How to run the file in the sandbox. Only accepted on dynamic-execution.
+   * @return config
    */
-  @javax.annotation.Nonnull
-  public Integer getAnalysisId() {
-    return analysisId;
+  @javax.annotation.Nullable
+  public EvidenceSandboxConfig getConfig() {
+    return config;
   }
 
-  public void setAnalysisId(@javax.annotation.Nonnull Integer analysisId) {
-    this.analysisId = analysisId;
+  public void setConfig(@javax.annotation.Nullable EvidenceSandboxConfig config) {
+    this.config = config;
   }
 
 
-  public Created binaryId(@javax.annotation.Nonnull Integer binaryId) {
-    this.binaryId = binaryId;
+  public AnalyseEvidenceOperation operation(@javax.annotation.Nonnull OperationEnum operation) {
+    this.operation = operation;
     return this;
   }
 
   /**
-   * The ID corresponding to the binary that was created
-   * @return binaryId
+   * Get operation
+   * @return operation
    */
   @javax.annotation.Nonnull
-  public Integer getBinaryId() {
-    return binaryId;
+  public OperationEnum getOperation() {
+    return operation;
   }
 
-  public void setBinaryId(@javax.annotation.Nonnull Integer binaryId) {
-    this.binaryId = binaryId;
-  }
-
-
-  @Deprecated
-  public Created reference(@javax.annotation.Nonnull String reference) {
-    this.reference = reference;
-    return this;
-  }
-
-  /**
-   * Deprecated will always be empty string
-   * @return reference
-   * @deprecated
-   */
-  @Deprecated
-  @javax.annotation.Nonnull
-  public String getReference() {
-    return reference;
-  }
-
-  @Deprecated
-  public void setReference(@javax.annotation.Nonnull String reference) {
-    this.reference = reference;
+  public void setOperation(@javax.annotation.Nonnull OperationEnum operation) {
+    this.operation = operation;
   }
 
   /**
@@ -141,9 +195,9 @@ public class Created {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the Created instance itself
+   * @return the AnalyseEvidenceOperation instance itself
    */
-  public Created putAdditionalProperty(String key, Object value) {
+  public AnalyseEvidenceOperation putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -182,25 +236,23 @@ public class Created {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    Created created = (Created) o;
-    return Objects.equals(this.analysisId, created.analysisId) &&
-        Objects.equals(this.binaryId, created.binaryId) &&
-        Objects.equals(this.reference, created.reference)&&
-        Objects.equals(this.additionalProperties, created.additionalProperties);
+    AnalyseEvidenceOperation analyseEvidenceOperation = (AnalyseEvidenceOperation) o;
+    return Objects.equals(this.config, analyseEvidenceOperation.config) &&
+        Objects.equals(this.operation, analyseEvidenceOperation.operation)&&
+        Objects.equals(this.additionalProperties, analyseEvidenceOperation.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(analysisId, binaryId, reference, additionalProperties);
+    return Objects.hash(config, operation, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class Created {\n");
-    sb.append("    analysisId: ").append(toIndentedString(analysisId)).append("\n");
-    sb.append("    binaryId: ").append(toIndentedString(binaryId)).append("\n");
-    sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
+    sb.append("class AnalyseEvidenceOperation {\n");
+    sb.append("    config: ").append(toIndentedString(config)).append("\n");
+    sb.append("    operation: ").append(toIndentedString(operation)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -220,51 +272,53 @@ public class Created {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("analysis_id", "binary_id", "reference"));
+    openapiFields = new HashSet<String>(Arrays.asList("config", "operation"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("analysis_id", "binary_id", "reference"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("operation"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to Created
+   * @throws IOException if the JSON Element is invalid with respect to AnalyseEvidenceOperation
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!Created.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Created is not found in the empty JSON string", Created.openapiRequiredFields.toString()));
+        if (!AnalyseEvidenceOperation.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in AnalyseEvidenceOperation is not found in the empty JSON string", AnalyseEvidenceOperation.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Created.openapiRequiredFields) {
+      for (String requiredField : AnalyseEvidenceOperation.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("reference").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reference").toString()));
+      if (!jsonObj.get("operation").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `operation` to be a primitive type in the JSON string but got `%s`", jsonObj.get("operation").toString()));
       }
+      // validate the required field `operation`
+      OperationEnum.validateJsonElement(jsonObj.get("operation"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Created.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'Created' and its subtypes
+       if (!AnalyseEvidenceOperation.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'AnalyseEvidenceOperation' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<Created> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(Created.class));
+       final TypeAdapter<AnalyseEvidenceOperation> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(AnalyseEvidenceOperation.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<Created>() {
+       return (TypeAdapter<T>) new TypeAdapter<AnalyseEvidenceOperation>() {
            @Override
-           public void write(JsonWriter out, Created value) throws IOException {
+           public void write(JsonWriter out, AnalyseEvidenceOperation value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              obj.remove("additionalProperties");
              // serialize additional properties
@@ -292,12 +346,12 @@ public class Created {
            }
 
            @Override
-           public Created read(JsonReader in) throws IOException {
+           public AnalyseEvidenceOperation read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             Created instance = thisAdapter.fromJsonTree(jsonObj);
+             AnalyseEvidenceOperation instance = thisAdapter.fromJsonTree(jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type
@@ -324,18 +378,18 @@ public class Created {
   }
 
   /**
-   * Create an instance of Created given an JSON string
+   * Create an instance of AnalyseEvidenceOperation given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of Created
-   * @throws IOException if the JSON string is invalid with respect to Created
+   * @return An instance of AnalyseEvidenceOperation
+   * @throws IOException if the JSON string is invalid with respect to AnalyseEvidenceOperation
    */
-  public static Created fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, Created.class);
+  public static AnalyseEvidenceOperation fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, AnalyseEvidenceOperation.class);
   }
 
   /**
-   * Convert an instance of Created to an JSON string
+   * Convert an instance of AnalyseEvidenceOperation to an JSON string
    *
    * @return JSON string
    */

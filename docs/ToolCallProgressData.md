@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**message** | **String** |  |  [optional] |
 |**toolCallId** | **String** |  |  [optional] |
+|**updated** | **List&lt;EntityUpdate&gt;** |  |  [optional] |
 
 
 

@@ -49,6 +49,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CallEdge {
+  public static final String SERIALIZED_NAME_CALLEE_ADDRESS_SPACE = "callee_address_space";
+  @SerializedName(SERIALIZED_NAME_CALLEE_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String calleeAddressSpace;
+
   public static final String SERIALIZED_NAME_CALLEE_FUNCTION_ID = "callee_function_id";
   @SerializedName(SERIALIZED_NAME_CALLEE_FUNCTION_ID)
   @javax.annotation.Nullable
@@ -63,6 +68,11 @@ public class CallEdge {
   @SerializedName(SERIALIZED_NAME_CALLEE_VADDR)
   @javax.annotation.Nonnull
   private Long calleeVaddr;
+
+  public static final String SERIALIZED_NAME_CALLER_ADDRESS_SPACE = "caller_address_space";
+  @SerializedName(SERIALIZED_NAME_CALLER_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String callerAddressSpace;
 
   public static final String SERIALIZED_NAME_CALLER_FUNCTION_ID = "caller_function_id";
   @SerializedName(SERIALIZED_NAME_CALLER_FUNCTION_ID)
@@ -156,6 +166,25 @@ public class CallEdge {
   public CallEdge() {
   }
 
+  public CallEdge calleeAddressSpace(@javax.annotation.Nullable String calleeAddressSpace) {
+    this.calleeAddressSpace = calleeAddressSpace;
+    return this;
+  }
+
+  /**
+   * The callee&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return calleeAddressSpace
+   */
+  @javax.annotation.Nullable
+  public String getCalleeAddressSpace() {
+    return calleeAddressSpace;
+  }
+
+  public void setCalleeAddressSpace(@javax.annotation.Nullable String calleeAddressSpace) {
+    this.calleeAddressSpace = calleeAddressSpace;
+  }
+
+
   public CallEdge calleeFunctionId(@javax.annotation.Nullable Long calleeFunctionId) {
     this.calleeFunctionId = calleeFunctionId;
     return this;
@@ -210,6 +239,25 @@ public class CallEdge {
 
   public void setCalleeVaddr(@javax.annotation.Nonnull Long calleeVaddr) {
     this.calleeVaddr = calleeVaddr;
+  }
+
+
+  public CallEdge callerAddressSpace(@javax.annotation.Nullable String callerAddressSpace) {
+    this.callerAddressSpace = callerAddressSpace;
+    return this;
+  }
+
+  /**
+   * The caller&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return callerAddressSpace
+   */
+  @javax.annotation.Nullable
+  public String getCallerAddressSpace() {
+    return callerAddressSpace;
+  }
+
+  public void setCallerAddressSpace(@javax.annotation.Nullable String callerAddressSpace) {
+    this.callerAddressSpace = callerAddressSpace;
   }
 
 
@@ -400,9 +448,11 @@ public class CallEdge {
       return false;
     }
     CallEdge callEdge = (CallEdge) o;
-    return Objects.equals(this.calleeFunctionId, callEdge.calleeFunctionId) &&
+    return Objects.equals(this.calleeAddressSpace, callEdge.calleeAddressSpace) &&
+        Objects.equals(this.calleeFunctionId, callEdge.calleeFunctionId) &&
         Objects.equals(this.calleeName, callEdge.calleeName) &&
         Objects.equals(this.calleeVaddr, callEdge.calleeVaddr) &&
+        Objects.equals(this.callerAddressSpace, callEdge.callerAddressSpace) &&
         Objects.equals(this.callerFunctionId, callEdge.callerFunctionId) &&
         Objects.equals(this.callerName, callEdge.callerName) &&
         Objects.equals(this.callerVaddr, callEdge.callerVaddr) &&
@@ -415,16 +465,18 @@ public class CallEdge {
 
   @Override
   public int hashCode() {
-    return Objects.hash(calleeFunctionId, calleeName, calleeVaddr, callerFunctionId, callerName, callerVaddr, importedFunctionId, isExternal, source, thunkedVaddr, additionalProperties);
+    return Objects.hash(calleeAddressSpace, calleeFunctionId, calleeName, calleeVaddr, callerAddressSpace, callerFunctionId, callerName, callerVaddr, importedFunctionId, isExternal, source, thunkedVaddr, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CallEdge {\n");
+    sb.append("    calleeAddressSpace: ").append(toIndentedString(calleeAddressSpace)).append("\n");
     sb.append("    calleeFunctionId: ").append(toIndentedString(calleeFunctionId)).append("\n");
     sb.append("    calleeName: ").append(toIndentedString(calleeName)).append("\n");
     sb.append("    calleeVaddr: ").append(toIndentedString(calleeVaddr)).append("\n");
+    sb.append("    callerAddressSpace: ").append(toIndentedString(callerAddressSpace)).append("\n");
     sb.append("    callerFunctionId: ").append(toIndentedString(callerFunctionId)).append("\n");
     sb.append("    callerName: ").append(toIndentedString(callerName)).append("\n");
     sb.append("    callerVaddr: ").append(toIndentedString(callerVaddr)).append("\n");
@@ -451,7 +503,7 @@ public class CallEdge {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("callee_function_id", "callee_name", "callee_vaddr", "caller_function_id", "caller_name", "caller_vaddr", "imported_function_id", "is_external", "source", "thunked_vaddr"));
+    openapiFields = new HashSet<String>(Arrays.asList("callee_address_space", "callee_function_id", "callee_name", "callee_vaddr", "caller_address_space", "caller_function_id", "caller_name", "caller_vaddr", "imported_function_id", "is_external", "source", "thunked_vaddr"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("callee_vaddr", "caller_function_id", "caller_vaddr", "is_external", "source"));
@@ -477,8 +529,14 @@ public class CallEdge {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("callee_address_space") != null && !jsonObj.get("callee_address_space").isJsonNull()) && !jsonObj.get("callee_address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `callee_address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("callee_address_space").toString()));
+      }
       if ((jsonObj.get("callee_name") != null && !jsonObj.get("callee_name").isJsonNull()) && !jsonObj.get("callee_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `callee_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("callee_name").toString()));
+      }
+      if ((jsonObj.get("caller_address_space") != null && !jsonObj.get("caller_address_space").isJsonNull()) && !jsonObj.get("caller_address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `caller_address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("caller_address_space").toString()));
       }
       if ((jsonObj.get("caller_name") != null && !jsonObj.get("caller_name").isJsonNull()) && !jsonObj.get("caller_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `caller_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("caller_name").toString()));

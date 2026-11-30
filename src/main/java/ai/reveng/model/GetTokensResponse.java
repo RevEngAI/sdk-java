@@ -15,6 +15,7 @@ package ai.reveng.model;
 import java.util.Objects;
 import ai.reveng.model.RenderedToken;
 import ai.reveng.model.Token;
+import ai.reveng.model.TraceTruncationResult;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -72,6 +73,74 @@ public class GetTokensResponse {
   @SerializedName(SERIALIZED_NAME_PLACEHOLDER_TO_USER_OVERRIDE)
   @javax.annotation.Nonnull
   private Map<String, Token> placeholderToUserOverride = new HashMap<>();
+
+  /**
+   * What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model&#39;s output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model&#39;s place. Absent until a run has succeeded.
+   */
+  @JsonAdapter(SourceEnum.Adapter.class)
+  public enum SourceEnum {
+    MODEL("model"),
+    
+    LLM_FALLBACK("llm_fallback"),
+    
+    MODEL_REPAIRED_BY_LLM("model_repaired_by_llm"),
+    
+    LLM_REPAIRED("llm_repaired"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    SourceEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SourceEnum fromValue(String value) {
+      for (SourceEnum b : SourceEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<SourceEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SourceEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SourceEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SourceEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SourceEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SOURCE = "source";
+  @SerializedName(SERIALIZED_NAME_SOURCE)
+  @javax.annotation.Nullable
+  private SourceEnum source;
+
+  public static final String SERIALIZED_NAME_TRUNCATION = "truncation";
+  @SerializedName(SERIALIZED_NAME_TRUNCATION)
+  @javax.annotation.Nullable
+  private TraceTruncationResult truncation;
 
   public GetTokensResponse() {
   }
@@ -167,6 +236,44 @@ public class GetTokensResponse {
     this.placeholderToUserOverride = placeholderToUserOverride;
   }
 
+
+  public GetTokensResponse source(@javax.annotation.Nullable SourceEnum source) {
+    this.source = source;
+    return this;
+  }
+
+  /**
+   * What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model&#39;s output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model&#39;s place. Absent until a run has succeeded.
+   * @return source
+   */
+  @javax.annotation.Nullable
+  public SourceEnum getSource() {
+    return source;
+  }
+
+  public void setSource(@javax.annotation.Nullable SourceEnum source) {
+    this.source = source;
+  }
+
+
+  public GetTokensResponse truncation(@javax.annotation.Nullable TraceTruncationResult truncation) {
+    this.truncation = truncation;
+    return this;
+  }
+
+  /**
+   * Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.
+   * @return truncation
+   */
+  @javax.annotation.Nullable
+  public TraceTruncationResult getTruncation() {
+    return truncation;
+  }
+
+  public void setTruncation(@javax.annotation.Nullable TraceTruncationResult truncation) {
+    this.truncation = truncation;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -225,13 +332,15 @@ public class GetTokensResponse {
     return Objects.equals(this.aiDecomp, getTokensResponse.aiDecomp) &&
         Objects.equals(this.analysisId, getTokensResponse.analysisId) &&
         Objects.equals(this.placeholderToRenderedToken, getTokensResponse.placeholderToRenderedToken) &&
-        Objects.equals(this.placeholderToUserOverride, getTokensResponse.placeholderToUserOverride)&&
+        Objects.equals(this.placeholderToUserOverride, getTokensResponse.placeholderToUserOverride) &&
+        Objects.equals(this.source, getTokensResponse.source) &&
+        Objects.equals(this.truncation, getTokensResponse.truncation)&&
         Objects.equals(this.additionalProperties, getTokensResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aiDecomp, analysisId, placeholderToRenderedToken, placeholderToUserOverride, additionalProperties);
+    return Objects.hash(aiDecomp, analysisId, placeholderToRenderedToken, placeholderToUserOverride, source, truncation, additionalProperties);
   }
 
   @Override
@@ -242,6 +351,8 @@ public class GetTokensResponse {
     sb.append("    analysisId: ").append(toIndentedString(analysisId)).append("\n");
     sb.append("    placeholderToRenderedToken: ").append(toIndentedString(placeholderToRenderedToken)).append("\n");
     sb.append("    placeholderToUserOverride: ").append(toIndentedString(placeholderToUserOverride)).append("\n");
+    sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    truncation: ").append(toIndentedString(truncation)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -261,7 +372,7 @@ public class GetTokensResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("ai_decomp", "analysis_id", "placeholder_to_rendered_token", "placeholder_to_user_override"));
+    openapiFields = new HashSet<String>(Arrays.asList("ai_decomp", "analysis_id", "placeholder_to_rendered_token", "placeholder_to_user_override", "source", "truncation"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("ai_decomp", "analysis_id", "placeholder_to_rendered_token", "placeholder_to_user_override"));
@@ -289,6 +400,13 @@ public class GetTokensResponse {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("ai_decomp").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ai_decomp` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ai_decomp").toString()));
+      }
+      if ((jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) && !jsonObj.get("source").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("source").toString()));
+      }
+      // validate the optional field `source`
+      if (jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) {
+        SourceEnum.validateJsonElement(jsonObj.get("source"));
       }
   }
 

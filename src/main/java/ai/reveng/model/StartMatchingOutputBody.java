@@ -14,6 +14,7 @@ package ai.reveng.model;
 
 import java.util.Objects;
 import ai.reveng.model.ProgressMessage;
+import ai.reveng.model.ProgressPass;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -23,6 +24,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -61,6 +63,11 @@ public class StartMatchingOutputBody {
   @SerializedName(SERIALIZED_NAME_MESSAGES)
   @javax.annotation.Nullable
   private List<ProgressMessage> messages;
+
+  public static final String SERIALIZED_NAME_PASSES = "passes";
+  @SerializedName(SERIALIZED_NAME_PASSES)
+  @javax.annotation.Nullable
+  private List<ProgressPass> passes;
 
   public static final String SERIALIZED_NAME_PERCENT = "percent";
   @SerializedName(SERIALIZED_NAME_PERCENT)
@@ -213,6 +220,33 @@ public class StartMatchingOutputBody {
 
   public void setMessages(@javax.annotation.Nullable List<ProgressMessage> messages) {
     this.messages = messages;
+  }
+
+
+  public StartMatchingOutputBody passes(@javax.annotation.Nullable List<ProgressPass> passes) {
+    this.passes = passes;
+    return this;
+  }
+
+  public StartMatchingOutputBody addPassesItem(ProgressPass passesItem) {
+    if (this.passes == null) {
+      this.passes = new ArrayList<>();
+    }
+    this.passes.add(passesItem);
+    return this;
+  }
+
+  /**
+   * Conditional sub-units of a step, in planned order, including ones that were skipped. Absent when the workflow reports none.
+   * @return passes
+   */
+  @javax.annotation.Nullable
+  public List<ProgressPass> getPasses() {
+    return passes;
+  }
+
+  public void setPasses(@javax.annotation.Nullable List<ProgressPass> passes) {
+    this.passes = passes;
   }
 
 
@@ -443,6 +477,7 @@ public class StartMatchingOutputBody {
     StartMatchingOutputBody startMatchingOutputBody = (StartMatchingOutputBody) o;
     return Objects.equals(this.matchId, startMatchingOutputBody.matchId) &&
         Objects.equals(this.messages, startMatchingOutputBody.messages) &&
+        Objects.equals(this.passes, startMatchingOutputBody.passes) &&
         Objects.equals(this.percent, startMatchingOutputBody.percent) &&
         Objects.equals(this.status, startMatchingOutputBody.status) &&
         Objects.equals(this.step, startMatchingOutputBody.step) &&
@@ -455,9 +490,20 @@ public class StartMatchingOutputBody {
         Objects.equals(this.additionalProperties, startMatchingOutputBody.additionalProperties);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(matchId, messages, percent, status, step, stepIndex, stepShare, stepsTotal, subStep, subStepDone, subStepTotal, additionalProperties);
+    return Objects.hash(matchId, messages, passes, percent, status, step, stepIndex, stepShare, stepsTotal, subStep, subStepDone, subStepTotal, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -466,6 +512,7 @@ public class StartMatchingOutputBody {
     sb.append("class StartMatchingOutputBody {\n");
     sb.append("    matchId: ").append(toIndentedString(matchId)).append("\n");
     sb.append("    messages: ").append(toIndentedString(messages)).append("\n");
+    sb.append("    passes: ").append(toIndentedString(passes)).append("\n");
     sb.append("    percent: ").append(toIndentedString(percent)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    step: ").append(toIndentedString(step)).append("\n");
@@ -494,7 +541,7 @@ public class StartMatchingOutputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("match_id", "messages", "percent", "status", "step", "step_index", "step_share", "steps_total", "sub_step", "sub_step_done", "sub_step_total"));
+    openapiFields = new HashSet<String>(Arrays.asList("match_id", "messages", "passes", "percent", "status", "step", "step_index", "step_share", "steps_total", "sub_step", "sub_step_done", "sub_step_total"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("match_id", "messages", "percent", "status", "step", "step_index", "step_share", "steps_total"));
@@ -528,6 +575,10 @@ public class StartMatchingOutputBody {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("messages").isJsonArray() && !jsonObj.get("messages").isJsonNull()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `messages` to be an array in the JSON string but got `%s`", jsonObj.get("messages").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("passes") != null && !jsonObj.get("passes").isJsonNull() && !jsonObj.get("passes").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `passes` to be an array in the JSON string but got `%s`", jsonObj.get("passes").toString()));
       }
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));

@@ -290,7 +290,7 @@ public class RollupBody {
   }
 
   /**
-   * Files in the investigation that you are permitted to see.
+   * Files in the investigation, analyses and stored files alike, including analyses you could not see on your own.
    * @return fileCount
    */
   @javax.annotation.Nonnull
@@ -347,7 +347,7 @@ public class RollupBody {
   }
 
   /**
-   * Name of the first file added that you are permitted to see. Null when there is none.
+   * Name of the first file added. Null when there is none.
    * @return firstFileName
    */
   @javax.annotation.Nullable

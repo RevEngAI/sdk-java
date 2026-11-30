@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**credits** | **Long** | Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to 10 credits |  [optional] |
+|**credits** | **Long** | Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to 100 credits |  [optional] |
 |**email** | **String** | Email address |  |
 |**firstName** | **String** | First name |  [optional] |
 |**lastName** | **String** | Last name |  [optional] |

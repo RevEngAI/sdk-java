@@ -51,6 +51,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetFunctionMapsOutputBody {
+  public static final String SERIALIZED_NAME_ADDRESS_SPACE_MAP = "address_space_map";
+  @SerializedName(SERIALIZED_NAME_ADDRESS_SPACE_MAP)
+  @javax.annotation.Nullable
+  private Map<String, String> addressSpaceMap = new HashMap<>();
+
   public static final String SERIALIZED_NAME_FUNCTION_MAP = "function_map";
   @SerializedName(SERIALIZED_NAME_FUNCTION_MAP)
   @javax.annotation.Nonnull
@@ -68,6 +73,33 @@ public class GetFunctionMapsOutputBody {
 
   public GetFunctionMapsOutputBody() {
   }
+
+  public GetFunctionMapsOutputBody addressSpaceMap(@javax.annotation.Nullable Map<String, String> addressSpaceMap) {
+    this.addressSpaceMap = addressSpaceMap;
+    return this;
+  }
+
+  public GetFunctionMapsOutputBody putAddressSpaceMapItem(String key, String addressSpaceMapItem) {
+    if (this.addressSpaceMap == null) {
+      this.addressSpaceMap = new HashMap<>();
+    }
+    this.addressSpaceMap.put(key, addressSpaceMapItem);
+    return this;
+  }
+
+  /**
+   * Function ID (as a string key) to address space, for functions outside the primary space only. Omitted when every function is in the primary space.
+   * @return addressSpaceMap
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getAddressSpaceMap() {
+    return addressSpaceMap;
+  }
+
+  public void setAddressSpaceMap(@javax.annotation.Nullable Map<String, String> addressSpaceMap) {
+    this.addressSpaceMap = addressSpaceMap;
+  }
+
 
   public GetFunctionMapsOutputBody functionMap(@javax.annotation.Nonnull Map<String, Long> functionMap) {
     this.functionMap = functionMap;
@@ -110,7 +142,7 @@ public class GetFunctionMapsOutputBody {
   }
 
   /**
-   * Virtual address (as a string key) to function ID — the inverse of function_map.
+   * Virtual address (as a string key) to function ID. Where functions in several address spaces share an address, it maps to the primary-space one, or is left out if none is.
    * @return inverseFunctionMap
    */
   @javax.annotation.Nonnull
@@ -204,7 +236,8 @@ public class GetFunctionMapsOutputBody {
       return false;
     }
     GetFunctionMapsOutputBody getFunctionMapsOutputBody = (GetFunctionMapsOutputBody) o;
-    return Objects.equals(this.functionMap, getFunctionMapsOutputBody.functionMap) &&
+    return Objects.equals(this.addressSpaceMap, getFunctionMapsOutputBody.addressSpaceMap) &&
+        Objects.equals(this.functionMap, getFunctionMapsOutputBody.functionMap) &&
         Objects.equals(this.inverseFunctionMap, getFunctionMapsOutputBody.inverseFunctionMap) &&
         Objects.equals(this.nameMap, getFunctionMapsOutputBody.nameMap)&&
         Objects.equals(this.additionalProperties, getFunctionMapsOutputBody.additionalProperties);
@@ -212,13 +245,14 @@ public class GetFunctionMapsOutputBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(functionMap, inverseFunctionMap, nameMap, additionalProperties);
+    return Objects.hash(addressSpaceMap, functionMap, inverseFunctionMap, nameMap, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetFunctionMapsOutputBody {\n");
+    sb.append("    addressSpaceMap: ").append(toIndentedString(addressSpaceMap)).append("\n");
     sb.append("    functionMap: ").append(toIndentedString(functionMap)).append("\n");
     sb.append("    inverseFunctionMap: ").append(toIndentedString(inverseFunctionMap)).append("\n");
     sb.append("    nameMap: ").append(toIndentedString(nameMap)).append("\n");
@@ -241,7 +275,7 @@ public class GetFunctionMapsOutputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("function_map", "inverse_function_map", "name_map"));
+    openapiFields = new HashSet<String>(Arrays.asList("address_space_map", "function_map", "inverse_function_map", "name_map"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("function_map", "inverse_function_map", "name_map"));

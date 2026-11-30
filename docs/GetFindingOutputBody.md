@@ -7,9 +7,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**analysisIds** | **List&lt;Long&gt;** | Analyses the finding was derived from that you are permitted to see. |  |
+|**analysisIds** | **List&lt;Long&gt;** | Analyses the finding was derived from, including analyses you could not see on your own. Deleted analyses are left out. |  |
 |**createdAt** | **OffsetDateTime** |  |  |
 |**details** | **Map&lt;String, Object&gt;** | Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps. |  |
+|**evidenceIds** | **List&lt;Long&gt;** | Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out. |  |
 |**findingId** | **Long** |  |  |
 |**findingType** | [**FindingTypeEnum**](#FindingTypeEnum) |  |  |
 |**investigationId** | **Long** |  |  |

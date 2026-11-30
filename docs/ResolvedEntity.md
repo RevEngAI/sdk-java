@@ -8,6 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**addrToken** | **String** |  |  |
+|**addressSpace** | **String** |  |  [optional] |
 |**allAddrTokens** | **List&lt;String&gt;** |  |  |
 |**bitOffset** | **Long** |  |  |
 |**byteOffset** | **Long** |  |  |

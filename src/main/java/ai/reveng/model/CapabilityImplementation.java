@@ -54,10 +54,84 @@ public class CapabilityImplementation {
   @javax.annotation.Nonnull
   private String capability;
 
+  public static final String SERIALIZED_NAME_CODE = "code";
+  @SerializedName(SERIALIZED_NAME_CODE)
+  @javax.annotation.Nullable
+  private String code;
+
+  public static final String SERIALIZED_NAME_FINISH_LINE = "finish_line";
+  @SerializedName(SERIALIZED_NAME_FINISH_LINE)
+  @javax.annotation.Nullable
+  private Long finishLine;
+
+  public static final String SERIALIZED_NAME_STARTING_LINE = "starting_line";
+  @SerializedName(SERIALIZED_NAME_STARTING_LINE)
+  @javax.annotation.Nullable
+  private Long startingLine;
+
   public static final String SERIALIZED_NAME_SUMMARY = "summary";
   @SerializedName(SERIALIZED_NAME_SUMMARY)
   @javax.annotation.Nonnull
   private String summary;
+
+  /**
+   * Listing the snippet was taken from. Absent when the run did not record a snippet.
+   */
+  @JsonAdapter(TypeEnum.Adapter.class)
+  public enum TypeEnum {
+    DISASSEMBLY("disassembly"),
+    
+    AI_DECOMP("ai-decomp"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    TypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TypeEnum fromValue(String value) {
+      for (TypeEnum b : TypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<TypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TYPE = "type";
+  @SerializedName(SERIALIZED_NAME_TYPE)
+  @javax.annotation.Nullable
+  private TypeEnum type;
 
   public CapabilityImplementation() {
   }
@@ -81,6 +155,63 @@ public class CapabilityImplementation {
   }
 
 
+  public CapabilityImplementation code(@javax.annotation.Nullable String code) {
+    this.code = code;
+    return this;
+  }
+
+  /**
+   * Lines of the listing that implement this capability. Absent when the run did not record a snippet.
+   * @return code
+   */
+  @javax.annotation.Nullable
+  public String getCode() {
+    return code;
+  }
+
+  public void setCode(@javax.annotation.Nullable String code) {
+    this.code = code;
+  }
+
+
+  public CapabilityImplementation finishLine(@javax.annotation.Nullable Long finishLine) {
+    this.finishLine = finishLine;
+    return this;
+  }
+
+  /**
+   * Last line of the snippet in its listing, 1-based and inclusive. Absent when the run did not record a snippet.
+   * @return finishLine
+   */
+  @javax.annotation.Nullable
+  public Long getFinishLine() {
+    return finishLine;
+  }
+
+  public void setFinishLine(@javax.annotation.Nullable Long finishLine) {
+    this.finishLine = finishLine;
+  }
+
+
+  public CapabilityImplementation startingLine(@javax.annotation.Nullable Long startingLine) {
+    this.startingLine = startingLine;
+    return this;
+  }
+
+  /**
+   * First line of the snippet in its listing, 1-based. Absent when the run did not record a snippet.
+   * @return startingLine
+   */
+  @javax.annotation.Nullable
+  public Long getStartingLine() {
+    return startingLine;
+  }
+
+  public void setStartingLine(@javax.annotation.Nullable Long startingLine) {
+    this.startingLine = startingLine;
+  }
+
+
   public CapabilityImplementation summary(@javax.annotation.Nonnull String summary) {
     this.summary = summary;
     return this;
@@ -97,6 +228,25 @@ public class CapabilityImplementation {
 
   public void setSummary(@javax.annotation.Nonnull String summary) {
     this.summary = summary;
+  }
+
+
+  public CapabilityImplementation type(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Listing the snippet was taken from. Absent when the run did not record a snippet.
+   * @return type
+   */
+  @javax.annotation.Nullable
+  public TypeEnum getType() {
+    return type;
+  }
+
+  public void setType(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
   }
 
   /**
@@ -155,13 +305,17 @@ public class CapabilityImplementation {
     }
     CapabilityImplementation capabilityImplementation = (CapabilityImplementation) o;
     return Objects.equals(this.capability, capabilityImplementation.capability) &&
-        Objects.equals(this.summary, capabilityImplementation.summary)&&
+        Objects.equals(this.code, capabilityImplementation.code) &&
+        Objects.equals(this.finishLine, capabilityImplementation.finishLine) &&
+        Objects.equals(this.startingLine, capabilityImplementation.startingLine) &&
+        Objects.equals(this.summary, capabilityImplementation.summary) &&
+        Objects.equals(this.type, capabilityImplementation.type)&&
         Objects.equals(this.additionalProperties, capabilityImplementation.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(capability, summary, additionalProperties);
+    return Objects.hash(capability, code, finishLine, startingLine, summary, type, additionalProperties);
   }
 
   @Override
@@ -169,7 +323,11 @@ public class CapabilityImplementation {
     StringBuilder sb = new StringBuilder();
     sb.append("class CapabilityImplementation {\n");
     sb.append("    capability: ").append(toIndentedString(capability)).append("\n");
+    sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append("    finishLine: ").append(toIndentedString(finishLine)).append("\n");
+    sb.append("    startingLine: ").append(toIndentedString(startingLine)).append("\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -189,7 +347,7 @@ public class CapabilityImplementation {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("capability", "summary"));
+    openapiFields = new HashSet<String>(Arrays.asList("capability", "code", "finish_line", "starting_line", "summary", "type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("capability", "summary"));
@@ -218,8 +376,18 @@ public class CapabilityImplementation {
       if (!jsonObj.get("capability").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `capability` to be a primitive type in the JSON string but got `%s`", jsonObj.get("capability").toString()));
       }
+      if ((jsonObj.get("code") != null && !jsonObj.get("code").isJsonNull()) && !jsonObj.get("code").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));
+      }
       if (!jsonObj.get("summary").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `summary` to be a primitive type in the JSON string but got `%s`", jsonObj.get("summary").toString()));
+      }
+      if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+      }
+      // validate the optional field `type`
+      if (jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) {
+        TypeEnum.validateJsonElement(jsonObj.get("type"));
       }
   }
 

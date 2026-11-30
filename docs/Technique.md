@@ -10,6 +10,7 @@
 |**description** | **String** | How the technique appears in this binary |  |
 |**endAddr** | **String** | End address of the containing function, hex-encoded |  |
 |**functionAddr** | **String** | Address of the containing function, hex-encoded |  |
+|**functionAddressSpace** | **String** | The containing function&#39;s address space. Absent for the binary&#39;s primary address space. |  [optional] |
 |**functionId** | **Long** | ID of the containing function |  |
 |**functionName** | **String** | Name of the containing function |  |
 |**startAddr** | **String** | Start address of the containing function, hex-encoded |  |

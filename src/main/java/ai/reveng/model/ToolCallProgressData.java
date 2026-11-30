@@ -13,13 +13,17 @@
 package ai.reveng.model;
 
 import java.util.Objects;
+import ai.reveng.model.EntityUpdate;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +63,11 @@ public class ToolCallProgressData {
   @javax.annotation.Nullable
   private String toolCallId;
 
+  public static final String SERIALIZED_NAME_UPDATED = "updated";
+  @SerializedName(SERIALIZED_NAME_UPDATED)
+  @javax.annotation.Nullable
+  private List<EntityUpdate> updated;
+
   public ToolCallProgressData() {
   }
 
@@ -97,6 +106,33 @@ public class ToolCallProgressData {
 
   public void setToolCallId(@javax.annotation.Nullable String toolCallId) {
     this.toolCallId = toolCallId;
+  }
+
+
+  public ToolCallProgressData updated(@javax.annotation.Nullable List<EntityUpdate> updated) {
+    this.updated = updated;
+    return this;
+  }
+
+  public ToolCallProgressData addUpdatedItem(EntityUpdate updatedItem) {
+    if (this.updated == null) {
+      this.updated = new ArrayList<>();
+    }
+    this.updated.add(updatedItem);
+    return this;
+  }
+
+  /**
+   * Get updated
+   * @return updated
+   */
+  @javax.annotation.Nullable
+  public List<EntityUpdate> getUpdated() {
+    return updated;
+  }
+
+  public void setUpdated(@javax.annotation.Nullable List<EntityUpdate> updated) {
+    this.updated = updated;
   }
 
   /**
@@ -155,13 +191,25 @@ public class ToolCallProgressData {
     }
     ToolCallProgressData toolCallProgressData = (ToolCallProgressData) o;
     return Objects.equals(this.message, toolCallProgressData.message) &&
-        Objects.equals(this.toolCallId, toolCallProgressData.toolCallId)&&
+        Objects.equals(this.toolCallId, toolCallProgressData.toolCallId) &&
+        Objects.equals(this.updated, toolCallProgressData.updated)&&
         Objects.equals(this.additionalProperties, toolCallProgressData.additionalProperties);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(message, toolCallId, additionalProperties);
+    return Objects.hash(message, toolCallId, updated, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -170,6 +218,7 @@ public class ToolCallProgressData {
     sb.append("class ToolCallProgressData {\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    toolCallId: ").append(toIndentedString(toolCallId)).append("\n");
+    sb.append("    updated: ").append(toIndentedString(updated)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -189,7 +238,7 @@ public class ToolCallProgressData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("message", "tool_call_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("message", "tool_call_id", "updated"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -213,6 +262,10 @@ public class ToolCallProgressData {
       }
       if ((jsonObj.get("tool_call_id") != null && !jsonObj.get("tool_call_id").isJsonNull()) && !jsonObj.get("tool_call_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tool_call_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tool_call_id").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("updated") != null && !jsonObj.get("updated").isJsonNull() && !jsonObj.get("updated").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `updated` to be an array in the JSON string but got `%s`", jsonObj.get("updated").toString()));
       }
   }
 

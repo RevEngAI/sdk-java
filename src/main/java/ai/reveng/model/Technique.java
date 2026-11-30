@@ -64,6 +64,11 @@ public class Technique {
   @javax.annotation.Nonnull
   private String functionAddr;
 
+  public static final String SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE = "function_address_space";
+  @SerializedName(SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String functionAddressSpace;
+
   public static final String SERIALIZED_NAME_FUNCTION_ID = "function_id";
   @SerializedName(SERIALIZED_NAME_FUNCTION_ID)
   @javax.annotation.Nonnull
@@ -156,6 +161,25 @@ public class Technique {
 
   public void setFunctionAddr(@javax.annotation.Nonnull String functionAddr) {
     this.functionAddr = functionAddr;
+  }
+
+
+  public Technique functionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
+    return this;
+  }
+
+  /**
+   * The containing function&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return functionAddressSpace
+   */
+  @javax.annotation.Nullable
+  public String getFunctionAddressSpace() {
+    return functionAddressSpace;
+  }
+
+  public void setFunctionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
   }
 
 
@@ -349,6 +373,7 @@ public class Technique {
     return Objects.equals(this.description, technique.description) &&
         Objects.equals(this.endAddr, technique.endAddr) &&
         Objects.equals(this.functionAddr, technique.functionAddr) &&
+        Objects.equals(this.functionAddressSpace, technique.functionAddressSpace) &&
         Objects.equals(this.functionId, technique.functionId) &&
         Objects.equals(this.functionName, technique.functionName) &&
         Objects.equals(this.startAddr, technique.startAddr) &&
@@ -361,7 +386,7 @@ public class Technique {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, endAddr, functionAddr, functionId, functionName, startAddr, techniqueDescription, techniqueId, techniqueName, techniqueUrl, additionalProperties);
+    return Objects.hash(description, endAddr, functionAddr, functionAddressSpace, functionId, functionName, startAddr, techniqueDescription, techniqueId, techniqueName, techniqueUrl, additionalProperties);
   }
 
   @Override
@@ -371,6 +396,7 @@ public class Technique {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    endAddr: ").append(toIndentedString(endAddr)).append("\n");
     sb.append("    functionAddr: ").append(toIndentedString(functionAddr)).append("\n");
+    sb.append("    functionAddressSpace: ").append(toIndentedString(functionAddressSpace)).append("\n");
     sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
     sb.append("    functionName: ").append(toIndentedString(functionName)).append("\n");
     sb.append("    startAddr: ").append(toIndentedString(startAddr)).append("\n");
@@ -397,7 +423,7 @@ public class Technique {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("description", "end_addr", "function_addr", "function_id", "function_name", "start_addr", "technique_description", "technique_id", "technique_name", "technique_url"));
+    openapiFields = new HashSet<String>(Arrays.asList("description", "end_addr", "function_addr", "function_address_space", "function_id", "function_name", "start_addr", "technique_description", "technique_id", "technique_name", "technique_url"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("description", "end_addr", "function_addr", "function_id", "function_name", "start_addr", "technique_description", "technique_id", "technique_name", "technique_url"));
@@ -431,6 +457,9 @@ public class Technique {
       }
       if (!jsonObj.get("function_addr").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_addr` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_addr").toString()));
+      }
+      if ((jsonObj.get("function_address_space") != null && !jsonObj.get("function_address_space").isJsonNull()) && !jsonObj.get("function_address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_address_space").toString()));
       }
       if (!jsonObj.get("function_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_name").toString()));
