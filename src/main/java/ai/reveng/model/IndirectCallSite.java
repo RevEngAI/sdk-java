@@ -64,6 +64,11 @@ public class IndirectCallSite {
   @javax.annotation.Nonnull
   private Boolean isExternal;
 
+  public static final String SERIALIZED_NAME_TARGET_ADDRESS_SPACE = "target_address_space";
+  @SerializedName(SERIALIZED_NAME_TARGET_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String targetAddressSpace;
+
   public static final String SERIALIZED_NAME_TARGET_NAME = "target_name";
   @SerializedName(SERIALIZED_NAME_TARGET_NAME)
   @javax.annotation.Nullable
@@ -131,6 +136,25 @@ public class IndirectCallSite {
 
   public void setIsExternal(@javax.annotation.Nonnull Boolean isExternal) {
     this.isExternal = isExternal;
+  }
+
+
+  public IndirectCallSite targetAddressSpace(@javax.annotation.Nullable String targetAddressSpace) {
+    this.targetAddressSpace = targetAddressSpace;
+    return this;
+  }
+
+  /**
+   * The target&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return targetAddressSpace
+   */
+  @javax.annotation.Nullable
+  public String getTargetAddressSpace() {
+    return targetAddressSpace;
+  }
+
+  public void setTargetAddressSpace(@javax.annotation.Nullable String targetAddressSpace) {
+    this.targetAddressSpace = targetAddressSpace;
   }
 
 
@@ -229,6 +253,7 @@ public class IndirectCallSite {
     return Objects.equals(this.calleeFunctionId, indirectCallSite.calleeFunctionId) &&
         Objects.equals(this.instVaddr, indirectCallSite.instVaddr) &&
         Objects.equals(this.isExternal, indirectCallSite.isExternal) &&
+        Objects.equals(this.targetAddressSpace, indirectCallSite.targetAddressSpace) &&
         Objects.equals(this.targetName, indirectCallSite.targetName) &&
         Objects.equals(this.targetVaddr, indirectCallSite.targetVaddr)&&
         Objects.equals(this.additionalProperties, indirectCallSite.additionalProperties);
@@ -236,7 +261,7 @@ public class IndirectCallSite {
 
   @Override
   public int hashCode() {
-    return Objects.hash(calleeFunctionId, instVaddr, isExternal, targetName, targetVaddr, additionalProperties);
+    return Objects.hash(calleeFunctionId, instVaddr, isExternal, targetAddressSpace, targetName, targetVaddr, additionalProperties);
   }
 
   @Override
@@ -246,6 +271,7 @@ public class IndirectCallSite {
     sb.append("    calleeFunctionId: ").append(toIndentedString(calleeFunctionId)).append("\n");
     sb.append("    instVaddr: ").append(toIndentedString(instVaddr)).append("\n");
     sb.append("    isExternal: ").append(toIndentedString(isExternal)).append("\n");
+    sb.append("    targetAddressSpace: ").append(toIndentedString(targetAddressSpace)).append("\n");
     sb.append("    targetName: ").append(toIndentedString(targetName)).append("\n");
     sb.append("    targetVaddr: ").append(toIndentedString(targetVaddr)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -267,7 +293,7 @@ public class IndirectCallSite {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("callee_function_id", "inst_vaddr", "is_external", "target_name", "target_vaddr"));
+    openapiFields = new HashSet<String>(Arrays.asList("callee_function_id", "inst_vaddr", "is_external", "target_address_space", "target_name", "target_vaddr"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("inst_vaddr", "is_external", "target_vaddr"));
@@ -293,6 +319,9 @@ public class IndirectCallSite {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("target_address_space") != null && !jsonObj.get("target_address_space").isJsonNull()) && !jsonObj.get("target_address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `target_address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("target_address_space").toString()));
+      }
       if ((jsonObj.get("target_name") != null && !jsonObj.get("target_name").isJsonNull()) && !jsonObj.get("target_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `target_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("target_name").toString()));
       }

@@ -13,6 +13,7 @@
 |**inviteCode** | **String** | Invite code from the registration email |  [optional] |
 |**lastName** | **String** | Last name |  |
 |**password** | **String** | Password (minimum 10 characters) |  |
+|**profile** | **RegistrationProfile** | Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured. |  [optional] |
 |**username** | **String** | Username |  |
 
 

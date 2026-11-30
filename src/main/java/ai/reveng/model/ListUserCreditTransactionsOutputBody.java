@@ -13,9 +13,7 @@
 package ai.reveng.model;
 
 import java.util.Objects;
-import ai.reveng.model.Created;
-import ai.reveng.model.ErrorModel;
-import ai.reveng.model.MetaModel;
+import ai.reveng.model.CreditTransactionBody;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -25,7 +23,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,138 +48,66 @@ import java.util.Set;
 import ai.reveng.invoker.JSON;
 
 /**
- * BaseResponseCreated
+ * ListUserCreditTransactionsOutputBody
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class BaseResponseCreated {
-  public static final String SERIALIZED_NAME_STATUS = "status";
-  @SerializedName(SERIALIZED_NAME_STATUS)
+public class ListUserCreditTransactionsOutputBody {
+  public static final String SERIALIZED_NAME_NEXT_PAGE_TOKEN = "next_page_token";
+  @SerializedName(SERIALIZED_NAME_NEXT_PAGE_TOKEN)
   @javax.annotation.Nullable
-  private Boolean status = true;
+  private String nextPageToken;
 
-  public static final String SERIALIZED_NAME_DATA = "data";
-  @SerializedName(SERIALIZED_NAME_DATA)
-  @javax.annotation.Nullable
-  private Created data;
+  public static final String SERIALIZED_NAME_RESULTS = "results";
+  @SerializedName(SERIALIZED_NAME_RESULTS)
+  @javax.annotation.Nonnull
+  private List<CreditTransactionBody> results = new ArrayList<>();
 
-  public static final String SERIALIZED_NAME_MESSAGE = "message";
-  @SerializedName(SERIALIZED_NAME_MESSAGE)
-  @javax.annotation.Nullable
-  private String message;
-
-  public static final String SERIALIZED_NAME_ERRORS = "errors";
-  @SerializedName(SERIALIZED_NAME_ERRORS)
-  @javax.annotation.Nullable
-  private List<ErrorModel> errors;
-
-  public static final String SERIALIZED_NAME_META = "meta";
-  @SerializedName(SERIALIZED_NAME_META)
-  @javax.annotation.Nullable
-  private MetaModel meta;
-
-  public BaseResponseCreated() {
+  public ListUserCreditTransactionsOutputBody() {
   }
 
-  public BaseResponseCreated status(@javax.annotation.Nullable Boolean status) {
-    this.status = status;
+  public ListUserCreditTransactionsOutputBody nextPageToken(@javax.annotation.Nullable String nextPageToken) {
+    this.nextPageToken = nextPageToken;
     return this;
   }
 
   /**
-   * Response status on whether the request succeeded
-   * @return status
+   * Opaque cursor to fetch the next page; empty on the last page
+   * @return nextPageToken
    */
   @javax.annotation.Nullable
-  public Boolean getStatus() {
-    return status;
+  public String getNextPageToken() {
+    return nextPageToken;
   }
 
-  public void setStatus(@javax.annotation.Nullable Boolean status) {
-    this.status = status;
+  public void setNextPageToken(@javax.annotation.Nullable String nextPageToken) {
+    this.nextPageToken = nextPageToken;
   }
 
 
-  public BaseResponseCreated data(@javax.annotation.Nullable Created data) {
-    this.data = data;
+  public ListUserCreditTransactionsOutputBody results(@javax.annotation.Nonnull List<CreditTransactionBody> results) {
+    this.results = results;
     return this;
   }
 
-  /**
-   * Response data
-   * @return data
-   */
-  @javax.annotation.Nullable
-  public Created getData() {
-    return data;
-  }
-
-  public void setData(@javax.annotation.Nullable Created data) {
-    this.data = data;
-  }
-
-
-  public BaseResponseCreated message(@javax.annotation.Nullable String message) {
-    this.message = message;
-    return this;
-  }
-
-  /**
-   * Response message
-   * @return message
-   */
-  @javax.annotation.Nullable
-  public String getMessage() {
-    return message;
-  }
-
-  public void setMessage(@javax.annotation.Nullable String message) {
-    this.message = message;
-  }
-
-
-  public BaseResponseCreated errors(@javax.annotation.Nullable List<ErrorModel> errors) {
-    this.errors = errors;
-    return this;
-  }
-
-  public BaseResponseCreated addErrorsItem(ErrorModel errorsItem) {
-    if (this.errors == null) {
-      this.errors = new ArrayList<>();
+  public ListUserCreditTransactionsOutputBody addResultsItem(CreditTransactionBody resultsItem) {
+    if (this.results == null) {
+      this.results = new ArrayList<>();
     }
-    this.errors.add(errorsItem);
+    this.results.add(resultsItem);
     return this;
   }
 
   /**
-   * List of errors
-   * @return errors
+   * The page of entries, newest first
+   * @return results
    */
-  @javax.annotation.Nullable
-  public List<ErrorModel> getErrors() {
-    return errors;
+  @javax.annotation.Nonnull
+  public List<CreditTransactionBody> getResults() {
+    return results;
   }
 
-  public void setErrors(@javax.annotation.Nullable List<ErrorModel> errors) {
-    this.errors = errors;
-  }
-
-
-  public BaseResponseCreated meta(@javax.annotation.Nullable MetaModel meta) {
-    this.meta = meta;
-    return this;
-  }
-
-  /**
-   * Metadata
-   * @return meta
-   */
-  @javax.annotation.Nullable
-  public MetaModel getMeta() {
-    return meta;
-  }
-
-  public void setMeta(@javax.annotation.Nullable MetaModel meta) {
-    this.meta = meta;
+  public void setResults(@javax.annotation.Nonnull List<CreditTransactionBody> results) {
+    this.results = results;
   }
 
   /**
@@ -198,9 +123,9 @@ public class BaseResponseCreated {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the BaseResponseCreated instance itself
+   * @return the ListUserCreditTransactionsOutputBody instance itself
    */
-  public BaseResponseCreated putAdditionalProperty(String key, Object value) {
+  public ListUserCreditTransactionsOutputBody putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -239,40 +164,23 @@ public class BaseResponseCreated {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    BaseResponseCreated baseResponseCreated = (BaseResponseCreated) o;
-    return Objects.equals(this.status, baseResponseCreated.status) &&
-        Objects.equals(this.data, baseResponseCreated.data) &&
-        Objects.equals(this.message, baseResponseCreated.message) &&
-        Objects.equals(this.errors, baseResponseCreated.errors) &&
-        Objects.equals(this.meta, baseResponseCreated.meta)&&
-        Objects.equals(this.additionalProperties, baseResponseCreated.additionalProperties);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    ListUserCreditTransactionsOutputBody listUserCreditTransactionsOutputBody = (ListUserCreditTransactionsOutputBody) o;
+    return Objects.equals(this.nextPageToken, listUserCreditTransactionsOutputBody.nextPageToken) &&
+        Objects.equals(this.results, listUserCreditTransactionsOutputBody.results)&&
+        Objects.equals(this.additionalProperties, listUserCreditTransactionsOutputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, data, message, errors, meta, additionalProperties);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(nextPageToken, results, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class BaseResponseCreated {\n");
-    sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    message: ").append(toIndentedString(message)).append("\n");
-    sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
-    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
+    sb.append("class ListUserCreditTransactionsOutputBody {\n");
+    sb.append("    nextPageToken: ").append(toIndentedString(nextPageToken)).append("\n");
+    sb.append("    results: ").append(toIndentedString(results)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -292,49 +200,40 @@ public class BaseResponseCreated {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("status", "data", "message", "errors", "meta"));
+    openapiFields = new HashSet<String>(Arrays.asList("next_page_token", "results"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("results"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to BaseResponseCreated
+   * @throws IOException if the JSON Element is invalid with respect to ListUserCreditTransactionsOutputBody
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!BaseResponseCreated.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in BaseResponseCreated is not found in the empty JSON string", BaseResponseCreated.openapiRequiredFields.toString()));
+        if (!ListUserCreditTransactionsOutputBody.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in ListUserCreditTransactionsOutputBody is not found in the empty JSON string", ListUserCreditTransactionsOutputBody.openapiRequiredFields.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : ListUserCreditTransactionsOutputBody.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `data`
-      if (jsonObj.get("data") != null && !jsonObj.get("data").isJsonNull()) {
-        Created.validateJsonElement(jsonObj.get("data"));
+      if ((jsonObj.get("next_page_token") != null && !jsonObj.get("next_page_token").isJsonNull()) && !jsonObj.get("next_page_token").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `next_page_token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("next_page_token").toString()));
       }
-      if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
-      }
-      if (jsonObj.get("errors") != null && !jsonObj.get("errors").isJsonNull()) {
-        JsonArray jsonArrayerrors = jsonObj.getAsJsonArray("errors");
-        if (jsonArrayerrors != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("errors").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `errors` to be an array in the JSON string but got `%s`", jsonObj.get("errors").toString()));
-          }
-
-          // validate the optional field `errors` (array)
-          for (int i = 0; i < jsonArrayerrors.size(); i++) {
-            ErrorModel.validateJsonElement(jsonArrayerrors.get(i));
-          };
-        }
-      }
-      // validate the optional field `meta`
-      if (jsonObj.get("meta") != null && !jsonObj.get("meta").isJsonNull()) {
-        MetaModel.validateJsonElement(jsonObj.get("meta"));
+      // ensure the required json array is present
+      if (jsonObj.get("results") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("results").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `results` to be an array in the JSON string but got `%s`", jsonObj.get("results").toString()));
       }
   }
 
@@ -342,16 +241,16 @@ public class BaseResponseCreated {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!BaseResponseCreated.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'BaseResponseCreated' and its subtypes
+       if (!ListUserCreditTransactionsOutputBody.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'ListUserCreditTransactionsOutputBody' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<BaseResponseCreated> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(BaseResponseCreated.class));
+       final TypeAdapter<ListUserCreditTransactionsOutputBody> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(ListUserCreditTransactionsOutputBody.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<BaseResponseCreated>() {
+       return (TypeAdapter<T>) new TypeAdapter<ListUserCreditTransactionsOutputBody>() {
            @Override
-           public void write(JsonWriter out, BaseResponseCreated value) throws IOException {
+           public void write(JsonWriter out, ListUserCreditTransactionsOutputBody value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              obj.remove("additionalProperties");
              // serialize additional properties
@@ -379,12 +278,12 @@ public class BaseResponseCreated {
            }
 
            @Override
-           public BaseResponseCreated read(JsonReader in) throws IOException {
+           public ListUserCreditTransactionsOutputBody read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             BaseResponseCreated instance = thisAdapter.fromJsonTree(jsonObj);
+             ListUserCreditTransactionsOutputBody instance = thisAdapter.fromJsonTree(jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type
@@ -411,18 +310,18 @@ public class BaseResponseCreated {
   }
 
   /**
-   * Create an instance of BaseResponseCreated given an JSON string
+   * Create an instance of ListUserCreditTransactionsOutputBody given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of BaseResponseCreated
-   * @throws IOException if the JSON string is invalid with respect to BaseResponseCreated
+   * @return An instance of ListUserCreditTransactionsOutputBody
+   * @throws IOException if the JSON string is invalid with respect to ListUserCreditTransactionsOutputBody
    */
-  public static BaseResponseCreated fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, BaseResponseCreated.class);
+  public static ListUserCreditTransactionsOutputBody fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, ListUserCreditTransactionsOutputBody.class);
   }
 
   /**
-   * Convert an instance of BaseResponseCreated to an JSON string
+   * Convert an instance of ListUserCreditTransactionsOutputBody to an JSON string
    *
    * @return JSON string
    */

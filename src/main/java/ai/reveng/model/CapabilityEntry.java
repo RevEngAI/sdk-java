@@ -49,6 +49,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CapabilityEntry {
+  public static final String SERIALIZED_NAME_ADDRESS_SPACE = "address_space";
+  @SerializedName(SERIALIZED_NAME_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String addressSpace;
+
   public static final String SERIALIZED_NAME_CAPABILITY = "capability";
   @SerializedName(SERIALIZED_NAME_CAPABILITY)
   @javax.annotation.Nonnull
@@ -81,6 +86,25 @@ public class CapabilityEntry {
 
   public CapabilityEntry() {
   }
+
+  public CapabilityEntry addressSpace(@javax.annotation.Nullable String addressSpace) {
+    this.addressSpace = addressSpace;
+    return this;
+  }
+
+  /**
+   * The function&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return addressSpace
+   */
+  @javax.annotation.Nullable
+  public String getAddressSpace() {
+    return addressSpace;
+  }
+
+  public void setAddressSpace(@javax.annotation.Nullable String addressSpace) {
+    this.addressSpace = addressSpace;
+  }
+
 
   public CapabilityEntry capability(@javax.annotation.Nonnull String capability) {
     this.capability = capability;
@@ -250,7 +274,8 @@ public class CapabilityEntry {
       return false;
     }
     CapabilityEntry capabilityEntry = (CapabilityEntry) o;
-    return Objects.equals(this.capability, capabilityEntry.capability) &&
+    return Objects.equals(this.addressSpace, capabilityEntry.addressSpace) &&
+        Objects.equals(this.capability, capabilityEntry.capability) &&
         Objects.equals(this.description, capabilityEntry.description) &&
         Objects.equals(this.functionId, capabilityEntry.functionId) &&
         Objects.equals(this.functionName, capabilityEntry.functionName) &&
@@ -261,13 +286,14 @@ public class CapabilityEntry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(capability, description, functionId, functionName, type, vaddr, additionalProperties);
+    return Objects.hash(addressSpace, capability, description, functionId, functionName, type, vaddr, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CapabilityEntry {\n");
+    sb.append("    addressSpace: ").append(toIndentedString(addressSpace)).append("\n");
     sb.append("    capability: ").append(toIndentedString(capability)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
@@ -293,7 +319,7 @@ public class CapabilityEntry {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("capability", "description", "function_id", "function_name", "type", "vaddr"));
+    openapiFields = new HashSet<String>(Arrays.asList("address_space", "capability", "description", "function_id", "function_name", "type", "vaddr"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("capability", "description", "function_id", "function_name", "type", "vaddr"));
@@ -319,6 +345,9 @@ public class CapabilityEntry {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("address_space") != null && !jsonObj.get("address_space").isJsonNull()) && !jsonObj.get("address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("address_space").toString()));
+      }
       if (!jsonObj.get("capability").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `capability` to be a primitive type in the JSON string but got `%s`", jsonObj.get("capability").toString()));
       }

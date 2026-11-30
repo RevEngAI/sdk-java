@@ -28,6 +28,8 @@ import java.io.IOException;
 
 import ai.reveng.model.APIError;
 import ai.reveng.model.GetCreditEstimatesOutputBody;
+import ai.reveng.model.ListUserCreditTransactionsOutputBody;
+import java.time.OffsetDateTime;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -82,7 +84,7 @@ public class BillingApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 0 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call v3GetCreditEstimatesCall(final ApiCallback _callback) throws ApiException {
@@ -145,7 +147,7 @@ public class BillingApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 0 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
     public GetCreditEstimatesOutputBody v3GetCreditEstimates() throws ApiException {
@@ -163,7 +165,7 @@ public class BillingApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 0 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<GetCreditEstimatesOutputBody> v3GetCreditEstimatesWithHttpInfo() throws ApiException {
@@ -183,13 +185,228 @@ public class BillingApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 0 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call v3GetCreditEstimatesAsync(final ApiCallback<GetCreditEstimatesOutputBody> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = v3GetCreditEstimatesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCreditEstimatesOutputBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3ListUserCreditTransactions
+     * @param userId User whose credit history to list (required)
+     * @param pageSize Maximum number of entries in the page (optional, default to 100)
+     * @param nextPageToken Opaque cursor from a previous response&#39;s next_page_token. Send the same filters with it (optional)
+     * @param analysisId Only entries for this analysis. Cannot be combined with without_analysis (optional)
+     * @param withoutAnalysis Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id (optional)
+     * @param direction Only entries in one of these directions. Leave empty for all (optional)
+     * @param kind Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all (optional)
+     * @param refundStatus refunded keeps only refunded charges and their refunds; not_refunded drops them (optional, default to any)
+     * @param from Only entries at or after this time, in RFC 3339 (optional)
+     * @param to Only entries before this time, in RFC 3339. Must be after from (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListUserCreditTransactionsCall(@javax.annotation.Nonnull Long userId, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable Long analysisId, @javax.annotation.Nullable Boolean withoutAnalysis, @javax.annotation.Nullable List<String> direction, @javax.annotation.Nullable List<String> kind, @javax.annotation.Nullable String refundStatus, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/users/{user_id}/credit-transactions"
+            .replace("{" + "user_id" + "}", localVarApiClient.escapeString(userId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page_size", pageSize));
+        }
+
+        if (nextPageToken != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("next_page_token", nextPageToken));
+        }
+
+        if (analysisId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("analysis_id", analysisId));
+        }
+
+        if (withoutAnalysis != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("without_analysis", withoutAnalysis));
+        }
+
+        if (direction != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "direction", direction));
+        }
+
+        if (kind != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "kind", kind));
+        }
+
+        if (refundStatus != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("refund_status", refundStatus));
+        }
+
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3ListUserCreditTransactionsValidateBeforeCall(@javax.annotation.Nonnull Long userId, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable Long analysisId, @javax.annotation.Nullable Boolean withoutAnalysis, @javax.annotation.Nullable List<String> direction, @javax.annotation.Nullable List<String> kind, @javax.annotation.Nullable String refundStatus, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'userId' is set
+        if (userId == null) {
+            throw new ApiException("Missing the required parameter 'userId' when calling v3ListUserCreditTransactions(Async)");
+        }
+
+        return v3ListUserCreditTransactionsCall(userId, pageSize, nextPageToken, analysisId, withoutAnalysis, direction, kind, refundStatus, from, to, _callback);
+
+    }
+
+    /**
+     * List a user&#39;s credit transactions
+     * Returns every movement of the user&#39;s credits, newest first: charges, refunds of charges, and balance sets such as sign-up grants, subscription payments, monthly resets and admin adjustments. Amounts and balances are in units; 1000 units are 1 credit. Only the user themself, or a superadmin, may call it.  **Error codes:** - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request
+     * @param userId User whose credit history to list (required)
+     * @param pageSize Maximum number of entries in the page (optional, default to 100)
+     * @param nextPageToken Opaque cursor from a previous response&#39;s next_page_token. Send the same filters with it (optional)
+     * @param analysisId Only entries for this analysis. Cannot be combined with without_analysis (optional)
+     * @param withoutAnalysis Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id (optional)
+     * @param direction Only entries in one of these directions. Leave empty for all (optional)
+     * @param kind Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all (optional)
+     * @param refundStatus refunded keeps only refunded charges and their refunds; not_refunded drops them (optional, default to any)
+     * @param from Only entries at or after this time, in RFC 3339 (optional)
+     * @param to Only entries before this time, in RFC 3339. Must be after from (optional)
+     * @return ListUserCreditTransactionsOutputBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListUserCreditTransactionsOutputBody v3ListUserCreditTransactions(@javax.annotation.Nonnull Long userId, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable Long analysisId, @javax.annotation.Nullable Boolean withoutAnalysis, @javax.annotation.Nullable List<String> direction, @javax.annotation.Nullable List<String> kind, @javax.annotation.Nullable String refundStatus, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
+        ApiResponse<ListUserCreditTransactionsOutputBody> localVarResp = v3ListUserCreditTransactionsWithHttpInfo(userId, pageSize, nextPageToken, analysisId, withoutAnalysis, direction, kind, refundStatus, from, to);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List a user&#39;s credit transactions
+     * Returns every movement of the user&#39;s credits, newest first: charges, refunds of charges, and balance sets such as sign-up grants, subscription payments, monthly resets and admin adjustments. Amounts and balances are in units; 1000 units are 1 credit. Only the user themself, or a superadmin, may call it.  **Error codes:** - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request
+     * @param userId User whose credit history to list (required)
+     * @param pageSize Maximum number of entries in the page (optional, default to 100)
+     * @param nextPageToken Opaque cursor from a previous response&#39;s next_page_token. Send the same filters with it (optional)
+     * @param analysisId Only entries for this analysis. Cannot be combined with without_analysis (optional)
+     * @param withoutAnalysis Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id (optional)
+     * @param direction Only entries in one of these directions. Leave empty for all (optional)
+     * @param kind Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all (optional)
+     * @param refundStatus refunded keeps only refunded charges and their refunds; not_refunded drops them (optional, default to any)
+     * @param from Only entries at or after this time, in RFC 3339 (optional)
+     * @param to Only entries before this time, in RFC 3339. Must be after from (optional)
+     * @return ApiResponse&lt;ListUserCreditTransactionsOutputBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListUserCreditTransactionsOutputBody> v3ListUserCreditTransactionsWithHttpInfo(@javax.annotation.Nonnull Long userId, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable Long analysisId, @javax.annotation.Nullable Boolean withoutAnalysis, @javax.annotation.Nullable List<String> direction, @javax.annotation.Nullable List<String> kind, @javax.annotation.Nullable String refundStatus, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
+        okhttp3.Call localVarCall = v3ListUserCreditTransactionsValidateBeforeCall(userId, pageSize, nextPageToken, analysisId, withoutAnalysis, direction, kind, refundStatus, from, to, null);
+        Type localVarReturnType = new TypeToken<ListUserCreditTransactionsOutputBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List a user&#39;s credit transactions (asynchronously)
+     * Returns every movement of the user&#39;s credits, newest first: charges, refunds of charges, and balance sets such as sign-up grants, subscription payments, monthly resets and admin adjustments. Amounts and balances are in units; 1000 units are 1 credit. Only the user themself, or a superadmin, may call it.  **Error codes:** - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request
+     * @param userId User whose credit history to list (required)
+     * @param pageSize Maximum number of entries in the page (optional, default to 100)
+     * @param nextPageToken Opaque cursor from a previous response&#39;s next_page_token. Send the same filters with it (optional)
+     * @param analysisId Only entries for this analysis. Cannot be combined with without_analysis (optional)
+     * @param withoutAnalysis Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id (optional)
+     * @param direction Only entries in one of these directions. Leave empty for all (optional)
+     * @param kind Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all (optional)
+     * @param refundStatus refunded keeps only refunded charges and their refunds; not_refunded drops them (optional, default to any)
+     * @param from Only entries at or after this time, in RFC 3339 (optional)
+     * @param to Only entries before this time, in RFC 3339. Must be after from (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListUserCreditTransactionsAsync(@javax.annotation.Nonnull Long userId, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable Long analysisId, @javax.annotation.Nullable Boolean withoutAnalysis, @javax.annotation.Nullable List<String> direction, @javax.annotation.Nullable List<String> kind, @javax.annotation.Nullable String refundStatus, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback<ListUserCreditTransactionsOutputBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3ListUserCreditTransactionsValidateBeforeCall(userId, pageSize, nextPageToken, analysisId, withoutAnalysis, direction, kind, refundStatus, from, to, _callback);
+        Type localVarReturnType = new TypeToken<ListUserCreditTransactionsOutputBody>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

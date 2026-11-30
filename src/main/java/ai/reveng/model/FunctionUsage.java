@@ -56,6 +56,11 @@ public class FunctionUsage {
   @javax.annotation.Nullable
   private List<Integer> decompLines;
 
+  public static final String SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE = "function_address_space";
+  @SerializedName(SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String functionAddressSpace;
+
   public static final String SERIALIZED_NAME_FUNCTION_ID = "function_id";
   @SerializedName(SERIALIZED_NAME_FUNCTION_ID)
   @javax.annotation.Nonnull
@@ -103,6 +108,25 @@ public class FunctionUsage {
 
   public void setDecompLines(@javax.annotation.Nullable List<Integer> decompLines) {
     this.decompLines = decompLines;
+  }
+
+
+  public FunctionUsage functionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
+    return this;
+  }
+
+  /**
+   * The function&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return functionAddressSpace
+   */
+  @javax.annotation.Nullable
+  public String getFunctionAddressSpace() {
+    return functionAddressSpace;
+  }
+
+  public void setFunctionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
   }
 
 
@@ -237,6 +261,7 @@ public class FunctionUsage {
     }
     FunctionUsage functionUsage = (FunctionUsage) o;
     return Objects.equals(this.decompLines, functionUsage.decompLines) &&
+        Objects.equals(this.functionAddressSpace, functionUsage.functionAddressSpace) &&
         Objects.equals(this.functionId, functionUsage.functionId) &&
         Objects.equals(this.functionName, functionUsage.functionName) &&
         Objects.equals(this.functionVaddr, functionUsage.functionVaddr) &&
@@ -246,7 +271,7 @@ public class FunctionUsage {
 
   @Override
   public int hashCode() {
-    return Objects.hash(decompLines, functionId, functionName, functionVaddr, refCount, additionalProperties);
+    return Objects.hash(decompLines, functionAddressSpace, functionId, functionName, functionVaddr, refCount, additionalProperties);
   }
 
   @Override
@@ -254,6 +279,7 @@ public class FunctionUsage {
     StringBuilder sb = new StringBuilder();
     sb.append("class FunctionUsage {\n");
     sb.append("    decompLines: ").append(toIndentedString(decompLines)).append("\n");
+    sb.append("    functionAddressSpace: ").append(toIndentedString(functionAddressSpace)).append("\n");
     sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
     sb.append("    functionName: ").append(toIndentedString(functionName)).append("\n");
     sb.append("    functionVaddr: ").append(toIndentedString(functionVaddr)).append("\n");
@@ -277,7 +303,7 @@ public class FunctionUsage {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("decomp_lines", "function_id", "function_name", "function_vaddr", "ref_count"));
+    openapiFields = new HashSet<String>(Arrays.asList("decomp_lines", "function_address_space", "function_id", "function_name", "function_vaddr", "ref_count"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("decomp_lines", "function_id", "function_name", "function_vaddr", "ref_count"));
@@ -308,6 +334,9 @@ public class FunctionUsage {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("decomp_lines").isJsonArray() && !jsonObj.get("decomp_lines").isJsonNull()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `decomp_lines` to be an array in the JSON string but got `%s`", jsonObj.get("decomp_lines").toString()));
+      }
+      if ((jsonObj.get("function_address_space") != null && !jsonObj.get("function_address_space").isJsonNull()) && !jsonObj.get("function_address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_address_space").toString()));
       }
       if (!jsonObj.get("function_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_name").toString()));

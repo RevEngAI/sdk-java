@@ -13,19 +13,13 @@
 package ai.reveng.model;
 
 import java.util.Objects;
-import ai.reveng.model.AnalysisFunctions;
-import ai.reveng.model.ErrorModel;
-import ai.reveng.model.MetaModel;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,138 +45,34 @@ import java.util.Set;
 import ai.reveng.invoker.JSON;
 
 /**
- * BaseResponseAnalysisFunctions
+ * AbortPostprocessOutputBody
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class BaseResponseAnalysisFunctions {
+public class AbortPostprocessOutputBody {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
-  @javax.annotation.Nullable
-  private Boolean status = true;
+  @javax.annotation.Nonnull
+  private Boolean status;
 
-  public static final String SERIALIZED_NAME_DATA = "data";
-  @SerializedName(SERIALIZED_NAME_DATA)
-  @javax.annotation.Nullable
-  private AnalysisFunctions data;
-
-  public static final String SERIALIZED_NAME_MESSAGE = "message";
-  @SerializedName(SERIALIZED_NAME_MESSAGE)
-  @javax.annotation.Nullable
-  private String message;
-
-  public static final String SERIALIZED_NAME_ERRORS = "errors";
-  @SerializedName(SERIALIZED_NAME_ERRORS)
-  @javax.annotation.Nullable
-  private List<ErrorModel> errors;
-
-  public static final String SERIALIZED_NAME_META = "meta";
-  @SerializedName(SERIALIZED_NAME_META)
-  @javax.annotation.Nullable
-  private MetaModel meta;
-
-  public BaseResponseAnalysisFunctions() {
+  public AbortPostprocessOutputBody() {
   }
 
-  public BaseResponseAnalysisFunctions status(@javax.annotation.Nullable Boolean status) {
+  public AbortPostprocessOutputBody status(@javax.annotation.Nonnull Boolean status) {
     this.status = status;
     return this;
   }
 
   /**
-   * Response status on whether the request succeeded
+   * Get status
    * @return status
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public Boolean getStatus() {
     return status;
   }
 
-  public void setStatus(@javax.annotation.Nullable Boolean status) {
+  public void setStatus(@javax.annotation.Nonnull Boolean status) {
     this.status = status;
-  }
-
-
-  public BaseResponseAnalysisFunctions data(@javax.annotation.Nullable AnalysisFunctions data) {
-    this.data = data;
-    return this;
-  }
-
-  /**
-   * Response data
-   * @return data
-   */
-  @javax.annotation.Nullable
-  public AnalysisFunctions getData() {
-    return data;
-  }
-
-  public void setData(@javax.annotation.Nullable AnalysisFunctions data) {
-    this.data = data;
-  }
-
-
-  public BaseResponseAnalysisFunctions message(@javax.annotation.Nullable String message) {
-    this.message = message;
-    return this;
-  }
-
-  /**
-   * Response message
-   * @return message
-   */
-  @javax.annotation.Nullable
-  public String getMessage() {
-    return message;
-  }
-
-  public void setMessage(@javax.annotation.Nullable String message) {
-    this.message = message;
-  }
-
-
-  public BaseResponseAnalysisFunctions errors(@javax.annotation.Nullable List<ErrorModel> errors) {
-    this.errors = errors;
-    return this;
-  }
-
-  public BaseResponseAnalysisFunctions addErrorsItem(ErrorModel errorsItem) {
-    if (this.errors == null) {
-      this.errors = new ArrayList<>();
-    }
-    this.errors.add(errorsItem);
-    return this;
-  }
-
-  /**
-   * List of errors
-   * @return errors
-   */
-  @javax.annotation.Nullable
-  public List<ErrorModel> getErrors() {
-    return errors;
-  }
-
-  public void setErrors(@javax.annotation.Nullable List<ErrorModel> errors) {
-    this.errors = errors;
-  }
-
-
-  public BaseResponseAnalysisFunctions meta(@javax.annotation.Nullable MetaModel meta) {
-    this.meta = meta;
-    return this;
-  }
-
-  /**
-   * Metadata
-   * @return meta
-   */
-  @javax.annotation.Nullable
-  public MetaModel getMeta() {
-    return meta;
-  }
-
-  public void setMeta(@javax.annotation.Nullable MetaModel meta) {
-    this.meta = meta;
   }
 
   /**
@@ -198,9 +88,9 @@ public class BaseResponseAnalysisFunctions {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the BaseResponseAnalysisFunctions instance itself
+   * @return the AbortPostprocessOutputBody instance itself
    */
-  public BaseResponseAnalysisFunctions putAdditionalProperty(String key, Object value) {
+  public AbortPostprocessOutputBody putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -239,40 +129,21 @@ public class BaseResponseAnalysisFunctions {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    BaseResponseAnalysisFunctions baseResponseAnalysisFunctions = (BaseResponseAnalysisFunctions) o;
-    return Objects.equals(this.status, baseResponseAnalysisFunctions.status) &&
-        Objects.equals(this.data, baseResponseAnalysisFunctions.data) &&
-        Objects.equals(this.message, baseResponseAnalysisFunctions.message) &&
-        Objects.equals(this.errors, baseResponseAnalysisFunctions.errors) &&
-        Objects.equals(this.meta, baseResponseAnalysisFunctions.meta)&&
-        Objects.equals(this.additionalProperties, baseResponseAnalysisFunctions.additionalProperties);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    AbortPostprocessOutputBody abortPostprocessOutputBody = (AbortPostprocessOutputBody) o;
+    return Objects.equals(this.status, abortPostprocessOutputBody.status)&&
+        Objects.equals(this.additionalProperties, abortPostprocessOutputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, data, message, errors, meta, additionalProperties);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(status, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class BaseResponseAnalysisFunctions {\n");
+    sb.append("class AbortPostprocessOutputBody {\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    message: ").append(toIndentedString(message)).append("\n");
-    sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
-    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -292,66 +163,48 @@ public class BaseResponseAnalysisFunctions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("status", "data", "message", "errors", "meta"));
+    openapiFields = new HashSet<String>(Arrays.asList("status"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("status"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to BaseResponseAnalysisFunctions
+   * @throws IOException if the JSON Element is invalid with respect to AbortPostprocessOutputBody
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!BaseResponseAnalysisFunctions.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in BaseResponseAnalysisFunctions is not found in the empty JSON string", BaseResponseAnalysisFunctions.openapiRequiredFields.toString()));
+        if (!AbortPostprocessOutputBody.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in AbortPostprocessOutputBody is not found in the empty JSON string", AbortPostprocessOutputBody.openapiRequiredFields.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : AbortPostprocessOutputBody.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `data`
-      if (jsonObj.get("data") != null && !jsonObj.get("data").isJsonNull()) {
-        AnalysisFunctions.validateJsonElement(jsonObj.get("data"));
-      }
-      if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
-      }
-      if (jsonObj.get("errors") != null && !jsonObj.get("errors").isJsonNull()) {
-        JsonArray jsonArrayerrors = jsonObj.getAsJsonArray("errors");
-        if (jsonArrayerrors != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("errors").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `errors` to be an array in the JSON string but got `%s`", jsonObj.get("errors").toString()));
-          }
-
-          // validate the optional field `errors` (array)
-          for (int i = 0; i < jsonArrayerrors.size(); i++) {
-            ErrorModel.validateJsonElement(jsonArrayerrors.get(i));
-          };
-        }
-      }
-      // validate the optional field `meta`
-      if (jsonObj.get("meta") != null && !jsonObj.get("meta").isJsonNull()) {
-        MetaModel.validateJsonElement(jsonObj.get("meta"));
-      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!BaseResponseAnalysisFunctions.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'BaseResponseAnalysisFunctions' and its subtypes
+       if (!AbortPostprocessOutputBody.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'AbortPostprocessOutputBody' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<BaseResponseAnalysisFunctions> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(BaseResponseAnalysisFunctions.class));
+       final TypeAdapter<AbortPostprocessOutputBody> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(AbortPostprocessOutputBody.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<BaseResponseAnalysisFunctions>() {
+       return (TypeAdapter<T>) new TypeAdapter<AbortPostprocessOutputBody>() {
            @Override
-           public void write(JsonWriter out, BaseResponseAnalysisFunctions value) throws IOException {
+           public void write(JsonWriter out, AbortPostprocessOutputBody value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              obj.remove("additionalProperties");
              // serialize additional properties
@@ -379,12 +232,12 @@ public class BaseResponseAnalysisFunctions {
            }
 
            @Override
-           public BaseResponseAnalysisFunctions read(JsonReader in) throws IOException {
+           public AbortPostprocessOutputBody read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             BaseResponseAnalysisFunctions instance = thisAdapter.fromJsonTree(jsonObj);
+             AbortPostprocessOutputBody instance = thisAdapter.fromJsonTree(jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type
@@ -411,18 +264,18 @@ public class BaseResponseAnalysisFunctions {
   }
 
   /**
-   * Create an instance of BaseResponseAnalysisFunctions given an JSON string
+   * Create an instance of AbortPostprocessOutputBody given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of BaseResponseAnalysisFunctions
-   * @throws IOException if the JSON string is invalid with respect to BaseResponseAnalysisFunctions
+   * @return An instance of AbortPostprocessOutputBody
+   * @throws IOException if the JSON string is invalid with respect to AbortPostprocessOutputBody
    */
-  public static BaseResponseAnalysisFunctions fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, BaseResponseAnalysisFunctions.class);
+  public static AbortPostprocessOutputBody fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, AbortPostprocessOutputBody.class);
   }
 
   /**
-   * Convert an instance of BaseResponseAnalysisFunctions to an JSON string
+   * Convert an instance of AbortPostprocessOutputBody to an JSON string
    *
    * @return JSON string
    */

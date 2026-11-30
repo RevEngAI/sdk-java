@@ -7,9 +7,11 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**calleeAddressSpace** | **String** | The callee&#39;s address space. Absent for the binary&#39;s primary address space. |  [optional] |
 |**calleeFunctionId** | **Long** |  |  [optional] |
 |**calleeName** | **String** |  |  [optional] |
 |**calleeVaddr** | **Long** |  |  |
+|**callerAddressSpace** | **String** | The caller&#39;s address space. Absent for the binary&#39;s primary address space. |  [optional] |
 |**callerFunctionId** | **Long** |  |  |
 |**callerName** | **String** |  |  [optional] |
 |**callerVaddr** | **Long** | Entry vaddr of the caller function (joined from function_t). |  |

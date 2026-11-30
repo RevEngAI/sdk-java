@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**matchId** | **String** | Opaque token for this matching run. Pass it to the GET/status endpoints&#39; match_id query parameter to fetch this exact run. |  |
 |**messages** | **List&lt;ProgressMessage&gt;** | Log messages emitted during execution |  |
+|**passes** | **List&lt;ProgressPass&gt;** | Conditional sub-units of a step, in planned order, including ones that were skipped. Absent when the workflow reports none. |  [optional] |
 |**percent** | **Long** | Overall completion as a percentage, weighted by step duration |  |
 |**status** | [**StatusEnum**](#StatusEnum) | Current workflow status |  |
 |**step** | **String** | Name of the current step |  |

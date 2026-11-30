@@ -57,6 +57,11 @@ public class ResolvedEntity {
   @javax.annotation.Nullable
   private String addrToken;
 
+  public static final String SERIALIZED_NAME_ADDRESS_SPACE = "address_space";
+  @SerializedName(SERIALIZED_NAME_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String addressSpace;
+
   public static final String SERIALIZED_NAME_ALL_ADDR_TOKENS = "all_addr_tokens";
   @SerializedName(SERIALIZED_NAME_ALL_ADDR_TOKENS)
   @javax.annotation.Nullable
@@ -324,6 +329,25 @@ public class ResolvedEntity {
 
   public void setAddrToken(@javax.annotation.Nullable String addrToken) {
     this.addrToken = addrToken;
+  }
+
+
+  public ResolvedEntity addressSpace(@javax.annotation.Nullable String addressSpace) {
+    this.addressSpace = addressSpace;
+    return this;
+  }
+
+  /**
+   * Get addressSpace
+   * @return addressSpace
+   */
+  @javax.annotation.Nullable
+  public String getAddressSpace() {
+    return addressSpace;
+  }
+
+  public void setAddressSpace(@javax.annotation.Nullable String addressSpace) {
+    this.addressSpace = addressSpace;
   }
 
 
@@ -884,6 +908,7 @@ public class ResolvedEntity {
     }
     ResolvedEntity resolvedEntity = (ResolvedEntity) o;
     return Objects.equals(this.addrToken, resolvedEntity.addrToken) &&
+        Objects.equals(this.addressSpace, resolvedEntity.addressSpace) &&
         Objects.equals(this.allAddrTokens, resolvedEntity.allAddrTokens) &&
         Objects.equals(this.bitOffset, resolvedEntity.bitOffset) &&
         Objects.equals(this.byteOffset, resolvedEntity.byteOffset) &&
@@ -919,7 +944,7 @@ public class ResolvedEntity {
 
   @Override
   public int hashCode() {
-    return Objects.hash(addrToken, allAddrTokens, bitOffset, byteOffset, byteSize, count, dataTypeIndex, fieldStatus, functionId, importedFunctionId, kind, name, nameSource, needsNaming, provenance, resolvedName, suggestedName, suggestedType, suggestionConfidence, token, typeIndex, typeSource, vaddr, value, valueConfidence, valueKind, valueType, additionalProperties);
+    return Objects.hash(addrToken, addressSpace, allAddrTokens, bitOffset, byteOffset, byteSize, count, dataTypeIndex, fieldStatus, functionId, importedFunctionId, kind, name, nameSource, needsNaming, provenance, resolvedName, suggestedName, suggestedType, suggestionConfidence, token, typeIndex, typeSource, vaddr, value, valueConfidence, valueKind, valueType, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -934,6 +959,7 @@ public class ResolvedEntity {
     StringBuilder sb = new StringBuilder();
     sb.append("class ResolvedEntity {\n");
     sb.append("    addrToken: ").append(toIndentedString(addrToken)).append("\n");
+    sb.append("    addressSpace: ").append(toIndentedString(addressSpace)).append("\n");
     sb.append("    allAddrTokens: ").append(toIndentedString(allAddrTokens)).append("\n");
     sb.append("    bitOffset: ").append(toIndentedString(bitOffset)).append("\n");
     sb.append("    byteOffset: ").append(toIndentedString(byteOffset)).append("\n");
@@ -979,7 +1005,7 @@ public class ResolvedEntity {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("addr_token", "all_addr_tokens", "bit_offset", "byte_offset", "byte_size", "count", "data_type_index", "field_status", "function_id", "imported_function_id", "kind", "name", "name_source", "needs_naming", "provenance", "resolved_name", "suggested_name", "suggested_type", "suggestion_confidence", "token", "type_index", "type_source", "vaddr", "value", "value_confidence", "value_kind", "value_type"));
+    openapiFields = new HashSet<String>(Arrays.asList("addr_token", "address_space", "all_addr_tokens", "bit_offset", "byte_offset", "byte_size", "count", "data_type_index", "field_status", "function_id", "imported_function_id", "kind", "name", "name_source", "needs_naming", "provenance", "resolved_name", "suggested_name", "suggested_type", "suggestion_confidence", "token", "type_index", "type_source", "vaddr", "value", "value_confidence", "value_kind", "value_type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("addr_token", "all_addr_tokens", "bit_offset", "byte_offset", "byte_size", "count", "data_type_index", "kind", "name", "name_source", "needs_naming", "provenance", "resolved_name", "suggested_type", "suggestion_confidence", "token", "type_index", "type_source", "vaddr", "value", "value_confidence", "value_kind", "value_type"));
@@ -1007,6 +1033,9 @@ public class ResolvedEntity {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("addr_token") != null && !jsonObj.get("addr_token").isJsonNull()) && !jsonObj.get("addr_token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `addr_token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("addr_token").toString()));
+      }
+      if ((jsonObj.get("address_space") != null && !jsonObj.get("address_space").isJsonNull()) && !jsonObj.get("address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("address_space").toString()));
       }
       // ensure the required json array is present
       if (jsonObj.get("all_addr_tokens") == null) {

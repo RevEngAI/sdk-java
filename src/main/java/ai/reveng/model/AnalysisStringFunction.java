@@ -49,6 +49,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AnalysisStringFunction {
+  public static final String SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE = "function_address_space";
+  @SerializedName(SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String functionAddressSpace;
+
   public static final String SERIALIZED_NAME_FUNCTION_ID = "function_id";
   @SerializedName(SERIALIZED_NAME_FUNCTION_ID)
   @javax.annotation.Nullable
@@ -61,6 +66,25 @@ public class AnalysisStringFunction {
 
   public AnalysisStringFunction() {
   }
+
+  public AnalysisStringFunction functionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
+    return this;
+  }
+
+  /**
+   * The function&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return functionAddressSpace
+   */
+  @javax.annotation.Nullable
+  public String getFunctionAddressSpace() {
+    return functionAddressSpace;
+  }
+
+  public void setFunctionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
+  }
+
 
   public AnalysisStringFunction functionId(@javax.annotation.Nullable Long functionId) {
     this.functionId = functionId;
@@ -154,20 +178,22 @@ public class AnalysisStringFunction {
       return false;
     }
     AnalysisStringFunction analysisStringFunction = (AnalysisStringFunction) o;
-    return Objects.equals(this.functionId, analysisStringFunction.functionId) &&
+    return Objects.equals(this.functionAddressSpace, analysisStringFunction.functionAddressSpace) &&
+        Objects.equals(this.functionId, analysisStringFunction.functionId) &&
         Objects.equals(this.functionVaddr, analysisStringFunction.functionVaddr)&&
         Objects.equals(this.additionalProperties, analysisStringFunction.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(functionId, functionVaddr, additionalProperties);
+    return Objects.hash(functionAddressSpace, functionId, functionVaddr, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AnalysisStringFunction {\n");
+    sb.append("    functionAddressSpace: ").append(toIndentedString(functionAddressSpace)).append("\n");
     sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
     sb.append("    functionVaddr: ").append(toIndentedString(functionVaddr)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -189,7 +215,7 @@ public class AnalysisStringFunction {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("function_id", "function_vaddr"));
+    openapiFields = new HashSet<String>(Arrays.asList("function_address_space", "function_id", "function_vaddr"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("function_id", "function_vaddr"));
@@ -215,6 +241,9 @@ public class AnalysisStringFunction {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("function_address_space") != null && !jsonObj.get("function_address_space").isJsonNull()) && !jsonObj.get("function_address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_address_space").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

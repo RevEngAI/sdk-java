@@ -49,6 +49,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ImportedFunctionCallerEntry {
+  public static final String SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE = "function_address_space";
+  @SerializedName(SERIALIZED_NAME_FUNCTION_ADDRESS_SPACE)
+  @javax.annotation.Nullable
+  private String functionAddressSpace;
+
   public static final String SERIALIZED_NAME_FUNCTION_ID = "function_id";
   @SerializedName(SERIALIZED_NAME_FUNCTION_ID)
   @javax.annotation.Nonnull
@@ -71,6 +76,25 @@ public class ImportedFunctionCallerEntry {
 
   public ImportedFunctionCallerEntry() {
   }
+
+  public ImportedFunctionCallerEntry functionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
+    return this;
+  }
+
+  /**
+   * The caller&#39;s address space. Absent for the binary&#39;s primary address space.
+   * @return functionAddressSpace
+   */
+  @javax.annotation.Nullable
+  public String getFunctionAddressSpace() {
+    return functionAddressSpace;
+  }
+
+  public void setFunctionAddressSpace(@javax.annotation.Nullable String functionAddressSpace) {
+    this.functionAddressSpace = functionAddressSpace;
+  }
+
 
   public ImportedFunctionCallerEntry functionId(@javax.annotation.Nonnull Long functionId) {
     this.functionId = functionId;
@@ -202,7 +226,8 @@ public class ImportedFunctionCallerEntry {
       return false;
     }
     ImportedFunctionCallerEntry importedFunctionCallerEntry = (ImportedFunctionCallerEntry) o;
-    return Objects.equals(this.functionId, importedFunctionCallerEntry.functionId) &&
+    return Objects.equals(this.functionAddressSpace, importedFunctionCallerEntry.functionAddressSpace) &&
+        Objects.equals(this.functionId, importedFunctionCallerEntry.functionId) &&
         Objects.equals(this.functionName, importedFunctionCallerEntry.functionName) &&
         Objects.equals(this.functionVaddr, importedFunctionCallerEntry.functionVaddr) &&
         Objects.equals(this.stubVaddr, importedFunctionCallerEntry.stubVaddr)&&
@@ -211,13 +236,14 @@ public class ImportedFunctionCallerEntry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(functionId, functionName, functionVaddr, stubVaddr, additionalProperties);
+    return Objects.hash(functionAddressSpace, functionId, functionName, functionVaddr, stubVaddr, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImportedFunctionCallerEntry {\n");
+    sb.append("    functionAddressSpace: ").append(toIndentedString(functionAddressSpace)).append("\n");
     sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
     sb.append("    functionName: ").append(toIndentedString(functionName)).append("\n");
     sb.append("    functionVaddr: ").append(toIndentedString(functionVaddr)).append("\n");
@@ -241,7 +267,7 @@ public class ImportedFunctionCallerEntry {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("function_id", "function_name", "function_vaddr", "stub_vaddr"));
+    openapiFields = new HashSet<String>(Arrays.asList("function_address_space", "function_id", "function_name", "function_vaddr", "stub_vaddr"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("function_id", "function_name", "function_vaddr", "stub_vaddr"));
@@ -267,6 +293,9 @@ public class ImportedFunctionCallerEntry {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("function_address_space") != null && !jsonObj.get("function_address_space").isJsonNull()) && !jsonObj.get("function_address_space").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_address_space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_address_space").toString()));
+      }
       if (!jsonObj.get("function_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("function_name").toString()));
       }

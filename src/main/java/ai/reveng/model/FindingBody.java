@@ -20,8 +20,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.google.gson.Gson;
@@ -61,6 +63,11 @@ public class FindingBody {
   @SerializedName(SERIALIZED_NAME_DETAILS)
   @javax.annotation.Nonnull
   private Map<String, Object> details = new HashMap<>();
+
+  public static final String SERIALIZED_NAME_EVIDENCE_IDS = "evidence_ids";
+  @SerializedName(SERIALIZED_NAME_EVIDENCE_IDS)
+  @javax.annotation.Nonnull
+  private List<Long> evidenceIds = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_FINDING_ID = "finding_id";
   @SerializedName(SERIALIZED_NAME_FINDING_ID)
@@ -262,6 +269,33 @@ public class FindingBody {
   }
 
 
+  public FindingBody evidenceIds(@javax.annotation.Nonnull List<Long> evidenceIds) {
+    this.evidenceIds = evidenceIds;
+    return this;
+  }
+
+  public FindingBody addEvidenceIdsItem(Long evidenceIdsItem) {
+    if (this.evidenceIds == null) {
+      this.evidenceIds = new ArrayList<>();
+    }
+    this.evidenceIds.add(evidenceIdsItem);
+    return this;
+  }
+
+  /**
+   * Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out.
+   * @return evidenceIds
+   */
+  @javax.annotation.Nonnull
+  public List<Long> getEvidenceIds() {
+    return evidenceIds;
+  }
+
+  public void setEvidenceIds(@javax.annotation.Nonnull List<Long> evidenceIds) {
+    this.evidenceIds = evidenceIds;
+  }
+
+
   public FindingBody findingId(@javax.annotation.Nonnull Long findingId) {
     this.findingId = findingId;
     return this;
@@ -451,6 +485,7 @@ public class FindingBody {
     FindingBody findingBody = (FindingBody) o;
     return Objects.equals(this.createdAt, findingBody.createdAt) &&
         Objects.equals(this.details, findingBody.details) &&
+        Objects.equals(this.evidenceIds, findingBody.evidenceIds) &&
         Objects.equals(this.findingId, findingBody.findingId) &&
         Objects.equals(this.findingType, findingBody.findingType) &&
         Objects.equals(this.investigationId, findingBody.investigationId) &&
@@ -463,7 +498,7 @@ public class FindingBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, details, findingId, findingType, investigationId, severity, source, summary, title, additionalProperties);
+    return Objects.hash(createdAt, details, evidenceIds, findingId, findingType, investigationId, severity, source, summary, title, additionalProperties);
   }
 
   @Override
@@ -472,6 +507,7 @@ public class FindingBody {
     sb.append("class FindingBody {\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append("    evidenceIds: ").append(toIndentedString(evidenceIds)).append("\n");
     sb.append("    findingId: ").append(toIndentedString(findingId)).append("\n");
     sb.append("    findingType: ").append(toIndentedString(findingType)).append("\n");
     sb.append("    investigationId: ").append(toIndentedString(investigationId)).append("\n");
@@ -498,10 +534,10 @@ public class FindingBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("created_at", "details", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("created_at", "details", "evidence_ids", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("created_at", "details", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("created_at", "details", "evidence_ids", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"));
   }
 
   /**
@@ -524,6 +560,12 @@ public class FindingBody {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the required json array is present
+      if (jsonObj.get("evidence_ids") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("evidence_ids").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `evidence_ids` to be an array in the JSON string but got `%s`", jsonObj.get("evidence_ids").toString()));
+      }
       if (!jsonObj.get("finding_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `finding_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("finding_type").toString()));
       }

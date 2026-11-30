@@ -67,6 +67,67 @@ public class DynamicExecutionRun {
   private String id;
 
   /**
+   * Who started the run
+   */
+  @JsonAdapter(SourceTypeEnum.Adapter.class)
+  public enum SourceTypeEnum {
+    USER("USER"),
+    
+    AI_AGENT("AI_AGENT"),
+    
+    SYSTEM("SYSTEM"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    SourceTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SourceTypeEnum fromValue(String value) {
+      for (SourceTypeEnum b : SourceTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<SourceTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SourceTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SourceTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SourceTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SourceTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SOURCE_TYPE = "source_type";
+  @SerializedName(SERIALIZED_NAME_SOURCE_TYPE)
+  @javax.annotation.Nonnull
+  private SourceTypeEnum sourceType;
+
+  /**
    * Run status
    */
   @JsonAdapter(StatusEnum.Adapter.class)
@@ -189,6 +250,25 @@ public class DynamicExecutionRun {
   }
 
 
+  public DynamicExecutionRun sourceType(@javax.annotation.Nonnull SourceTypeEnum sourceType) {
+    this.sourceType = sourceType;
+    return this;
+  }
+
+  /**
+   * Who started the run
+   * @return sourceType
+   */
+  @javax.annotation.Nonnull
+  public SourceTypeEnum getSourceType() {
+    return sourceType;
+  }
+
+  public void setSourceType(@javax.annotation.Nonnull SourceTypeEnum sourceType) {
+    this.sourceType = sourceType;
+  }
+
+
   public DynamicExecutionRun status(@javax.annotation.Nonnull StatusEnum status) {
     this.status = status;
     return this;
@@ -265,13 +345,14 @@ public class DynamicExecutionRun {
     return Objects.equals(this.config, dynamicExecutionRun.config) &&
         Objects.equals(this.createdAt, dynamicExecutionRun.createdAt) &&
         Objects.equals(this.id, dynamicExecutionRun.id) &&
+        Objects.equals(this.sourceType, dynamicExecutionRun.sourceType) &&
         Objects.equals(this.status, dynamicExecutionRun.status)&&
         Objects.equals(this.additionalProperties, dynamicExecutionRun.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(config, createdAt, id, status, additionalProperties);
+    return Objects.hash(config, createdAt, id, sourceType, status, additionalProperties);
   }
 
   @Override
@@ -281,6 +362,7 @@ public class DynamicExecutionRun {
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -301,10 +383,10 @@ public class DynamicExecutionRun {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("config", "created_at", "id", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("config", "created_at", "id", "source_type", "status"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("config", "created_at", "id", "status"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("config", "created_at", "id", "source_type", "status"));
   }
 
   /**
@@ -330,6 +412,11 @@ public class DynamicExecutionRun {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
+      if (!jsonObj.get("source_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `source_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("source_type").toString()));
+      }
+      // validate the required field `source_type`
+      SourceTypeEnum.validateJsonElement(jsonObj.get("source_type"));
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
       }
