@@ -148,7 +148,7 @@ public class ApiClient {
         json = new JSON();
 
         // Set default User-Agent.
-        setUserAgent("OpenAPI-Generator/4.79.0/java");
+        setUserAgent("OpenAPI-Generator/4.80.0/java");
 
         authentications = new HashMap<String, Authentication>();
     }
