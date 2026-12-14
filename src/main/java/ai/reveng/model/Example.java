@@ -134,6 +134,16 @@ public class Example {
   @javax.annotation.Nonnull
   private OffsetDateTime creation;
 
+  public static final String SERIALIZED_NAME_DETECTED_ARCHITECTURE = "detected_architecture";
+  @SerializedName(SERIALIZED_NAME_DETECTED_ARCHITECTURE)
+  @javax.annotation.Nonnull
+  private String detectedArchitecture;
+
+  public static final String SERIALIZED_NAME_DETECTED_BINARY_TYPE = "detected_binary_type";
+  @SerializedName(SERIALIZED_NAME_DETECTED_BINARY_TYPE)
+  @javax.annotation.Nonnull
+  private String detectedBinaryType;
+
   public static final String SERIALIZED_NAME_IS_OWNER = "is_owner";
   @SerializedName(SERIALIZED_NAME_IS_OWNER)
   @javax.annotation.Nonnull
@@ -144,6 +154,11 @@ public class Example {
   @javax.annotation.Nonnull
   private Long modelId;
 
+  public static final String SERIALIZED_NAME_MODEL_NAME = "model_name";
+  @SerializedName(SERIALIZED_NAME_MODEL_NAME)
+  @javax.annotation.Nonnull
+  private String modelName;
+
   public static final String SERIALIZED_NAME_SHA256_HASH = "sha_256_hash";
   @SerializedName(SERIALIZED_NAME_SHA256_HASH)
   @javax.annotation.Nonnull
@@ -153,6 +168,16 @@ public class Example {
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nonnull
   private String status;
+
+  public static final String SERIALIZED_NAME_SUPPLIED_ARCHITECTURE = "supplied_architecture";
+  @SerializedName(SERIALIZED_NAME_SUPPLIED_ARCHITECTURE)
+  @javax.annotation.Nonnull
+  private String suppliedArchitecture;
+
+  public static final String SERIALIZED_NAME_SUPPLIED_BINARY_TYPE = "supplied_binary_type";
+  @SerializedName(SERIALIZED_NAME_SUPPLIED_BINARY_TYPE)
+  @javax.annotation.Nonnull
+  private String suppliedBinaryType;
 
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
@@ -281,6 +306,44 @@ public class Example {
   }
 
 
+  public Example detectedArchitecture(@javax.annotation.Nonnull String detectedArchitecture) {
+    this.detectedArchitecture = detectedArchitecture;
+    return this;
+  }
+
+  /**
+   * Detected instruction-set architecture; empty when unavailable
+   * @return detectedArchitecture
+   */
+  @javax.annotation.Nonnull
+  public String getDetectedArchitecture() {
+    return detectedArchitecture;
+  }
+
+  public void setDetectedArchitecture(@javax.annotation.Nonnull String detectedArchitecture) {
+    this.detectedArchitecture = detectedArchitecture;
+  }
+
+
+  public Example detectedBinaryType(@javax.annotation.Nonnull String detectedBinaryType) {
+    this.detectedBinaryType = detectedBinaryType;
+    return this;
+  }
+
+  /**
+   * Detected operating-system platform; empty when unavailable
+   * @return detectedBinaryType
+   */
+  @javax.annotation.Nonnull
+  public String getDetectedBinaryType() {
+    return detectedBinaryType;
+  }
+
+  public void setDetectedBinaryType(@javax.annotation.Nonnull String detectedBinaryType) {
+    this.detectedBinaryType = detectedBinaryType;
+  }
+
+
   public Example isOwner(@javax.annotation.Nonnull Boolean isOwner) {
     this.isOwner = isOwner;
     return this;
@@ -319,6 +382,25 @@ public class Example {
   }
 
 
+  public Example modelName(@javax.annotation.Nonnull String modelName) {
+    this.modelName = modelName;
+    return this;
+  }
+
+  /**
+   * Model name
+   * @return modelName
+   */
+  @javax.annotation.Nonnull
+  public String getModelName() {
+    return modelName;
+  }
+
+  public void setModelName(@javax.annotation.Nonnull String modelName) {
+    this.modelName = modelName;
+  }
+
+
   public Example sha256Hash(@javax.annotation.Nonnull String sha256Hash) {
     this.sha256Hash = sha256Hash;
     return this;
@@ -354,6 +436,44 @@ public class Example {
 
   public void setStatus(@javax.annotation.Nonnull String status) {
     this.status = status;
+  }
+
+
+  public Example suppliedArchitecture(@javax.annotation.Nonnull String suppliedArchitecture) {
+    this.suppliedArchitecture = suppliedArchitecture;
+    return this;
+  }
+
+  /**
+   * User-supplied instruction-set architecture; \&quot;AUTO\&quot; when not overridden
+   * @return suppliedArchitecture
+   */
+  @javax.annotation.Nonnull
+  public String getSuppliedArchitecture() {
+    return suppliedArchitecture;
+  }
+
+  public void setSuppliedArchitecture(@javax.annotation.Nonnull String suppliedArchitecture) {
+    this.suppliedArchitecture = suppliedArchitecture;
+  }
+
+
+  public Example suppliedBinaryType(@javax.annotation.Nonnull String suppliedBinaryType) {
+    this.suppliedBinaryType = suppliedBinaryType;
+    return this;
+  }
+
+  /**
+   * User-supplied operating-system platform; \&quot;AUTO\&quot; when not overridden
+   * @return suppliedBinaryType
+   */
+  @javax.annotation.Nonnull
+  public String getSuppliedBinaryType() {
+    return suppliedBinaryType;
+  }
+
+  public void setSuppliedBinaryType(@javax.annotation.Nonnull String suppliedBinaryType) {
+    this.suppliedBinaryType = suppliedBinaryType;
   }
 
 
@@ -463,10 +583,15 @@ public class Example {
         Objects.equals(this.binaryName, example.binaryName) &&
         Objects.equals(this.binarySize, example.binarySize) &&
         Objects.equals(this.creation, example.creation) &&
+        Objects.equals(this.detectedArchitecture, example.detectedArchitecture) &&
+        Objects.equals(this.detectedBinaryType, example.detectedBinaryType) &&
         Objects.equals(this.isOwner, example.isOwner) &&
         Objects.equals(this.modelId, example.modelId) &&
+        Objects.equals(this.modelName, example.modelName) &&
         Objects.equals(this.sha256Hash, example.sha256Hash) &&
         Objects.equals(this.status, example.status) &&
+        Objects.equals(this.suppliedArchitecture, example.suppliedArchitecture) &&
+        Objects.equals(this.suppliedBinaryType, example.suppliedBinaryType) &&
         Objects.equals(this.tags, example.tags) &&
         Objects.equals(this.username, example.username)&&
         Objects.equals(this.additionalProperties, example.additionalProperties);
@@ -474,7 +599,7 @@ public class Example {
 
   @Override
   public int hashCode() {
-    return Objects.hash(analysisId, analysisScope, binaryId, binaryName, binarySize, creation, isOwner, modelId, sha256Hash, status, tags, username, additionalProperties);
+    return Objects.hash(analysisId, analysisScope, binaryId, binaryName, binarySize, creation, detectedArchitecture, detectedBinaryType, isOwner, modelId, modelName, sha256Hash, status, suppliedArchitecture, suppliedBinaryType, tags, username, additionalProperties);
   }
 
   @Override
@@ -487,10 +612,15 @@ public class Example {
     sb.append("    binaryName: ").append(toIndentedString(binaryName)).append("\n");
     sb.append("    binarySize: ").append(toIndentedString(binarySize)).append("\n");
     sb.append("    creation: ").append(toIndentedString(creation)).append("\n");
+    sb.append("    detectedArchitecture: ").append(toIndentedString(detectedArchitecture)).append("\n");
+    sb.append("    detectedBinaryType: ").append(toIndentedString(detectedBinaryType)).append("\n");
     sb.append("    isOwner: ").append(toIndentedString(isOwner)).append("\n");
     sb.append("    modelId: ").append(toIndentedString(modelId)).append("\n");
+    sb.append("    modelName: ").append(toIndentedString(modelName)).append("\n");
     sb.append("    sha256Hash: ").append(toIndentedString(sha256Hash)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    suppliedArchitecture: ").append(toIndentedString(suppliedArchitecture)).append("\n");
+    sb.append("    suppliedBinaryType: ").append(toIndentedString(suppliedBinaryType)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    username: ").append(toIndentedString(username)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -512,10 +642,10 @@ public class Example {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("analysis_id", "analysis_scope", "binary_id", "binary_name", "binary_size", "creation", "is_owner", "model_id", "sha_256_hash", "status", "tags", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("analysis_id", "analysis_scope", "binary_id", "binary_name", "binary_size", "creation", "detected_architecture", "detected_binary_type", "is_owner", "model_id", "model_name", "sha_256_hash", "status", "supplied_architecture", "supplied_binary_type", "tags", "username"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("analysis_id", "analysis_scope", "binary_id", "binary_name", "binary_size", "creation", "is_owner", "model_id", "sha_256_hash", "status", "tags", "username"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("analysis_id", "analysis_scope", "binary_id", "binary_name", "binary_size", "creation", "detected_architecture", "detected_binary_type", "is_owner", "model_id", "model_name", "sha_256_hash", "status", "supplied_architecture", "supplied_binary_type", "tags", "username"));
   }
 
   /**
@@ -546,11 +676,26 @@ public class Example {
       if (!jsonObj.get("binary_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `binary_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("binary_name").toString()));
       }
+      if (!jsonObj.get("detected_architecture").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `detected_architecture` to be a primitive type in the JSON string but got `%s`", jsonObj.get("detected_architecture").toString()));
+      }
+      if (!jsonObj.get("detected_binary_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `detected_binary_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("detected_binary_type").toString()));
+      }
+      if (!jsonObj.get("model_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `model_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("model_name").toString()));
+      }
       if (!jsonObj.get("sha_256_hash").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sha_256_hash` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sha_256_hash").toString()));
       }
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if (!jsonObj.get("supplied_architecture").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `supplied_architecture` to be a primitive type in the JSON string but got `%s`", jsonObj.get("supplied_architecture").toString()));
+      }
+      if (!jsonObj.get("supplied_binary_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `supplied_binary_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("supplied_binary_type").toString()));
       }
       // ensure the required json array is present
       if (jsonObj.get("tags") == null) {

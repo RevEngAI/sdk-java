@@ -83,7 +83,6 @@ public class ExternalSourcesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -147,7 +146,7 @@ public class ExternalSourcesApi {
 
     /**
      * Get a VirusTotal scan operation.
-     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return OperationVirusTotalScanMetadataVirusTotalScanResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -156,7 +155,6 @@ public class ExternalSourcesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -169,7 +167,7 @@ public class ExternalSourcesApi {
 
     /**
      * Get a VirusTotal scan operation.
-     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;OperationVirusTotalScanMetadataVirusTotalScanResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -178,7 +176,6 @@ public class ExternalSourcesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -192,7 +189,7 @@ public class ExternalSourcesApi {
 
     /**
      * Get a VirusTotal scan operation. (asynchronously)
-     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -202,7 +199,6 @@ public class ExternalSourcesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -291,7 +287,7 @@ public class ExternalSourcesApi {
 
     /**
      * Trigger a VirusTotal lookup for a binary.
-     * Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+     * Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
      * @param binaryId Binary ID (required)
      * @return OperationVirusTotalScanMetadataVirusTotalScanResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -314,7 +310,7 @@ public class ExternalSourcesApi {
 
     /**
      * Trigger a VirusTotal lookup for a binary.
-     * Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+     * Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;OperationVirusTotalScanMetadataVirusTotalScanResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -338,7 +334,7 @@ public class ExternalSourcesApi {
 
     /**
      * Trigger a VirusTotal lookup for a binary. (asynchronously)
-     * Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+     * Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

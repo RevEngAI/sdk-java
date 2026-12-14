@@ -133,6 +133,11 @@ public class MatchFilters {
   @javax.annotation.Nullable
   private List<String> debugTypes;
 
+  public static final String SERIALIZED_NAME_FUNCTION_GROUP_IDS = "function_group_ids";
+  @SerializedName(SERIALIZED_NAME_FUNCTION_GROUP_IDS)
+  @javax.annotation.Nullable
+  private List<Long> functionGroupIds;
+
   public static final String SERIALIZED_NAME_FUNCTION_IDS = "function_ids";
   @SerializedName(SERIALIZED_NAME_FUNCTION_IDS)
   @javax.annotation.Nullable
@@ -339,6 +344,33 @@ public class MatchFilters {
   }
 
 
+  public MatchFilters functionGroupIds(@javax.annotation.Nullable List<Long> functionGroupIds) {
+    this.functionGroupIds = functionGroupIds;
+    return this;
+  }
+
+  public MatchFilters addFunctionGroupIdsItem(Long functionGroupIdsItem) {
+    if (this.functionGroupIds == null) {
+      this.functionGroupIds = new ArrayList<>();
+    }
+    this.functionGroupIds.add(functionGroupIdsItem);
+    return this;
+  }
+
+  /**
+   * Restrict the candidate pool to functions in any of these function groups of yours. A group that is empty, missing or not yours matches nothing. A request with function groups is never served from an earlier run.
+   * @return functionGroupIds
+   */
+  @javax.annotation.Nullable
+  public List<Long> getFunctionGroupIds() {
+    return functionGroupIds;
+  }
+
+  public void setFunctionGroupIds(@javax.annotation.Nullable List<Long> functionGroupIds) {
+    this.functionGroupIds = functionGroupIds;
+  }
+
+
   public MatchFilters functionIds(@javax.annotation.Nullable List<Long> functionIds) {
     this.functionIds = functionIds;
     return this;
@@ -498,6 +530,7 @@ public class MatchFilters {
         Objects.equals(this.collectionIds, matchFilters.collectionIds) &&
         Objects.equals(this.debug, matchFilters.debug) &&
         Objects.equals(this.debugTypes, matchFilters.debugTypes) &&
+        Objects.equals(this.functionGroupIds, matchFilters.functionGroupIds) &&
         Objects.equals(this.functionIds, matchFilters.functionIds) &&
         Objects.equals(this.includeUserDebug, matchFilters.includeUserDebug) &&
         Objects.equals(this.platforms, matchFilters.platforms) &&
@@ -511,7 +544,7 @@ public class MatchFilters {
 
   @Override
   public int hashCode() {
-    return Objects.hash(architectures, binaryIds, collectionIds, debug, debugTypes, functionIds, includeUserDebug, platforms, userIds, additionalProperties);
+    return Objects.hash(architectures, binaryIds, collectionIds, debug, debugTypes, functionGroupIds, functionIds, includeUserDebug, platforms, userIds, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -530,6 +563,7 @@ public class MatchFilters {
     sb.append("    collectionIds: ").append(toIndentedString(collectionIds)).append("\n");
     sb.append("    debug: ").append(toIndentedString(debug)).append("\n");
     sb.append("    debugTypes: ").append(toIndentedString(debugTypes)).append("\n");
+    sb.append("    functionGroupIds: ").append(toIndentedString(functionGroupIds)).append("\n");
     sb.append("    functionIds: ").append(toIndentedString(functionIds)).append("\n");
     sb.append("    includeUserDebug: ").append(toIndentedString(includeUserDebug)).append("\n");
     sb.append("    platforms: ").append(toIndentedString(platforms)).append("\n");
@@ -553,7 +587,7 @@ public class MatchFilters {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("architectures", "binary_ids", "collection_ids", "debug", "debug_types", "function_ids", "include_user_debug", "platforms", "user_ids"));
+    openapiFields = new HashSet<String>(Arrays.asList("architectures", "binary_ids", "collection_ids", "debug", "debug_types", "function_group_ids", "function_ids", "include_user_debug", "platforms", "user_ids"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -587,6 +621,10 @@ public class MatchFilters {
       // ensure the optional json data is an array if present
       if (jsonObj.get("debug_types") != null && !jsonObj.get("debug_types").isJsonNull() && !jsonObj.get("debug_types").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `debug_types` to be an array in the JSON string but got `%s`", jsonObj.get("debug_types").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("function_group_ids") != null && !jsonObj.get("function_group_ids").isJsonNull() && !jsonObj.get("function_group_ids").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `function_group_ids` to be an array in the JSON string but got `%s`", jsonObj.get("function_group_ids").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("function_ids") != null && !jsonObj.get("function_ids").isJsonNull() && !jsonObj.get("function_ids").isJsonArray()) {

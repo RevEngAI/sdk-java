@@ -60,6 +60,11 @@ public class EvidenceBody {
   @javax.annotation.Nullable
   private Long analysisId;
 
+  public static final String SERIALIZED_NAME_CAN_EXTRACT = "can_extract";
+  @SerializedName(SERIALIZED_NAME_CAN_EXTRACT)
+  @javax.annotation.Nullable
+  private Boolean canExtract;
+
   public static final String SERIALIZED_NAME_CAN_SANDBOX_ANALYSE = "can_sandbox_analyse";
   @SerializedName(SERIALIZED_NAME_CAN_SANDBOX_ANALYSE)
   @javax.annotation.Nullable
@@ -134,6 +139,73 @@ public class EvidenceBody {
   @javax.annotation.Nonnull
   private EvidenceTypeEnum evidenceType;
 
+  /**
+   * How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting.
+   */
+  @JsonAdapter(ExtractionStatusEnum.Adapter.class)
+  public enum ExtractionStatusEnum {
+    EXTRACTING("EXTRACTING"),
+    
+    EXTRACTED("EXTRACTED"),
+    
+    PASSWORD_REQUIRED("PASSWORD_REQUIRED"),
+    
+    UNSUPPORTED("UNSUPPORTED"),
+    
+    TOO_LARGE("TOO_LARGE"),
+    
+    FAILED("FAILED"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    ExtractionStatusEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ExtractionStatusEnum fromValue(String value) {
+      for (ExtractionStatusEnum b : ExtractionStatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<ExtractionStatusEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ExtractionStatusEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ExtractionStatusEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ExtractionStatusEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ExtractionStatusEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_EXTRACTION_STATUS = "extraction_status";
+  @SerializedName(SERIALIZED_NAME_EXTRACTION_STATUS)
+  @javax.annotation.Nullable
+  private ExtractionStatusEnum extractionStatus;
+
   public static final String SERIALIZED_NAME_MIME = "mime";
   @SerializedName(SERIALIZED_NAME_MIME)
   @javax.annotation.Nullable
@@ -143,6 +215,74 @@ public class EvidenceBody {
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nonnull
   private String name;
+
+  public static final String SERIALIZED_NAME_PARENT_EVIDENCE_ID = "parent_evidence_id";
+  @SerializedName(SERIALIZED_NAME_PARENT_EVIDENCE_ID)
+  @javax.annotation.Nullable
+  private Long parentEvidenceId;
+
+  /**
+   * How it was derived from its parent. Set whenever parent_evidence_id is.
+   */
+  @JsonAdapter(RelationKindEnum.Adapter.class)
+  public enum RelationKindEnum {
+    UNPACKED("UNPACKED"),
+    
+    ARCHIVE_MEMBER("ARCHIVE_MEMBER"),
+    
+    SANDBOX_DROPPED("SANDBOX_DROPPED"),
+    
+    SANDBOX_MEMDUMP("SANDBOX_MEMDUMP"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    RelationKindEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static RelationKindEnum fromValue(String value) {
+      for (RelationKindEnum b : RelationKindEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<RelationKindEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final RelationKindEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public RelationKindEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return RelationKindEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      RelationKindEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_RELATION_KIND = "relation_kind";
+  @SerializedName(SERIALIZED_NAME_RELATION_KIND)
+  @javax.annotation.Nullable
+  private RelationKindEnum relationKind;
 
   public static final String SERIALIZED_NAME_SHA256 = "sha256";
   @SerializedName(SERIALIZED_NAME_SHA256)
@@ -192,6 +332,25 @@ public class EvidenceBody {
 
   public void setAnalysisId(@javax.annotation.Nullable Long analysisId) {
     this.analysisId = analysisId;
+  }
+
+
+  public EvidenceBody canExtract(@javax.annotation.Nullable Boolean canExtract) {
+    this.canExtract = canExtract;
+    return this;
+  }
+
+  /**
+   * Whether the file is an archive that can be extracted into its files. Describes the file only, not the reader&#39;s access. Set whenever the evidence holds a file.
+   * @return canExtract
+   */
+  @javax.annotation.Nullable
+  public Boolean getCanExtract() {
+    return canExtract;
+  }
+
+  public void setCanExtract(@javax.annotation.Nullable Boolean canExtract) {
+    this.canExtract = canExtract;
   }
 
 
@@ -271,6 +430,25 @@ public class EvidenceBody {
   }
 
 
+  public EvidenceBody extractionStatus(@javax.annotation.Nullable ExtractionStatusEnum extractionStatus) {
+    this.extractionStatus = extractionStatus;
+    return this;
+  }
+
+  /**
+   * How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting.
+   * @return extractionStatus
+   */
+  @javax.annotation.Nullable
+  public ExtractionStatusEnum getExtractionStatus() {
+    return extractionStatus;
+  }
+
+  public void setExtractionStatus(@javax.annotation.Nullable ExtractionStatusEnum extractionStatus) {
+    this.extractionStatus = extractionStatus;
+  }
+
+
   public EvidenceBody mime(@javax.annotation.Nullable String mime) {
     this.mime = mime;
     return this;
@@ -306,6 +484,44 @@ public class EvidenceBody {
 
   public void setName(@javax.annotation.Nonnull String name) {
     this.name = name;
+  }
+
+
+  public EvidenceBody parentEvidenceId(@javax.annotation.Nullable Long parentEvidenceId) {
+    this.parentEvidenceId = parentEvidenceId;
+    return this;
+  }
+
+  /**
+   * The evidence this was derived from, in the same investigation. Set only for derived evidence.
+   * @return parentEvidenceId
+   */
+  @javax.annotation.Nullable
+  public Long getParentEvidenceId() {
+    return parentEvidenceId;
+  }
+
+  public void setParentEvidenceId(@javax.annotation.Nullable Long parentEvidenceId) {
+    this.parentEvidenceId = parentEvidenceId;
+  }
+
+
+  public EvidenceBody relationKind(@javax.annotation.Nullable RelationKindEnum relationKind) {
+    this.relationKind = relationKind;
+    return this;
+  }
+
+  /**
+   * How it was derived from its parent. Set whenever parent_evidence_id is.
+   * @return relationKind
+   */
+  @javax.annotation.Nullable
+  public RelationKindEnum getRelationKind() {
+    return relationKind;
+  }
+
+  public void setRelationKind(@javax.annotation.Nullable RelationKindEnum relationKind) {
+    this.relationKind = relationKind;
   }
 
 
@@ -403,12 +619,16 @@ public class EvidenceBody {
     EvidenceBody evidenceBody = (EvidenceBody) o;
     return Objects.equals(this.addedAt, evidenceBody.addedAt) &&
         Objects.equals(this.analysisId, evidenceBody.analysisId) &&
+        Objects.equals(this.canExtract, evidenceBody.canExtract) &&
         Objects.equals(this.canSandboxAnalyse, evidenceBody.canSandboxAnalyse) &&
         Objects.equals(this.canStaticAnalyse, evidenceBody.canStaticAnalyse) &&
         Objects.equals(this.evidenceId, evidenceBody.evidenceId) &&
         Objects.equals(this.evidenceType, evidenceBody.evidenceType) &&
+        Objects.equals(this.extractionStatus, evidenceBody.extractionStatus) &&
         Objects.equals(this.mime, evidenceBody.mime) &&
         Objects.equals(this.name, evidenceBody.name) &&
+        Objects.equals(this.parentEvidenceId, evidenceBody.parentEvidenceId) &&
+        Objects.equals(this.relationKind, evidenceBody.relationKind) &&
         Objects.equals(this.sha256, evidenceBody.sha256) &&
         Objects.equals(this.sizeBytes, evidenceBody.sizeBytes)&&
         Objects.equals(this.additionalProperties, evidenceBody.additionalProperties);
@@ -416,7 +636,7 @@ public class EvidenceBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(addedAt, analysisId, canSandboxAnalyse, canStaticAnalyse, evidenceId, evidenceType, mime, name, sha256, sizeBytes, additionalProperties);
+    return Objects.hash(addedAt, analysisId, canExtract, canSandboxAnalyse, canStaticAnalyse, evidenceId, evidenceType, extractionStatus, mime, name, parentEvidenceId, relationKind, sha256, sizeBytes, additionalProperties);
   }
 
   @Override
@@ -425,12 +645,16 @@ public class EvidenceBody {
     sb.append("class EvidenceBody {\n");
     sb.append("    addedAt: ").append(toIndentedString(addedAt)).append("\n");
     sb.append("    analysisId: ").append(toIndentedString(analysisId)).append("\n");
+    sb.append("    canExtract: ").append(toIndentedString(canExtract)).append("\n");
     sb.append("    canSandboxAnalyse: ").append(toIndentedString(canSandboxAnalyse)).append("\n");
     sb.append("    canStaticAnalyse: ").append(toIndentedString(canStaticAnalyse)).append("\n");
     sb.append("    evidenceId: ").append(toIndentedString(evidenceId)).append("\n");
     sb.append("    evidenceType: ").append(toIndentedString(evidenceType)).append("\n");
+    sb.append("    extractionStatus: ").append(toIndentedString(extractionStatus)).append("\n");
     sb.append("    mime: ").append(toIndentedString(mime)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    parentEvidenceId: ").append(toIndentedString(parentEvidenceId)).append("\n");
+    sb.append("    relationKind: ").append(toIndentedString(relationKind)).append("\n");
     sb.append("    sha256: ").append(toIndentedString(sha256)).append("\n");
     sb.append("    sizeBytes: ").append(toIndentedString(sizeBytes)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -452,7 +676,7 @@ public class EvidenceBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("added_at", "analysis_id", "can_sandbox_analyse", "can_static_analyse", "evidence_id", "evidence_type", "mime", "name", "sha256", "size_bytes"));
+    openapiFields = new HashSet<String>(Arrays.asList("added_at", "analysis_id", "can_extract", "can_sandbox_analyse", "can_static_analyse", "evidence_id", "evidence_type", "extraction_status", "mime", "name", "parent_evidence_id", "relation_kind", "sha256", "size_bytes"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("added_at", "evidence_id", "evidence_type", "name"));
@@ -483,11 +707,25 @@ public class EvidenceBody {
       }
       // validate the required field `evidence_type`
       EvidenceTypeEnum.validateJsonElement(jsonObj.get("evidence_type"));
+      if ((jsonObj.get("extraction_status") != null && !jsonObj.get("extraction_status").isJsonNull()) && !jsonObj.get("extraction_status").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `extraction_status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("extraction_status").toString()));
+      }
+      // validate the optional field `extraction_status`
+      if (jsonObj.get("extraction_status") != null && !jsonObj.get("extraction_status").isJsonNull()) {
+        ExtractionStatusEnum.validateJsonElement(jsonObj.get("extraction_status"));
+      }
       if ((jsonObj.get("mime") != null && !jsonObj.get("mime").isJsonNull()) && !jsonObj.get("mime").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mime").toString()));
       }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if ((jsonObj.get("relation_kind") != null && !jsonObj.get("relation_kind").isJsonNull()) && !jsonObj.get("relation_kind").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `relation_kind` to be a primitive type in the JSON string but got `%s`", jsonObj.get("relation_kind").toString()));
+      }
+      // validate the optional field `relation_kind`
+      if (jsonObj.get("relation_kind") != null && !jsonObj.get("relation_kind").isJsonNull()) {
+        RelationKindEnum.validateJsonElement(jsonObj.get("relation_kind"));
       }
       if ((jsonObj.get("sha256") != null && !jsonObj.get("sha256").isJsonNull()) && !jsonObj.get("sha256").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sha256` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sha256").toString()));

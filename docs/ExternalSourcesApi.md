@@ -14,7 +14,7 @@ All URIs are relative to *https://api.reveng.ai*
 
 Get a VirusTotal scan operation.
 
-Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
 
 ### Example
 ```java
@@ -80,7 +80,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
@@ -91,7 +90,7 @@ public class Example {
 
 Trigger a VirusTotal lookup for a binary.
 
-Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+Starts a lookup of the binary&#39;s content hash against VirusTotal, using the team&#39;s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;403&#x60; [&#x60;NO_VIRUSTOTAL_KEY&#x60;](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
 
 ### Example
 ```java

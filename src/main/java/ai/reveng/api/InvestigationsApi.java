@@ -33,18 +33,23 @@ import ai.reveng.model.ConversationBody;
 import ai.reveng.model.CreateConversationInputBody;
 import ai.reveng.model.CreateInvestigationInputBody;
 import ai.reveng.model.EvidenceBody;
+import ai.reveng.model.ExtractEvidenceInputBody;
 import java.io.File;
 import ai.reveng.model.GetFindingOutputBody;
 import ai.reveng.model.GetInvestigationOutputBody;
 import ai.reveng.model.InvestigationBody;
 import ai.reveng.model.ListAgentRunsOutputBody;
 import ai.reveng.model.ListConversationsOutputBody;
+import ai.reveng.model.ListEventsOutputBody;
 import ai.reveng.model.ListEvidenceOutputBody;
 import ai.reveng.model.ListFindingsOutputBody;
 import ai.reveng.model.ListInvestigationsOutputBody;
 import ai.reveng.model.ListSpendOutputBody;
+import ai.reveng.model.OperationInvestigationExportMetadataInvestigationExportResult;
 import ai.reveng.model.PatchInvestigationInputBody;
 import ai.reveng.model.SetBudgetInputBody;
+import ai.reveng.model.WSClientMessage;
+import ai.reveng.model.WSServerMessage;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -182,7 +187,7 @@ public class InvestigationsApi {
 
     /**
      * Analyse a file held as evidence of an investigation.
-     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. The server always adds an unpack attempt and uses the current model. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless &#x60;analysis_scope&#x60; says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;402&#x60; [&#x60;INSUFFICIENT_CREDITS&#x60;](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
+     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. An unpack is always run too, and anything it unpacks is added as evidence under this one. The current model is used. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless &#x60;analysis_scope&#x60; says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;402&#x60; [&#x60;INSUFFICIENT_CREDITS&#x60;](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @param analyseEvidenceRequest  (required)
@@ -210,7 +215,7 @@ public class InvestigationsApi {
 
     /**
      * Analyse a file held as evidence of an investigation.
-     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. The server always adds an unpack attempt and uses the current model. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless &#x60;analysis_scope&#x60; says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;402&#x60; [&#x60;INSUFFICIENT_CREDITS&#x60;](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
+     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. An unpack is always run too, and anything it unpacks is added as evidence under this one. The current model is used. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless &#x60;analysis_scope&#x60; says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;402&#x60; [&#x60;INSUFFICIENT_CREDITS&#x60;](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @param analyseEvidenceRequest  (required)
@@ -239,7 +244,7 @@ public class InvestigationsApi {
 
     /**
      * Analyse a file held as evidence of an investigation. (asynchronously)
-     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. The server always adds an unpack attempt and uses the current model. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless &#x60;analysis_scope&#x60; says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;402&#x60; [&#x60;INSUFFICIENT_CREDITS&#x60;](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
+     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. An unpack is always run too, and anything it unpacks is added as evidence under this one. The current model is used. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless &#x60;analysis_scope&#x60; says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;402&#x60; [&#x60;INSUFFICIENT_CREDITS&#x60;](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @param analyseEvidenceRequest  (required)
@@ -627,7 +632,7 @@ public class InvestigationsApi {
 
     /**
      * Delete an investigation.
-     * Deletes an investigation and its links to analyses. The analyses themselves are not deleted. Only the owner can delete an investigation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Deletes an investigation with its evidence, findings and conversations. The analyses it held are not deleted. Only the owner can delete an investigation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -647,7 +652,7 @@ public class InvestigationsApi {
 
     /**
      * Delete an investigation.
-     * Deletes an investigation and its links to analyses. The analyses themselves are not deleted. Only the owner can delete an investigation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Deletes an investigation with its evidence, findings and conversations. The analyses it held are not deleted. Only the owner can delete an investigation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -669,7 +674,7 @@ public class InvestigationsApi {
 
     /**
      * Delete an investigation. (asynchronously)
-     * Deletes an investigation and its links to analyses. The analyses themselves are not deleted. Only the owner can delete an investigation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Deletes an investigation with its evidence, findings and conversations. The analyses it held are not deleted. Only the owner can delete an investigation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -773,7 +778,7 @@ public class InvestigationsApi {
 
     /**
      * Remove a piece of evidence from an investigation.
-     * Takes an analysis or file out of the investigation. The analysis and the file&#39;s stored content are not deleted. Findings that cite the evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Takes an analysis or file out of the investigation, together with any evidence derived from it, such as the files extracted from an archive. Analyses are not deleted. Findings that cite removed evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -794,7 +799,7 @@ public class InvestigationsApi {
 
     /**
      * Remove a piece of evidence from an investigation.
-     * Takes an analysis or file out of the investigation. The analysis and the file&#39;s stored content are not deleted. Findings that cite the evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Takes an analysis or file out of the investigation, together with any evidence derived from it, such as the files extracted from an archive. Analyses are not deleted. Findings that cite removed evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -817,7 +822,7 @@ public class InvestigationsApi {
 
     /**
      * Remove a piece of evidence from an investigation. (asynchronously)
-     * Takes an analysis or file out of the investigation. The analysis and the file&#39;s stored content are not deleted. Findings that cite the evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Takes an analysis or file out of the investigation, together with any evidence derived from it, such as the files extracted from an archive. Analyses are not deleted. Findings that cite removed evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -922,7 +927,7 @@ public class InvestigationsApi {
 
     /**
      * Download a piece of evidence of an investigation.
-     * Streams the evidence&#39;s content as a zip protected with the password &#x60;infected&#x60;, holding one entry named after the file or the analysis&#39;s binary. A file can be downloaded by anyone who can see the investigation. An analysis&#39;s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the evidence&#39;s content as a zip protected with the password &#x60;infected&#x60;, holding one entry named after the file or the analysis&#39;s binary. Evidence that holds a file, analysed or not, can be downloaded by anyone who can see the investigation. Any other analysis&#39;s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -943,7 +948,7 @@ public class InvestigationsApi {
 
     /**
      * Download a piece of evidence of an investigation.
-     * Streams the evidence&#39;s content as a zip protected with the password &#x60;infected&#x60;, holding one entry named after the file or the analysis&#39;s binary. A file can be downloaded by anyone who can see the investigation. An analysis&#39;s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the evidence&#39;s content as a zip protected with the password &#x60;infected&#x60;, holding one entry named after the file or the analysis&#39;s binary. Evidence that holds a file, analysed or not, can be downloaded by anyone who can see the investigation. Any other analysis&#39;s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -966,7 +971,7 @@ public class InvestigationsApi {
 
     /**
      * Download a piece of evidence of an investigation. (asynchronously)
-     * Streams the evidence&#39;s content as a zip protected with the password &#x60;infected&#x60;, holding one entry named after the file or the analysis&#39;s binary. A file can be downloaded by anyone who can see the investigation. An analysis&#39;s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the evidence&#39;s content as a zip protected with the password &#x60;infected&#x60;, holding one entry named after the file or the analysis&#39;s binary. Evidence that holds a file, analysed or not, can be downloaded by anyone who can see the investigation. Any other analysis&#39;s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param investigationId  (required)
      * @param evidenceId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -986,6 +991,313 @@ public class InvestigationsApi {
     public okhttp3.Call v3DownloadInvestigationEvidenceAsync(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = v3DownloadInvestigationEvidenceValidateBeforeCall(investigationId, evidenceId, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3DownloadInvestigationExport
+     * @param investigationId  (required)
+     * @param taskId Task ID returned by starting the export (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3DownloadInvestigationExportCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull String taskId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/investigations/{investigation_id}/export/{task_id}"
+            .replace("{" + "investigation_id" + "}", localVarApiClient.escapeString(investigationId.toString()))
+            .replace("{" + "task_id" + "}", localVarApiClient.escapeString(taskId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3DownloadInvestigationExportValidateBeforeCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull String taskId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'investigationId' is set
+        if (investigationId == null) {
+            throw new ApiException("Missing the required parameter 'investigationId' when calling v3DownloadInvestigationExport(Async)");
+        }
+
+        // verify the required parameter 'taskId' is set
+        if (taskId == null) {
+            throw new ApiException("Missing the required parameter 'taskId' when calling v3DownloadInvestigationExport(Async)");
+        }
+
+        return v3DownloadInvestigationExportCall(investigationId, taskId, _callback);
+
+    }
+
+    /**
+     * Download an investigation export.
+     * Downloads a finished export as &#x60;investigation-{investigation_id}.zip&#x60;, protected with the password &#x60;infected&#x60;. Returns 404 if the export isn&#39;t finished, isn&#39;t yours or is no longer available; start the export again if it is gone.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @param taskId Task ID returned by starting the export (required)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public void v3DownloadInvestigationExport(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull String taskId) throws ApiException {
+        v3DownloadInvestigationExportWithHttpInfo(investigationId, taskId);
+    }
+
+    /**
+     * Download an investigation export.
+     * Downloads a finished export as &#x60;investigation-{investigation_id}.zip&#x60;, protected with the password &#x60;infected&#x60;. Returns 404 if the export isn&#39;t finished, isn&#39;t yours or is no longer available; start the export again if it is gone.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @param taskId Task ID returned by starting the export (required)
+     * @return ApiResponse&lt;Void&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<Void> v3DownloadInvestigationExportWithHttpInfo(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull String taskId) throws ApiException {
+        okhttp3.Call localVarCall = v3DownloadInvestigationExportValidateBeforeCall(investigationId, taskId, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    /**
+     * Download an investigation export. (asynchronously)
+     * Downloads a finished export as &#x60;investigation-{investigation_id}.zip&#x60;, protected with the password &#x60;infected&#x60;. Returns 404 if the export isn&#39;t finished, isn&#39;t yours or is no longer available; start the export again if it is gone.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @param taskId Task ID returned by starting the export (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3DownloadInvestigationExportAsync(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull String taskId, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3DownloadInvestigationExportValidateBeforeCall(investigationId, taskId, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3ExtractInvestigationEvidence
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param extractEvidenceInputBody  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ExtractInvestigationEvidenceCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nullable ExtractEvidenceInputBody extractEvidenceInputBody, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = extractEvidenceInputBody;
+
+        // create path and map variables
+        String localVarPath = "/v3/investigations/{investigation_id}/evidence/{evidence_id}/extract"
+            .replace("{" + "investigation_id" + "}", localVarApiClient.escapeString(investigationId.toString()))
+            .replace("{" + "evidence_id" + "}", localVarApiClient.escapeString(evidenceId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3ExtractInvestigationEvidenceValidateBeforeCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nullable ExtractEvidenceInputBody extractEvidenceInputBody, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'investigationId' is set
+        if (investigationId == null) {
+            throw new ApiException("Missing the required parameter 'investigationId' when calling v3ExtractInvestigationEvidence(Async)");
+        }
+
+        // verify the required parameter 'evidenceId' is set
+        if (evidenceId == null) {
+            throw new ApiException("Missing the required parameter 'evidenceId' when calling v3ExtractInvestigationEvidence(Async)");
+        }
+
+        return v3ExtractInvestigationEvidenceCall(investigationId, evidenceId, extractEvidenceInputBody, _callback);
+
+    }
+
+    /**
+     * Extract an archive held as evidence of an investigation.
+     * Starts extracting a .zip, .7z, .rar, .tar, .tgz, .tar.gz, .tar.xz or .tar.bz2 archive held as evidence and returns at once, setting the evidence&#39;s &#x60;extraction_status&#x60; to EXTRACTING. Each file inside, including those in nested archives, is added as file evidence under the archive; files it already has are not added again. An archive with over 500 files, or a file over the evidence size limit, adds nothing and ends TOO_LARGE. Give &#x60;password&#x60; for an archive that needs one; without it, the archive is tried with no password and then with the password &#x60;infected&#x60;. When it ends, &#x60;extraction_status&#x60; says how it went and you receive an INVESTIGATION.EVIDENCE_UPDATED notification. An archive can be extracted again whatever its status, except while it is being extracted. Only the owner can extract evidence, and only evidence with &#x60;can_extract&#x60; set.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param extractEvidenceInputBody  (optional)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public void v3ExtractInvestigationEvidence(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nullable ExtractEvidenceInputBody extractEvidenceInputBody) throws ApiException {
+        v3ExtractInvestigationEvidenceWithHttpInfo(investigationId, evidenceId, extractEvidenceInputBody);
+    }
+
+    /**
+     * Extract an archive held as evidence of an investigation.
+     * Starts extracting a .zip, .7z, .rar, .tar, .tgz, .tar.gz, .tar.xz or .tar.bz2 archive held as evidence and returns at once, setting the evidence&#39;s &#x60;extraction_status&#x60; to EXTRACTING. Each file inside, including those in nested archives, is added as file evidence under the archive; files it already has are not added again. An archive with over 500 files, or a file over the evidence size limit, adds nothing and ends TOO_LARGE. Give &#x60;password&#x60; for an archive that needs one; without it, the archive is tried with no password and then with the password &#x60;infected&#x60;. When it ends, &#x60;extraction_status&#x60; says how it went and you receive an INVESTIGATION.EVIDENCE_UPDATED notification. An archive can be extracted again whatever its status, except while it is being extracted. Only the owner can extract evidence, and only evidence with &#x60;can_extract&#x60; set.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param extractEvidenceInputBody  (optional)
+     * @return ApiResponse&lt;Void&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<Void> v3ExtractInvestigationEvidenceWithHttpInfo(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nullable ExtractEvidenceInputBody extractEvidenceInputBody) throws ApiException {
+        okhttp3.Call localVarCall = v3ExtractInvestigationEvidenceValidateBeforeCall(investigationId, evidenceId, extractEvidenceInputBody, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    /**
+     * Extract an archive held as evidence of an investigation. (asynchronously)
+     * Starts extracting a .zip, .7z, .rar, .tar, .tgz, .tar.gz, .tar.xz or .tar.bz2 archive held as evidence and returns at once, setting the evidence&#39;s &#x60;extraction_status&#x60; to EXTRACTING. Each file inside, including those in nested archives, is added as file evidence under the archive; files it already has are not added again. An archive with over 500 files, or a file over the evidence size limit, adds nothing and ends TOO_LARGE. Give &#x60;password&#x60; for an archive that needs one; without it, the archive is tried with no password and then with the password &#x60;infected&#x60;. When it ends, &#x60;extraction_status&#x60; says how it went and you receive an INVESTIGATION.EVIDENCE_UPDATED notification. An archive can be extracted again whatever its status, except while it is being extracted. Only the owner can extract evidence, and only evidence with &#x60;can_extract&#x60; set.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;409&#x60; [&#x60;CONFLICT&#x60;](/errors/CONFLICT) — Conflict
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param extractEvidenceInputBody  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ExtractInvestigationEvidenceAsync(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nullable ExtractEvidenceInputBody extractEvidenceInputBody, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3ExtractInvestigationEvidenceValidateBeforeCall(investigationId, evidenceId, extractEvidenceInputBody, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
@@ -1125,6 +1437,294 @@ public class InvestigationsApi {
 
         okhttp3.Call localVarCall = v3GetInvestigationValidateBeforeCall(investigationId, _callback);
         Type localVarReturnType = new TypeToken<GetInvestigationOutputBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3GetInvestigationEvidence
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3GetInvestigationEvidenceCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/investigations/{investigation_id}/evidence/{evidence_id}"
+            .replace("{" + "investigation_id" + "}", localVarApiClient.escapeString(investigationId.toString()))
+            .replace("{" + "evidence_id" + "}", localVarApiClient.escapeString(evidenceId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3GetInvestigationEvidenceValidateBeforeCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'investigationId' is set
+        if (investigationId == null) {
+            throw new ApiException("Missing the required parameter 'investigationId' when calling v3GetInvestigationEvidence(Async)");
+        }
+
+        // verify the required parameter 'evidenceId' is set
+        if (evidenceId == null) {
+            throw new ApiException("Missing the required parameter 'evidenceId' when calling v3GetInvestigationEvidence(Async)");
+        }
+
+        return v3GetInvestigationEvidenceCall(investigationId, evidenceId, _callback);
+
+    }
+
+    /**
+     * Get one piece of evidence of an investigation.
+     * Returns one analysis or file held as evidence by the investigation, as the evidence list shows it. Visible to anyone who can see the investigation. Evidence that holds only a deleted analysis is not found.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @return EvidenceBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public EvidenceBody v3GetInvestigationEvidence(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId) throws ApiException {
+        ApiResponse<EvidenceBody> localVarResp = v3GetInvestigationEvidenceWithHttpInfo(investigationId, evidenceId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Get one piece of evidence of an investigation.
+     * Returns one analysis or file held as evidence by the investigation, as the evidence list shows it. Visible to anyone who can see the investigation. Evidence that holds only a deleted analysis is not found.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @return ApiResponse&lt;EvidenceBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<EvidenceBody> v3GetInvestigationEvidenceWithHttpInfo(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId) throws ApiException {
+        okhttp3.Call localVarCall = v3GetInvestigationEvidenceValidateBeforeCall(investigationId, evidenceId, null);
+        Type localVarReturnType = new TypeToken<EvidenceBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Get one piece of evidence of an investigation. (asynchronously)
+     * Returns one analysis or file held as evidence by the investigation, as the evidence list shows it. Visible to anyone who can see the investigation. Evidence that holds only a deleted analysis is not found.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3GetInvestigationEvidenceAsync(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, final ApiCallback<EvidenceBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3GetInvestigationEvidenceValidateBeforeCall(investigationId, evidenceId, _callback);
+        Type localVarReturnType = new TypeToken<EvidenceBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3GetInvestigationExportOperation
+     * @param taskId Task ID returned by starting the export (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3GetInvestigationExportOperationCall(@javax.annotation.Nonnull String taskId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/operations/investigation-export/{task_id}"
+            .replace("{" + "task_id" + "}", localVarApiClient.escapeString(taskId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3GetInvestigationExportOperationValidateBeforeCall(@javax.annotation.Nonnull String taskId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'taskId' is set
+        if (taskId == null) {
+            throw new ApiException("Missing the required parameter 'taskId' when calling v3GetInvestigationExportOperation(Async)");
+        }
+
+        return v3GetInvestigationExportOperationCall(taskId, _callback);
+
+    }
+
+    /**
+     * Get an investigation export operation.
+     * Returns the state of an export you started. &#x60;done&#x60; is the only readiness signal: while false, poll again; once true, exactly one of &#x60;response&#x60; or &#x60;error&#x60; is set. Returns 404 for an export that isn&#39;t yours or is no longer available; start the export again in that case.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param taskId Task ID returned by starting the export (required)
+     * @return OperationInvestigationExportMetadataInvestigationExportResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public OperationInvestigationExportMetadataInvestigationExportResult v3GetInvestigationExportOperation(@javax.annotation.Nonnull String taskId) throws ApiException {
+        ApiResponse<OperationInvestigationExportMetadataInvestigationExportResult> localVarResp = v3GetInvestigationExportOperationWithHttpInfo(taskId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Get an investigation export operation.
+     * Returns the state of an export you started. &#x60;done&#x60; is the only readiness signal: while false, poll again; once true, exactly one of &#x60;response&#x60; or &#x60;error&#x60; is set. Returns 404 for an export that isn&#39;t yours or is no longer available; start the export again in that case.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param taskId Task ID returned by starting the export (required)
+     * @return ApiResponse&lt;OperationInvestigationExportMetadataInvestigationExportResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<OperationInvestigationExportMetadataInvestigationExportResult> v3GetInvestigationExportOperationWithHttpInfo(@javax.annotation.Nonnull String taskId) throws ApiException {
+        okhttp3.Call localVarCall = v3GetInvestigationExportOperationValidateBeforeCall(taskId, null);
+        Type localVarReturnType = new TypeToken<OperationInvestigationExportMetadataInvestigationExportResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Get an investigation export operation. (asynchronously)
+     * Returns the state of an export you started. &#x60;done&#x60; is the only readiness signal: while false, poll again; once true, exactly one of &#x60;response&#x60; or &#x60;error&#x60; is set. Returns 404 for an export that isn&#39;t yours or is no longer available; start the export again in that case.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param taskId Task ID returned by starting the export (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3GetInvestigationExportOperationAsync(@javax.annotation.Nonnull String taskId, final ApiCallback<OperationInvestigationExportMetadataInvestigationExportResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3GetInvestigationExportOperationValidateBeforeCall(taskId, _callback);
+        Type localVarReturnType = new TypeToken<OperationInvestigationExportMetadataInvestigationExportResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1610,6 +2210,161 @@ public class InvestigationsApi {
 
         okhttp3.Call localVarCall = v3ListInvestigationConversationsValidateBeforeCall(investigationId, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<ListConversationsOutputBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3ListInvestigationEvents
+     * @param investigationId  (required)
+     * @param after Return events with a seq greater than this. Pass the previous page&#39;s next_after; 0 starts at the first event. (optional, default to 0)
+     * @param limit Most events to return. (optional, default to 100)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListInvestigationEventsCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nullable Long after, @javax.annotation.Nullable Long limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/investigations/{investigation_id}/events"
+            .replace("{" + "investigation_id" + "}", localVarApiClient.escapeString(investigationId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (after != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("after", after));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3ListInvestigationEventsValidateBeforeCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nullable Long after, @javax.annotation.Nullable Long limit, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'investigationId' is set
+        if (investigationId == null) {
+            throw new ApiException("Missing the required parameter 'investigationId' when calling v3ListInvestigationEvents(Async)");
+        }
+
+        return v3ListInvestigationEventsCall(investigationId, after, limit, _callback);
+
+    }
+
+    /**
+     * List an investigation&#39;s events.
+     * Lists the events of an investigation with a seq greater than after, in ascending seq. Events about analyses you can&#39;t see are left out, so seq can have gaps. Follow next_after to page through the rest; it is absent on the last page.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * @param investigationId  (required)
+     * @param after Return events with a seq greater than this. Pass the previous page&#39;s next_after; 0 starts at the first event. (optional, default to 0)
+     * @param limit Most events to return. (optional, default to 100)
+     * @return ListEventsOutputBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListEventsOutputBody v3ListInvestigationEvents(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nullable Long after, @javax.annotation.Nullable Long limit) throws ApiException {
+        ApiResponse<ListEventsOutputBody> localVarResp = v3ListInvestigationEventsWithHttpInfo(investigationId, after, limit);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List an investigation&#39;s events.
+     * Lists the events of an investigation with a seq greater than after, in ascending seq. Events about analyses you can&#39;t see are left out, so seq can have gaps. Follow next_after to page through the rest; it is absent on the last page.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * @param investigationId  (required)
+     * @param after Return events with a seq greater than this. Pass the previous page&#39;s next_after; 0 starts at the first event. (optional, default to 0)
+     * @param limit Most events to return. (optional, default to 100)
+     * @return ApiResponse&lt;ListEventsOutputBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListEventsOutputBody> v3ListInvestigationEventsWithHttpInfo(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nullable Long after, @javax.annotation.Nullable Long limit) throws ApiException {
+        okhttp3.Call localVarCall = v3ListInvestigationEventsValidateBeforeCall(investigationId, after, limit, null);
+        Type localVarReturnType = new TypeToken<ListEventsOutputBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List an investigation&#39;s events. (asynchronously)
+     * Lists the events of an investigation with a seq greater than after, in ascending seq. Events about analyses you can&#39;t see are left out, so seq can have gaps. Follow next_after to page through the rest; it is absent on the last page.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * @param investigationId  (required)
+     * @param after Return events with a seq greater than this. Pass the previous page&#39;s next_after; 0 starts at the first event. (optional, default to 0)
+     * @param limit Most events to return. (optional, default to 100)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListInvestigationEventsAsync(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nullable Long after, @javax.annotation.Nullable Long limit, final ApiCallback<ListEventsOutputBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3ListInvestigationEventsValidateBeforeCall(investigationId, after, limit, _callback);
+        Type localVarReturnType = new TypeToken<ListEventsOutputBody>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2429,6 +3184,145 @@ public class InvestigationsApi {
         return localVarCall;
     }
     /**
+     * Build call for v3QueueInvestigationExport
+     * @param investigationId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3QueueInvestigationExportCall(@javax.annotation.Nonnull Long investigationId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/investigations/{investigation_id}:export"
+            .replace("{" + "investigation_id" + "}", localVarApiClient.escapeString(investigationId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3QueueInvestigationExportValidateBeforeCall(@javax.annotation.Nonnull Long investigationId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'investigationId' is set
+        if (investigationId == null) {
+            throw new ApiException("Missing the required parameter 'investigationId' when calling v3QueueInvestigationExport(Async)");
+        }
+
+        return v3QueueInvestigationExportCall(investigationId, _callback);
+
+    }
+
+    /**
+     * Start exporting an investigation.
+     * Starts preparing the investigation&#39;s export in the background and returns the operation to poll for it. The export is one zip protected with the password &#x60;infected&#x60;. It holds the evidence you can download, a PDF report for each analysis when your plan includes PDF reports, a transcript of each of the investigation&#39;s chats and a summary of them. Poll &#x60;GET /v3/{name}&#x60; with the returned operation&#39;s &#x60;name&#x60; until &#x60;done&#x60; is true, then download the zip from &#x60;GET /v3/investigations/{investigation_id}/export/{task_id}&#x60;. Starting again while your export of the investigation is still being prepared returns the same operation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @return OperationInvestigationExportMetadataInvestigationExportResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public OperationInvestigationExportMetadataInvestigationExportResult v3QueueInvestigationExport(@javax.annotation.Nonnull Long investigationId) throws ApiException {
+        ApiResponse<OperationInvestigationExportMetadataInvestigationExportResult> localVarResp = v3QueueInvestigationExportWithHttpInfo(investigationId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Start exporting an investigation.
+     * Starts preparing the investigation&#39;s export in the background and returns the operation to poll for it. The export is one zip protected with the password &#x60;infected&#x60;. It holds the evidence you can download, a PDF report for each analysis when your plan includes PDF reports, a transcript of each of the investigation&#39;s chats and a summary of them. Poll &#x60;GET /v3/{name}&#x60; with the returned operation&#39;s &#x60;name&#x60; until &#x60;done&#x60; is true, then download the zip from &#x60;GET /v3/investigations/{investigation_id}/export/{task_id}&#x60;. Starting again while your export of the investigation is still being prepared returns the same operation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @return ApiResponse&lt;OperationInvestigationExportMetadataInvestigationExportResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<OperationInvestigationExportMetadataInvestigationExportResult> v3QueueInvestigationExportWithHttpInfo(@javax.annotation.Nonnull Long investigationId) throws ApiException {
+        okhttp3.Call localVarCall = v3QueueInvestigationExportValidateBeforeCall(investigationId, null);
+        Type localVarReturnType = new TypeToken<OperationInvestigationExportMetadataInvestigationExportResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Start exporting an investigation. (asynchronously)
+     * Starts preparing the investigation&#39;s export in the background and returns the operation to poll for it. The export is one zip protected with the password &#x60;infected&#x60;. It holds the evidence you can download, a PDF report for each analysis when your plan includes PDF reports, a transcript of each of the investigation&#39;s chats and a summary of them. Poll &#x60;GET /v3/{name}&#x60; with the returned operation&#39;s &#x60;name&#x60; until &#x60;done&#x60; is true, then download the zip from &#x60;GET /v3/investigations/{investigation_id}/export/{task_id}&#x60;. Starting again while your export of the investigation is still being prepared returns the same operation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param investigationId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3QueueInvestigationExportAsync(@javax.annotation.Nonnull Long investigationId, final ApiCallback<OperationInvestigationExportMetadataInvestigationExportResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3QueueInvestigationExportValidateBeforeCall(investigationId, _callback);
+        Type localVarReturnType = new TypeToken<OperationInvestigationExportMetadataInvestigationExportResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for v3SetInvestigationBudget
      * @param investigationId  (required)
      * @param setBudgetInputBody  (required)
@@ -2669,7 +3563,7 @@ public class InvestigationsApi {
 
     /**
      * Upload a file as evidence of an investigation.
-     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The server hashes the file and detects its media type. The same content can be added again, each time as new evidence. Only the owner can upload evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The response gives the file&#39;s SHA-256 and media type. The same content can be added again, each time as new evidence. An archive with &#x60;can_extract&#x60; set starts extracting straight away, as with POST /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract, and is returned with &#x60;extraction_status&#x60; EXTRACTING, or FAILED if its extraction could not start. Only the owner can upload evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param investigationId  (required)
      * @param _file The file&#39;s raw bytes. Its filename becomes the evidence&#39;s name. (required)
      * @return EvidenceBody
@@ -2694,7 +3588,7 @@ public class InvestigationsApi {
 
     /**
      * Upload a file as evidence of an investigation.
-     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The server hashes the file and detects its media type. The same content can be added again, each time as new evidence. Only the owner can upload evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The response gives the file&#39;s SHA-256 and media type. The same content can be added again, each time as new evidence. An archive with &#x60;can_extract&#x60; set starts extracting straight away, as with POST /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract, and is returned with &#x60;extraction_status&#x60; EXTRACTING, or FAILED if its extraction could not start. Only the owner can upload evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param investigationId  (required)
      * @param _file The file&#39;s raw bytes. Its filename becomes the evidence&#39;s name. (required)
      * @return ApiResponse&lt;EvidenceBody&gt;
@@ -2720,7 +3614,7 @@ public class InvestigationsApi {
 
     /**
      * Upload a file as evidence of an investigation. (asynchronously)
-     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The server hashes the file and detects its media type. The same content can be added again, each time as new evidence. Only the owner can upload evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The response gives the file&#39;s SHA-256 and media type. The same content can be added again, each time as new evidence. An archive with &#x60;can_extract&#x60; set starts extracting straight away, as with POST /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract, and is returned with &#x60;extraction_status&#x60; EXTRACTING, or FAILED if its extraction could not start. Only the owner can upload evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;413&#x60; [&#x60;REQUEST_ENTITY_TOO_LARGE&#x60;](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param investigationId  (required)
      * @param _file The file&#39;s raw bytes. Its filename becomes the evidence&#39;s name. (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2744,6 +3638,124 @@ public class InvestigationsApi {
         okhttp3.Call localVarCall = v3UploadInvestigationEvidenceValidateBeforeCall(investigationId, _file, _callback);
         Type localVarReturnType = new TypeToken<EvidenceBody>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3Websocket
+     * @param wsClientMessage  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 101 </td><td> Switching Protocols </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3WebsocketCall(@javax.annotation.Nullable WSClientMessage wsClientMessage, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = wsClientMessage;
+
+        // create path and map variables
+        String localVarPath = "/v3/ws";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3WebsocketValidateBeforeCall(@javax.annotation.Nullable WSClientMessage wsClientMessage, final ApiCallback _callback) throws ApiException {
+        return v3WebsocketCall(wsClientMessage, _callback);
+
+    }
+
+    /**
+     * Open the WebSocket.
+     * Opens the caller&#39;s WebSocket. This operation only documents the frames: the endpoint is a WebSocket upgrade, so the request body is the set of frames a client sends and the 101 response the set of frames the server sends about investigation subscriptions.  On connect the server sends &#x60;{\&quot;type\&quot;:\&quot;auth_success\&quot;}&#x60;, then forwards the caller&#39;s notifications as they happen (&#x60;uuid&#x60;, &#x60;timestamp&#x60;, &#x60;event&#x60;, &#x60;data&#x60;). Neither is part of the documented unions.  &#x60;subscribe&#x60; sends every event of the investigation after &#x60;after_seq&#x60; in ascending seq, then &#x60;subscribed&#x60;, then each new event once as it happens. A connection holds at most 10 subscriptions. On reconnect, subscribe again with the last seq received.
+     * @param wsClientMessage  (optional)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 101 </td><td> Switching Protocols </td><td>  -  </td></tr>
+     </table>
+     */
+    public void v3Websocket(@javax.annotation.Nullable WSClientMessage wsClientMessage) throws ApiException {
+        v3WebsocketWithHttpInfo(wsClientMessage);
+    }
+
+    /**
+     * Open the WebSocket.
+     * Opens the caller&#39;s WebSocket. This operation only documents the frames: the endpoint is a WebSocket upgrade, so the request body is the set of frames a client sends and the 101 response the set of frames the server sends about investigation subscriptions.  On connect the server sends &#x60;{\&quot;type\&quot;:\&quot;auth_success\&quot;}&#x60;, then forwards the caller&#39;s notifications as they happen (&#x60;uuid&#x60;, &#x60;timestamp&#x60;, &#x60;event&#x60;, &#x60;data&#x60;). Neither is part of the documented unions.  &#x60;subscribe&#x60; sends every event of the investigation after &#x60;after_seq&#x60; in ascending seq, then &#x60;subscribed&#x60;, then each new event once as it happens. A connection holds at most 10 subscriptions. On reconnect, subscribe again with the last seq received.
+     * @param wsClientMessage  (optional)
+     * @return ApiResponse&lt;Void&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 101 </td><td> Switching Protocols </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<Void> v3WebsocketWithHttpInfo(@javax.annotation.Nullable WSClientMessage wsClientMessage) throws ApiException {
+        okhttp3.Call localVarCall = v3WebsocketValidateBeforeCall(wsClientMessage, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    /**
+     * Open the WebSocket. (asynchronously)
+     * Opens the caller&#39;s WebSocket. This operation only documents the frames: the endpoint is a WebSocket upgrade, so the request body is the set of frames a client sends and the 101 response the set of frames the server sends about investigation subscriptions.  On connect the server sends &#x60;{\&quot;type\&quot;:\&quot;auth_success\&quot;}&#x60;, then forwards the caller&#39;s notifications as they happen (&#x60;uuid&#x60;, &#x60;timestamp&#x60;, &#x60;event&#x60;, &#x60;data&#x60;). Neither is part of the documented unions.  &#x60;subscribe&#x60; sends every event of the investigation after &#x60;after_seq&#x60; in ascending seq, then &#x60;subscribed&#x60;, then each new event once as it happens. A connection holds at most 10 subscriptions. On reconnect, subscribe again with the last seq received.
+     * @param wsClientMessage  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 101 </td><td> Switching Protocols </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3WebsocketAsync(@javax.annotation.Nullable WSClientMessage wsClientMessage, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3WebsocketValidateBeforeCall(wsClientMessage, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
 }

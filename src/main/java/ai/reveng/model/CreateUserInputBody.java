@@ -224,7 +224,7 @@ public class CreateUserInputBody {
   }
 
   /**
-   * Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to 100 credits
+   * Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to the tier&#39;s monthly allowance, or 100 credits for a tier without one
    * minimum: 0
    * maximum: 2147483
    * @return credits

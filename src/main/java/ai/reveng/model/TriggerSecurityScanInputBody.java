@@ -63,7 +63,7 @@ public class TriggerSecurityScanInputBody {
   }
 
   /**
-   * Stop after decompiling and scanning this many functions. Omit to process every function in the analysis.
+   * Stop after decompiling and scanning this many functions. Omit it by sending an empty object to process every function in the analysis.
    * minimum: 1
    * @return maxFunctionsToScan
    */

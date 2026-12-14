@@ -13,7 +13,7 @@
 package ai.reveng.model;
 
 import java.util.Objects;
-import ai.reveng.model.GlobalHistoryEntry;
+import ai.reveng.model.GlobalVariableVersion;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -52,38 +52,38 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetGlobalHistoryOutputBody {
-  public static final String SERIALIZED_NAME_HISTORY = "history";
-  @SerializedName(SERIALIZED_NAME_HISTORY)
-  @javax.annotation.Nullable
-  private List<GlobalHistoryEntry> history;
+  public static final String SERIALIZED_NAME_VERSIONS = "versions";
+  @SerializedName(SERIALIZED_NAME_VERSIONS)
+  @javax.annotation.Nonnull
+  private List<GlobalVariableVersion> versions = new ArrayList<>();
 
   public GetGlobalHistoryOutputBody() {
   }
 
-  public GetGlobalHistoryOutputBody history(@javax.annotation.Nullable List<GlobalHistoryEntry> history) {
-    this.history = history;
+  public GetGlobalHistoryOutputBody versions(@javax.annotation.Nonnull List<GlobalVariableVersion> versions) {
+    this.versions = versions;
     return this;
   }
 
-  public GetGlobalHistoryOutputBody addHistoryItem(GlobalHistoryEntry historyItem) {
-    if (this.history == null) {
-      this.history = new ArrayList<>();
+  public GetGlobalHistoryOutputBody addVersionsItem(GlobalVariableVersion versionsItem) {
+    if (this.versions == null) {
+      this.versions = new ArrayList<>();
     }
-    this.history.add(historyItem);
+    this.versions.add(versionsItem);
     return this;
   }
 
   /**
-   * Replaced values, oldest first.
-   * @return history
+   * Every version of the global, newest first. The first element is the current value, so the list is never empty; a global that has never been edited has that one element only.
+   * @return versions
    */
-  @javax.annotation.Nullable
-  public List<GlobalHistoryEntry> getHistory() {
-    return history;
+  @javax.annotation.Nonnull
+  public List<GlobalVariableVersion> getVersions() {
+    return versions;
   }
 
-  public void setHistory(@javax.annotation.Nullable List<GlobalHistoryEntry> history) {
-    this.history = history;
+  public void setVersions(@javax.annotation.Nonnull List<GlobalVariableVersion> versions) {
+    this.versions = versions;
   }
 
   /**
@@ -141,20 +141,20 @@ public class GetGlobalHistoryOutputBody {
       return false;
     }
     GetGlobalHistoryOutputBody getGlobalHistoryOutputBody = (GetGlobalHistoryOutputBody) o;
-    return Objects.equals(this.history, getGlobalHistoryOutputBody.history)&&
+    return Objects.equals(this.versions, getGlobalHistoryOutputBody.versions)&&
         Objects.equals(this.additionalProperties, getGlobalHistoryOutputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(history, additionalProperties);
+    return Objects.hash(versions, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetGlobalHistoryOutputBody {\n");
-    sb.append("    history: ").append(toIndentedString(history)).append("\n");
+    sb.append("    versions: ").append(toIndentedString(versions)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -174,10 +174,10 @@ public class GetGlobalHistoryOutputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("history"));
+    openapiFields = new HashSet<String>(Arrays.asList("versions"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("history"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("versions"));
   }
 
   /**
@@ -201,10 +201,10 @@ public class GetGlobalHistoryOutputBody {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // ensure the required json array is present
-      if (jsonObj.get("history") == null) {
+      if (jsonObj.get("versions") == null) {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
-      } else if (!jsonObj.get("history").isJsonArray() && !jsonObj.get("history").isJsonNull()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `history` to be an array in the JSON string but got `%s`", jsonObj.get("history").toString()));
+      } else if (!jsonObj.get("versions").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `versions` to be an array in the JSON string but got `%s`", jsonObj.get("versions").toString()));
       }
   }
 

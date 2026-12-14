@@ -42,7 +42,10 @@ import ai.reveng.model.GetBinaryExternalsOutputBody;
 import ai.reveng.model.GetDieInfoOutputBody;
 import ai.reveng.model.GetRelatedBinariesOutputBody;
 import ai.reveng.model.GetRelatedStatusOutputBody;
+import ai.reveng.model.ListLibrariesOutputBody;
 import ai.reveng.model.ListMalwareFamiliesOutputBody;
+import ai.reveng.model.ListTopFamiliesOutputBody;
+import ai.reveng.model.ListTopLibrariesOutputBody;
 import ai.reveng.model.SearchBinariesOutputBody;
 import ai.reveng.model.UploadOutputBody;
 
@@ -521,7 +524,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -585,7 +587,7 @@ public class BinariesApi {
 
     /**
      * Get the additional-details extraction status for a binary.
-     * Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return GetAdditionalDetailsStatusOutputBody
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -594,7 +596,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -607,7 +608,7 @@ public class BinariesApi {
 
     /**
      * Get the additional-details extraction status for a binary.
-     * Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;GetAdditionalDetailsStatusOutputBody&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -616,7 +617,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -630,7 +630,7 @@ public class BinariesApi {
 
     /**
      * Get the additional-details extraction status for a binary. (asynchronously)
-     * Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -640,7 +640,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -664,7 +663,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -728,7 +726,7 @@ public class BinariesApi {
 
     /**
      * Get additional details for a binary.
-     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return GetAdditionalDetailsOutputBody
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -737,7 +735,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -750,7 +747,7 @@ public class BinariesApi {
 
     /**
      * Get additional details for a binary.
-     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;GetAdditionalDetailsOutputBody&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -759,7 +756,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -773,7 +769,7 @@ public class BinariesApi {
 
     /**
      * Get additional details for a binary. (asynchronously)
-     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -783,7 +779,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1575,7 +1570,7 @@ public class BinariesApi {
 
     /**
      * Download a binary as a password-protected zip.
-     * Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Only the binary&#39;s owner, or an admin/superadmin, may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Callers who cannot read the binary get 404, as if it did not exist. Of those who can read it, only its owner or an admin/superadmin may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param binaryId Binary ID (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1595,7 +1590,7 @@ public class BinariesApi {
 
     /**
      * Download a binary as a password-protected zip.
-     * Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Only the binary&#39;s owner, or an admin/superadmin, may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Callers who cannot read the binary get 404, as if it did not exist. Of those who can read it, only its owner or an admin/superadmin may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1617,7 +1612,7 @@ public class BinariesApi {
 
     /**
      * Download a binary as a password-protected zip. (asynchronously)
-     * Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Only the binary&#39;s owner, or an admin/superadmin, may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Callers who cannot read the binary get 404, as if it did not exist. Of those who can read it, only its owner or an admin/superadmin may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1650,7 +1645,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1714,7 +1708,7 @@ public class BinariesApi {
 
     /**
      * Get Detect It Easy matches for a binary.
-     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return GetDieInfoOutputBody
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1723,7 +1717,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1736,7 +1729,7 @@ public class BinariesApi {
 
     /**
      * Get Detect It Easy matches for a binary.
-     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;GetDieInfoOutputBody&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1745,7 +1738,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1759,7 +1751,7 @@ public class BinariesApi {
 
     /**
      * Get Detect It Easy matches for a binary. (asynchronously)
-     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1769,7 +1761,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1793,7 +1784,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1857,7 +1847,7 @@ public class BinariesApi {
 
     /**
      * Get third-party threat-intel lookups for a binary.
-     * Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return GetBinaryExternalsOutputBody
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1866,7 +1856,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1879,7 +1868,7 @@ public class BinariesApi {
 
     /**
      * Get third-party threat-intel lookups for a binary.
-     * Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;GetBinaryExternalsOutputBody&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1888,7 +1877,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1902,7 +1890,7 @@ public class BinariesApi {
 
     /**
      * Get third-party threat-intel lookups for a binary. (asynchronously)
-     * Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1912,7 +1900,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -1936,7 +1923,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2000,7 +1986,7 @@ public class BinariesApi {
 
     /**
      * Get the binaries related to this one by unpacking.
-     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return GetRelatedBinariesOutputBody
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2009,7 +1995,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2022,7 +2007,7 @@ public class BinariesApi {
 
     /**
      * Get the binaries related to this one by unpacking.
-     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;GetRelatedBinariesOutputBody&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2031,7 +2016,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2045,7 +2029,7 @@ public class BinariesApi {
 
     /**
      * Get the binaries related to this one by unpacking. (asynchronously)
-     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2055,7 +2039,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2079,7 +2062,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2143,7 +2125,7 @@ public class BinariesApi {
 
     /**
      * Get the archive-unpacking status for a binary.
-     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return GetRelatedStatusOutputBody
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2152,7 +2134,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2165,7 +2146,7 @@ public class BinariesApi {
 
     /**
      * Get the archive-unpacking status for a binary.
-     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @return ApiResponse&lt;GetRelatedStatusOutputBody&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2174,7 +2155,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2188,7 +2168,7 @@ public class BinariesApi {
 
     /**
      * Get the archive-unpacking status for a binary. (asynchronously)
-     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
      * @param binaryId Binary ID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2198,7 +2178,6 @@ public class BinariesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
@@ -2208,6 +2187,144 @@ public class BinariesApi {
 
         okhttp3.Call localVarCall = v3GetBinaryRelatedStatusValidateBeforeCall(binaryId, _callback);
         Type localVarReturnType = new TypeToken<GetRelatedStatusOutputBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3ListLibraries
+     * @param binaryIds Binaries to look up, typically those a function-matching run found in the library corpus. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListLibrariesCall(@javax.annotation.Nullable List<Long> binaryIds, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/libraries";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (binaryIds != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "binary_ids", binaryIds));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3ListLibrariesValidateBeforeCall(@javax.annotation.Nullable List<Long> binaryIds, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'binaryIds' is set
+        if (binaryIds == null) {
+            throw new ApiException("Missing the required parameter 'binaryIds' when calling v3ListLibraries(Async)");
+        }
+
+        return v3ListLibrariesCall(binaryIds, _callback);
+
+    }
+
+    /**
+     * Look up the libraries of binaries in the RevEng.AI library corpus.
+     * Returns the library of each given binary that belongs to the RevEng.AI library corpus, with every corpus binary of that library. Library names are derived from binary names: lowercased, without directory, extension (&#x60;.dll&#x60;, &#x60;.so&#x60;, …), version or platform tags, with underscores as hyphens. Binaries outside the corpus are ignored.
+     * @param binaryIds Binaries to look up, typically those a function-matching run found in the library corpus. (required)
+     * @return ListLibrariesOutputBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListLibrariesOutputBody v3ListLibraries(@javax.annotation.Nullable List<Long> binaryIds) throws ApiException {
+        ApiResponse<ListLibrariesOutputBody> localVarResp = v3ListLibrariesWithHttpInfo(binaryIds);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Look up the libraries of binaries in the RevEng.AI library corpus.
+     * Returns the library of each given binary that belongs to the RevEng.AI library corpus, with every corpus binary of that library. Library names are derived from binary names: lowercased, without directory, extension (&#x60;.dll&#x60;, &#x60;.so&#x60;, …), version or platform tags, with underscores as hyphens. Binaries outside the corpus are ignored.
+     * @param binaryIds Binaries to look up, typically those a function-matching run found in the library corpus. (required)
+     * @return ApiResponse&lt;ListLibrariesOutputBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListLibrariesOutputBody> v3ListLibrariesWithHttpInfo(@javax.annotation.Nullable List<Long> binaryIds) throws ApiException {
+        okhttp3.Call localVarCall = v3ListLibrariesValidateBeforeCall(binaryIds, null);
+        Type localVarReturnType = new TypeToken<ListLibrariesOutputBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Look up the libraries of binaries in the RevEng.AI library corpus. (asynchronously)
+     * Returns the library of each given binary that belongs to the RevEng.AI library corpus, with every corpus binary of that library. Library names are derived from binary names: lowercased, without directory, extension (&#x60;.dll&#x60;, &#x60;.so&#x60;, …), version or platform tags, with underscores as hyphens. Binaries outside the corpus are ignored.
+     * @param binaryIds Binaries to look up, typically those a function-matching run found in the library corpus. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListLibrariesAsync(@javax.annotation.Nullable List<Long> binaryIds, final ApiCallback<ListLibrariesOutputBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3ListLibrariesValidateBeforeCall(binaryIds, _callback);
+        Type localVarReturnType = new TypeToken<ListLibrariesOutputBody>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2287,7 +2404,7 @@ public class BinariesApi {
 
     /**
      * Look up the malware families of binaries in the RevEng.AI malware corpus.
-     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Family names are lowercase without punctuation, with known aliases merged. Binaries outside the corpus or without a family are ignored.
+     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Families come from the tag each corpus binary was ingested with. Binaries outside the corpus or without a family are ignored.
      * @param binaryIds Binaries to look up, typically those a function-matching run found in the malware corpus. (required)
      * @return ListMalwareFamiliesOutputBody
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2307,7 +2424,7 @@ public class BinariesApi {
 
     /**
      * Look up the malware families of binaries in the RevEng.AI malware corpus.
-     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Family names are lowercase without punctuation, with known aliases merged. Binaries outside the corpus or without a family are ignored.
+     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Families come from the tag each corpus binary was ingested with. Binaries outside the corpus or without a family are ignored.
      * @param binaryIds Binaries to look up, typically those a function-matching run found in the malware corpus. (required)
      * @return ApiResponse&lt;ListMalwareFamiliesOutputBody&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2328,7 +2445,7 @@ public class BinariesApi {
 
     /**
      * Look up the malware families of binaries in the RevEng.AI malware corpus. (asynchronously)
-     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Family names are lowercase without punctuation, with known aliases merged. Binaries outside the corpus or without a family are ignored.
+     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Families come from the tag each corpus binary was ingested with. Binaries outside the corpus or without a family are ignored.
      * @param binaryIds Binaries to look up, typically those a function-matching run found in the malware corpus. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2350,8 +2467,275 @@ public class BinariesApi {
         return localVarCall;
     }
     /**
+     * Build call for v3ListTopLibraries
+     * @param limit Number of families to return. (optional, default to 8)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListTopLibrariesCall(@javax.annotation.Nullable Long limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/libraries/top";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3ListTopLibrariesValidateBeforeCall(@javax.annotation.Nullable Long limit, final ApiCallback _callback) throws ApiException {
+        return v3ListTopLibrariesCall(limit, _callback);
+
+    }
+
+    /**
+     * List the libraries most matched in the last 7 days.
+     * Ranks the libraries of the RevEng.AI library corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per library and only matches in the \&quot;match\&quot; confidence band or above. Analyses of library corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no library has matches.
+     * @param limit Number of families to return. (optional, default to 8)
+     * @return ListTopLibrariesOutputBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListTopLibrariesOutputBody v3ListTopLibraries(@javax.annotation.Nullable Long limit) throws ApiException {
+        ApiResponse<ListTopLibrariesOutputBody> localVarResp = v3ListTopLibrariesWithHttpInfo(limit);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the libraries most matched in the last 7 days.
+     * Ranks the libraries of the RevEng.AI library corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per library and only matches in the \&quot;match\&quot; confidence band or above. Analyses of library corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no library has matches.
+     * @param limit Number of families to return. (optional, default to 8)
+     * @return ApiResponse&lt;ListTopLibrariesOutputBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListTopLibrariesOutputBody> v3ListTopLibrariesWithHttpInfo(@javax.annotation.Nullable Long limit) throws ApiException {
+        okhttp3.Call localVarCall = v3ListTopLibrariesValidateBeforeCall(limit, null);
+        Type localVarReturnType = new TypeToken<ListTopLibrariesOutputBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the libraries most matched in the last 7 days. (asynchronously)
+     * Ranks the libraries of the RevEng.AI library corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per library and only matches in the \&quot;match\&quot; confidence band or above. Analyses of library corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no library has matches.
+     * @param limit Number of families to return. (optional, default to 8)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListTopLibrariesAsync(@javax.annotation.Nullable Long limit, final ApiCallback<ListTopLibrariesOutputBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3ListTopLibrariesValidateBeforeCall(limit, _callback);
+        Type localVarReturnType = new TypeToken<ListTopLibrariesOutputBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3ListTopMalwareFamilies
+     * @param limit Number of families to return. (optional, default to 8)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListTopMalwareFamiliesCall(@javax.annotation.Nullable Long limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/malware-families/top";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3ListTopMalwareFamiliesValidateBeforeCall(@javax.annotation.Nullable Long limit, final ApiCallback _callback) throws ApiException {
+        return v3ListTopMalwareFamiliesCall(limit, _callback);
+
+    }
+
+    /**
+     * List the malware families most matched in the last 7 days.
+     * Ranks the families of the RevEng.AI malware corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per family and only matches in the \&quot;match\&quot; confidence band or above. Analyses of malware corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no family has matches.
+     * @param limit Number of families to return. (optional, default to 8)
+     * @return ListTopFamiliesOutputBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListTopFamiliesOutputBody v3ListTopMalwareFamilies(@javax.annotation.Nullable Long limit) throws ApiException {
+        ApiResponse<ListTopFamiliesOutputBody> localVarResp = v3ListTopMalwareFamiliesWithHttpInfo(limit);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the malware families most matched in the last 7 days.
+     * Ranks the families of the RevEng.AI malware corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per family and only matches in the \&quot;match\&quot; confidence band or above. Analyses of malware corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no family has matches.
+     * @param limit Number of families to return. (optional, default to 8)
+     * @return ApiResponse&lt;ListTopFamiliesOutputBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListTopFamiliesOutputBody> v3ListTopMalwareFamiliesWithHttpInfo(@javax.annotation.Nullable Long limit) throws ApiException {
+        okhttp3.Call localVarCall = v3ListTopMalwareFamiliesValidateBeforeCall(limit, null);
+        Type localVarReturnType = new TypeToken<ListTopFamiliesOutputBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the malware families most matched in the last 7 days. (asynchronously)
+     * Ranks the families of the RevEng.AI malware corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per family and only matches in the \&quot;match\&quot; confidence band or above. Analyses of malware corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no family has matches.
+     * @param limit Number of families to return. (optional, default to 8)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListTopMalwareFamiliesAsync(@javax.annotation.Nullable Long limit, final ApiCallback<ListTopFamiliesOutputBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3ListTopMalwareFamiliesValidateBeforeCall(limit, _callback);
+        Type localVarReturnType = new TypeToken<ListTopFamiliesOutputBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for v3SearchBinaries
      * @param partialName Partial or full binary name to search for (optional)
+     * @param exactName Full binary name to match, ignoring case (optional)
      * @param partialSha256 Partial or full SHA-256 hash to search for (optional)
      * @param tags Restrict results to binaries carrying at least one of these tags (optional)
      * @param modelName Restrict results to binaries analysed with this model (optional)
@@ -2372,7 +2756,7 @@ public class BinariesApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call v3SearchBinariesCall(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call v3SearchBinariesCall(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String exactName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2399,6 +2783,10 @@ public class BinariesApi {
 
         if (partialName != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("partial_name", partialName));
+        }
+
+        if (exactName != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("exact_name", exactName));
         }
 
         if (partialSha256 != null) {
@@ -2453,15 +2841,16 @@ public class BinariesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call v3SearchBinariesValidateBeforeCall(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset, final ApiCallback _callback) throws ApiException {
-        return v3SearchBinariesCall(partialName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset, _callback);
+    private okhttp3.Call v3SearchBinariesValidateBeforeCall(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String exactName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset, final ApiCallback _callback) throws ApiException {
+        return v3SearchBinariesCall(partialName, exactName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset, _callback);
 
     }
 
     /**
      * Search binaries
-     * Searches for binaries visible to the caller. At least one of partial_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Searches for binaries visible to the caller. At least one of partial_name, exact_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param partialName Partial or full binary name to search for (optional)
+     * @param exactName Full binary name to match, ignoring case (optional)
      * @param partialSha256 Partial or full SHA-256 hash to search for (optional)
      * @param tags Restrict results to binaries carrying at least one of these tags (optional)
      * @param modelName Restrict results to binaries analysed with this model (optional)
@@ -2481,15 +2870,16 @@ public class BinariesApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public SearchBinariesOutputBody v3SearchBinaries(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset) throws ApiException {
-        ApiResponse<SearchBinariesOutputBody> localVarResp = v3SearchBinariesWithHttpInfo(partialName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset);
+    public SearchBinariesOutputBody v3SearchBinaries(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String exactName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset) throws ApiException {
+        ApiResponse<SearchBinariesOutputBody> localVarResp = v3SearchBinariesWithHttpInfo(partialName, exactName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset);
         return localVarResp.getData();
     }
 
     /**
      * Search binaries
-     * Searches for binaries visible to the caller. At least one of partial_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Searches for binaries visible to the caller. At least one of partial_name, exact_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param partialName Partial or full binary name to search for (optional)
+     * @param exactName Full binary name to match, ignoring case (optional)
      * @param partialSha256 Partial or full SHA-256 hash to search for (optional)
      * @param tags Restrict results to binaries carrying at least one of these tags (optional)
      * @param modelName Restrict results to binaries analysed with this model (optional)
@@ -2509,16 +2899,17 @@ public class BinariesApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SearchBinariesOutputBody> v3SearchBinariesWithHttpInfo(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset) throws ApiException {
-        okhttp3.Call localVarCall = v3SearchBinariesValidateBeforeCall(partialName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset, null);
+    public ApiResponse<SearchBinariesOutputBody> v3SearchBinariesWithHttpInfo(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String exactName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset) throws ApiException {
+        okhttp3.Call localVarCall = v3SearchBinariesValidateBeforeCall(partialName, exactName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset, null);
         Type localVarReturnType = new TypeToken<SearchBinariesOutputBody>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Search binaries (asynchronously)
-     * Searches for binaries visible to the caller. At least one of partial_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Searches for binaries visible to the caller. At least one of partial_name, exact_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param partialName Partial or full binary name to search for (optional)
+     * @param exactName Full binary name to match, ignoring case (optional)
      * @param partialSha256 Partial or full SHA-256 hash to search for (optional)
      * @param tags Restrict results to binaries carrying at least one of these tags (optional)
      * @param modelName Restrict results to binaries analysed with this model (optional)
@@ -2539,9 +2930,9 @@ public class BinariesApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call v3SearchBinariesAsync(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset, final ApiCallback<SearchBinariesOutputBody> _callback) throws ApiException {
+    public okhttp3.Call v3SearchBinariesAsync(@javax.annotation.Nullable String partialName, @javax.annotation.Nullable String exactName, @javax.annotation.Nullable String partialSha256, @javax.annotation.Nullable List<String> tags, @javax.annotation.Nullable String modelName, @javax.annotation.Nullable Boolean userFilesOnly, @javax.annotation.Nullable Long excludeBinaryId, @javax.annotation.Nullable List<Long> userIds, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable Long offset, final ApiCallback<SearchBinariesOutputBody> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = v3SearchBinariesValidateBeforeCall(partialName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset, _callback);
+        okhttp3.Call localVarCall = v3SearchBinariesValidateBeforeCall(partialName, exactName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<SearchBinariesOutputBody>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

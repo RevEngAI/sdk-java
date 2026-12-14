@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**credits** | **Long** | Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to 100 credits |  [optional] |
+|**credits** | **Long** | Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to the tier&#39;s monthly allowance, or 100 credits for a tier without one |  [optional] |
 |**email** | **String** | Email address |  |
 |**firstName** | **String** | First name |  [optional] |
 |**lastName** | **String** | Last name |  [optional] |

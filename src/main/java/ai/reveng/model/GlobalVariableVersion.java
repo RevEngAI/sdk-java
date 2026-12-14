@@ -14,6 +14,7 @@ package ai.reveng.model;
 
 import java.util.Objects;
 import ai.reveng.model.GlobalVariable;
+import ai.reveng.model.HistoryActor;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -47,82 +48,82 @@ import java.util.Set;
 import ai.reveng.invoker.JSON;
 
 /**
- * GlobalHistoryEntry
+ * GlobalVariableVersion
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class GlobalHistoryEntry {
-  public static final String SERIALIZED_NAME_PREVIOUS = "previous";
-  @SerializedName(SERIALIZED_NAME_PREVIOUS)
-  @javax.annotation.Nonnull
-  private GlobalVariable previous;
+public class GlobalVariableVersion {
+  public static final String SERIALIZED_NAME_UPDATED_AT = "updated_at";
+  @SerializedName(SERIALIZED_NAME_UPDATED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime updatedAt;
 
-  public static final String SERIALIZED_NAME_REPLACED_AT = "replaced_at";
-  @SerializedName(SERIALIZED_NAME_REPLACED_AT)
-  @javax.annotation.Nonnull
-  private OffsetDateTime replacedAt;
+  public static final String SERIALIZED_NAME_UPDATED_BY = "updated_by";
+  @SerializedName(SERIALIZED_NAME_UPDATED_BY)
+  @javax.annotation.Nullable
+  private HistoryActor updatedBy;
 
-  public static final String SERIALIZED_NAME_REPLACED_BY_USER_ID = "replaced_by_user_id";
-  @SerializedName(SERIALIZED_NAME_REPLACED_BY_USER_ID)
+  public static final String SERIALIZED_NAME_VALUE = "value";
+  @SerializedName(SERIALIZED_NAME_VALUE)
   @javax.annotation.Nonnull
-  private Long replacedByUserId;
+  private GlobalVariable value;
 
-  public GlobalHistoryEntry() {
+  public GlobalVariableVersion() {
   }
 
-  public GlobalHistoryEntry previous(@javax.annotation.Nonnull GlobalVariable previous) {
-    this.previous = previous;
+  public GlobalVariableVersion updatedAt(@javax.annotation.Nullable OffsetDateTime updatedAt) {
+    this.updatedAt = updatedAt;
     return this;
   }
 
   /**
-   * The global as it stood before that edit.
-   * @return previous
+   * When this version was written. Absent on a version that predates the recorded history.
+   * @return updatedAt
    */
-  @javax.annotation.Nonnull
-  public GlobalVariable getPrevious() {
-    return previous;
+  @javax.annotation.Nullable
+  public OffsetDateTime getUpdatedAt() {
+    return updatedAt;
   }
 
-  public void setPrevious(@javax.annotation.Nonnull GlobalVariable previous) {
-    this.previous = previous;
+  public void setUpdatedAt(@javax.annotation.Nullable OffsetDateTime updatedAt) {
+    this.updatedAt = updatedAt;
   }
 
 
-  public GlobalHistoryEntry replacedAt(@javax.annotation.Nonnull OffsetDateTime replacedAt) {
-    this.replacedAt = replacedAt;
+  public GlobalVariableVersion updatedBy(@javax.annotation.Nullable HistoryActor updatedBy) {
+    this.updatedBy = updatedBy;
     return this;
   }
 
   /**
-   * When the value below was replaced.
-   * @return replacedAt
+   * Who wrote this version. Absent on a version that predates the recorded history.
+   * @return updatedBy
    */
-  @javax.annotation.Nonnull
-  public OffsetDateTime getReplacedAt() {
-    return replacedAt;
+  @javax.annotation.Nullable
+  public HistoryActor getUpdatedBy() {
+    return updatedBy;
   }
 
-  public void setReplacedAt(@javax.annotation.Nonnull OffsetDateTime replacedAt) {
-    this.replacedAt = replacedAt;
+  public void setUpdatedBy(@javax.annotation.Nullable HistoryActor updatedBy) {
+    this.updatedBy = updatedBy;
   }
 
 
-  public GlobalHistoryEntry replacedByUserId(@javax.annotation.Nonnull Long replacedByUserId) {
-    this.replacedByUserId = replacedByUserId;
+  public GlobalVariableVersion value(@javax.annotation.Nonnull GlobalVariable value) {
+    this.value = value;
     return this;
   }
 
   /**
-   * Who replaced it.
-   * @return replacedByUserId
+   * The global as it stood in this version.
+   * @return value
    */
   @javax.annotation.Nonnull
-  public Long getReplacedByUserId() {
-    return replacedByUserId;
+  public GlobalVariable getValue() {
+    return value;
   }
 
-  public void setReplacedByUserId(@javax.annotation.Nonnull Long replacedByUserId) {
-    this.replacedByUserId = replacedByUserId;
+  public void setValue(@javax.annotation.Nonnull GlobalVariable value) {
+    this.value = value;
   }
 
   /**
@@ -138,9 +139,9 @@ public class GlobalHistoryEntry {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the GlobalHistoryEntry instance itself
+   * @return the GlobalVariableVersion instance itself
    */
-  public GlobalHistoryEntry putAdditionalProperty(String key, Object value) {
+  public GlobalVariableVersion putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -179,25 +180,25 @@ public class GlobalHistoryEntry {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    GlobalHistoryEntry globalHistoryEntry = (GlobalHistoryEntry) o;
-    return Objects.equals(this.previous, globalHistoryEntry.previous) &&
-        Objects.equals(this.replacedAt, globalHistoryEntry.replacedAt) &&
-        Objects.equals(this.replacedByUserId, globalHistoryEntry.replacedByUserId)&&
-        Objects.equals(this.additionalProperties, globalHistoryEntry.additionalProperties);
+    GlobalVariableVersion globalVariableVersion = (GlobalVariableVersion) o;
+    return Objects.equals(this.updatedAt, globalVariableVersion.updatedAt) &&
+        Objects.equals(this.updatedBy, globalVariableVersion.updatedBy) &&
+        Objects.equals(this.value, globalVariableVersion.value)&&
+        Objects.equals(this.additionalProperties, globalVariableVersion.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(previous, replacedAt, replacedByUserId, additionalProperties);
+    return Objects.hash(updatedAt, updatedBy, value, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class GlobalHistoryEntry {\n");
-    sb.append("    previous: ").append(toIndentedString(previous)).append("\n");
-    sb.append("    replacedAt: ").append(toIndentedString(replacedAt)).append("\n");
-    sb.append("    replacedByUserId: ").append(toIndentedString(replacedByUserId)).append("\n");
+    sb.append("class GlobalVariableVersion {\n");
+    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
+    sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -217,27 +218,27 @@ public class GlobalHistoryEntry {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("previous", "replaced_at", "replaced_by_user_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("updated_at", "updated_by", "value"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("previous", "replaced_at", "replaced_by_user_id"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("value"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to GlobalHistoryEntry
+   * @throws IOException if the JSON Element is invalid with respect to GlobalVariableVersion
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!GlobalHistoryEntry.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in GlobalHistoryEntry is not found in the empty JSON string", GlobalHistoryEntry.openapiRequiredFields.toString()));
+        if (!GlobalVariableVersion.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in GlobalVariableVersion is not found in the empty JSON string", GlobalVariableVersion.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : GlobalHistoryEntry.openapiRequiredFields) {
+      for (String requiredField : GlobalVariableVersion.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
@@ -249,16 +250,16 @@ public class GlobalHistoryEntry {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GlobalHistoryEntry.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'GlobalHistoryEntry' and its subtypes
+       if (!GlobalVariableVersion.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'GlobalVariableVersion' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<GlobalHistoryEntry> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(GlobalHistoryEntry.class));
+       final TypeAdapter<GlobalVariableVersion> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(GlobalVariableVersion.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<GlobalHistoryEntry>() {
+       return (TypeAdapter<T>) new TypeAdapter<GlobalVariableVersion>() {
            @Override
-           public void write(JsonWriter out, GlobalHistoryEntry value) throws IOException {
+           public void write(JsonWriter out, GlobalVariableVersion value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              obj.remove("additionalProperties");
              // serialize additional properties
@@ -286,12 +287,12 @@ public class GlobalHistoryEntry {
            }
 
            @Override
-           public GlobalHistoryEntry read(JsonReader in) throws IOException {
+           public GlobalVariableVersion read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             GlobalHistoryEntry instance = thisAdapter.fromJsonTree(jsonObj);
+             GlobalVariableVersion instance = thisAdapter.fromJsonTree(jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type
@@ -318,18 +319,18 @@ public class GlobalHistoryEntry {
   }
 
   /**
-   * Create an instance of GlobalHistoryEntry given an JSON string
+   * Create an instance of GlobalVariableVersion given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of GlobalHistoryEntry
-   * @throws IOException if the JSON string is invalid with respect to GlobalHistoryEntry
+   * @return An instance of GlobalVariableVersion
+   * @throws IOException if the JSON string is invalid with respect to GlobalVariableVersion
    */
-  public static GlobalHistoryEntry fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, GlobalHistoryEntry.class);
+  public static GlobalVariableVersion fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, GlobalVariableVersion.class);
   }
 
   /**
-   * Convert an instance of GlobalHistoryEntry to an JSON string
+   * Convert an instance of GlobalVariableVersion to an JSON string
    *
    * @return JSON string
    */

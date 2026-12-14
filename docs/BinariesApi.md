@@ -19,7 +19,10 @@ All URIs are relative to *https://api.reveng.ai*
 | [**v3GetBinaryExternals**](BinariesApi.md#v3GetBinaryExternals) | **GET** /v3/binaries/{binary_id}/externals | Get third-party threat-intel lookups for a binary. |
 | [**v3GetBinaryRelated**](BinariesApi.md#v3GetBinaryRelated) | **GET** /v3/binaries/{binary_id}/related | Get the binaries related to this one by unpacking. |
 | [**v3GetBinaryRelatedStatus**](BinariesApi.md#v3GetBinaryRelatedStatus) | **GET** /v3/binaries/{binary_id}/related/status | Get the archive-unpacking status for a binary. |
+| [**v3ListLibraries**](BinariesApi.md#v3ListLibraries) | **GET** /v3/libraries | Look up the libraries of binaries in the RevEng.AI library corpus. |
 | [**v3ListMalwareFamilies**](BinariesApi.md#v3ListMalwareFamilies) | **GET** /v3/malware-families | Look up the malware families of binaries in the RevEng.AI malware corpus. |
+| [**v3ListTopLibraries**](BinariesApi.md#v3ListTopLibraries) | **GET** /v3/libraries/top | List the libraries most matched in the last 7 days. |
+| [**v3ListTopMalwareFamilies**](BinariesApi.md#v3ListTopMalwareFamilies) | **GET** /v3/malware-families/top | List the malware families most matched in the last 7 days. |
 | [**v3SearchBinaries**](BinariesApi.md#v3SearchBinaries) | **GET** /v3/binaries | Search binaries |
 | [**v3UploadFile**](BinariesApi.md#v3UploadFile) | **POST** /v3/upload | Upload a file. |
 
@@ -246,7 +249,7 @@ public class Example {
 
 Get the additional-details extraction status for a binary.
 
-Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Returns the status of the additional-details extraction task. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
 
 ### Example
 ```java
@@ -312,7 +315,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
@@ -323,7 +325,7 @@ public class Example {
 
 Get additional details for a binary.
 
-Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns &#x60;null&#x60; for &#x60;details&#x60; when the pipeline has not yet run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
 
 ### Example
 ```java
@@ -389,7 +391,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
@@ -761,7 +762,7 @@ public class Example {
 
 Download a binary as a password-protected zip.
 
-Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Only the binary&#39;s owner, or an admin/superadmin, may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Streams the binary&#39;s uploaded file back as a zip archive, encrypted with a fixed password (&#x60;infected&#x60;) that deters antivirus scanning in transit rather than protecting confidentiality. Callers who cannot read the binary get 404, as if it did not exist. Of those who can read it, only its owner or an admin/superadmin may download it; an internally-managed account&#39;s binary can only be downloaded by a superadmin.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 ```java
@@ -837,7 +838,7 @@ null (empty response body)
 
 Get Detect It Easy matches for a binary.
 
-Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
 
 ### Example
 ```java
@@ -903,7 +904,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
@@ -914,7 +914,7 @@ public class Example {
 
 Get third-party threat-intel lookups for a binary.
 
-Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Returns VirusTotal and MalwareBazaar lookup results for the binary&#39;s content hash. &#x60;externals&#x60; is null until at least one lookup has run.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
 
 ### Example
 ```java
@@ -980,7 +980,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
@@ -991,7 +990,7 @@ public class Example {
 
 Get the binaries related to this one by unpacking.
 
-Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null &#x60;analysis_id&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
 
 ### Example
 ```java
@@ -1057,7 +1056,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
@@ -1068,7 +1066,7 @@ public class Example {
 
 Get the archive-unpacking status for a binary.
 
-Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of &#x60;UNINITIALISED&#x60;, &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;COMPLETED&#x60;, &#x60;FAILED&#x60;.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
 
 ### Example
 ```java
@@ -1134,8 +1132,82 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
+| **422** | Unprocessable Entity |  -  |
+| **500** | Internal Server Error |  -  |
+
+<a id="v3ListLibraries"></a>
+# **v3ListLibraries**
+> ListLibrariesOutputBody v3ListLibraries(binaryIds)
+
+Look up the libraries of binaries in the RevEng.AI library corpus.
+
+Returns the library of each given binary that belongs to the RevEng.AI library corpus, with every corpus binary of that library. Library names are derived from binary names: lowercased, without directory, extension (&#x60;.dll&#x60;, &#x60;.so&#x60;, …), version or platform tags, with underscores as hyphens. Binaries outside the corpus are ignored.
+
+### Example
+```java
+// Import classes:
+import ai.reveng.invoker.ApiClient;
+import ai.reveng.invoker.ApiException;
+import ai.reveng.invoker.Configuration;
+import ai.reveng.invoker.auth.*;
+import ai.reveng.invoker.models.*;
+import ai.reveng.api.BinariesApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.reveng.ai");
+    
+    // Configure API key authorization: APIKey
+    ApiKeyAuth APIKey = (ApiKeyAuth) defaultClient.getAuthentication("APIKey");
+    APIKey.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKey.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: bearerAuth
+    HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+    bearerAuth.setBearerToken("BEARER TOKEN");
+
+    BinariesApi apiInstance = new BinariesApi(defaultClient);
+    List<Long> binaryIds = Arrays.asList(); // List<Long> | Binaries to look up, typically those a function-matching run found in the library corpus.
+    try {
+      ListLibrariesOutputBody result = apiInstance.v3ListLibraries(binaryIds);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling BinariesApi#v3ListLibraries");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **binaryIds** | [**List&lt;Long&gt;**](Long.md)| Binaries to look up, typically those a function-matching run found in the library corpus. | |
+
+### Return type
+
+[**ListLibrariesOutputBody**](ListLibrariesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
 
@@ -1145,7 +1217,7 @@ public class Example {
 
 Look up the malware families of binaries in the RevEng.AI malware corpus.
 
-Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Family names are lowercase without punctuation, with known aliases merged. Binaries outside the corpus or without a family are ignored.
+Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Families come from the tag each corpus binary was ingested with. Binaries outside the corpus or without a family are ignored.
 
 ### Example
 ```java
@@ -1214,13 +1286,163 @@ public class Example {
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
 
+<a id="v3ListTopLibraries"></a>
+# **v3ListTopLibraries**
+> ListTopLibrariesOutputBody v3ListTopLibraries(limit)
+
+List the libraries most matched in the last 7 days.
+
+Ranks the libraries of the RevEng.AI library corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per library and only matches in the \&quot;match\&quot; confidence band or above. Analyses of library corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no library has matches.
+
+### Example
+```java
+// Import classes:
+import ai.reveng.invoker.ApiClient;
+import ai.reveng.invoker.ApiException;
+import ai.reveng.invoker.Configuration;
+import ai.reveng.invoker.auth.*;
+import ai.reveng.invoker.models.*;
+import ai.reveng.api.BinariesApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.reveng.ai");
+    
+    // Configure API key authorization: APIKey
+    ApiKeyAuth APIKey = (ApiKeyAuth) defaultClient.getAuthentication("APIKey");
+    APIKey.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKey.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: bearerAuth
+    HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+    bearerAuth.setBearerToken("BEARER TOKEN");
+
+    BinariesApi apiInstance = new BinariesApi(defaultClient);
+    Long limit = 8L; // Long | Number of families to return.
+    try {
+      ListTopLibrariesOutputBody result = apiInstance.v3ListTopLibraries(limit);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling BinariesApi#v3ListTopLibraries");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **limit** | **Long**| Number of families to return. | [optional] [default to 8] |
+
+### Return type
+
+[**ListTopLibrariesOutputBody**](ListTopLibrariesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **422** | Unprocessable Entity |  -  |
+| **500** | Internal Server Error |  -  |
+
+<a id="v3ListTopMalwareFamilies"></a>
+# **v3ListTopMalwareFamilies**
+> ListTopFamiliesOutputBody v3ListTopMalwareFamilies(limit)
+
+List the malware families most matched in the last 7 days.
+
+Ranks the families of the RevEng.AI malware corpus by how many analyses&#39; function matching found them in the last 7 days, counting each analysis once per family and only matches in the \&quot;match\&quot; confidence band or above. Analyses of malware corpus binaries do not count. Figures are recomputed daily; &#x60;computed_at&#x60; says when, and is null when no family has matches.
+
+### Example
+```java
+// Import classes:
+import ai.reveng.invoker.ApiClient;
+import ai.reveng.invoker.ApiException;
+import ai.reveng.invoker.Configuration;
+import ai.reveng.invoker.auth.*;
+import ai.reveng.invoker.models.*;
+import ai.reveng.api.BinariesApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.reveng.ai");
+    
+    // Configure API key authorization: APIKey
+    ApiKeyAuth APIKey = (ApiKeyAuth) defaultClient.getAuthentication("APIKey");
+    APIKey.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKey.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: bearerAuth
+    HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+    bearerAuth.setBearerToken("BEARER TOKEN");
+
+    BinariesApi apiInstance = new BinariesApi(defaultClient);
+    Long limit = 8L; // Long | Number of families to return.
+    try {
+      ListTopFamiliesOutputBody result = apiInstance.v3ListTopMalwareFamilies(limit);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling BinariesApi#v3ListTopMalwareFamilies");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **limit** | **Long**| Number of families to return. | [optional] [default to 8] |
+
+### Return type
+
+[**ListTopFamiliesOutputBody**](ListTopFamiliesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **422** | Unprocessable Entity |  -  |
+| **500** | Internal Server Error |  -  |
+
 <a id="v3SearchBinaries"></a>
 # **v3SearchBinaries**
-> SearchBinariesOutputBody v3SearchBinaries(partialName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset)
+> SearchBinariesOutputBody v3SearchBinaries(partialName, exactName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset)
 
 Search binaries
 
-Searches for binaries visible to the caller. At least one of partial_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+Searches for binaries visible to the caller. At least one of partial_name, exact_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
 
 ### Example
 ```java
@@ -1249,6 +1471,7 @@ public class Example {
 
     BinariesApi apiInstance = new BinariesApi(defaultClient);
     String partialName = "partialName_example"; // String | Partial or full binary name to search for
+    String exactName = "exactName_example"; // String | Full binary name to match, ignoring case
     String partialSha256 = "partialSha256_example"; // String | Partial or full SHA-256 hash to search for
     List<String> tags = Arrays.asList(); // List<String> | Restrict results to binaries carrying at least one of these tags
     String modelName = "modelName_example"; // String | Restrict results to binaries analysed with this model
@@ -1258,7 +1481,7 @@ public class Example {
     Long limit = 10L; // Long | Maximum results to return
     Long offset = 0L; // Long | Number of results to skip
     try {
-      SearchBinariesOutputBody result = apiInstance.v3SearchBinaries(partialName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset);
+      SearchBinariesOutputBody result = apiInstance.v3SearchBinaries(partialName, exactName, partialSha256, tags, modelName, userFilesOnly, excludeBinaryId, userIds, limit, offset);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BinariesApi#v3SearchBinaries");
@@ -1276,6 +1499,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **partialName** | **String**| Partial or full binary name to search for | [optional] |
+| **exactName** | **String**| Full binary name to match, ignoring case | [optional] |
 | **partialSha256** | **String**| Partial or full SHA-256 hash to search for | [optional] |
 | **tags** | [**List&lt;String&gt;**](String.md)| Restrict results to binaries carrying at least one of these tags | [optional] |
 | **modelName** | **String**| Restrict results to binaries analysed with this model | [optional] |

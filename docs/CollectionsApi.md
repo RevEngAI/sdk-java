@@ -15,6 +15,7 @@ All URIs are relative to *https://api.reveng.ai*
 | [**v3CreateCollection**](CollectionsApi.md#v3CreateCollection) | **POST** /v3/collections | Create a collection. |
 | [**v3DeleteCollection**](CollectionsApi.md#v3DeleteCollection) | **DELETE** /v3/collections/{collection_id} | Delete a collection. |
 | [**v3GetCollection**](CollectionsApi.md#v3GetCollection) | **GET** /v3/collections/{collection_id} | Get a collection. |
+| [**v3ListCollectionAnalyses**](CollectionsApi.md#v3ListCollectionAnalyses) | **GET** /v3/collections/{collection_id}/analyses | List the analyses in a collection |
 | [**v3ListCollections**](CollectionsApi.md#v3ListCollections) | **GET** /v3/collections | List collections. |
 | [**v3PatchCollection**](CollectionsApi.md#v3PatchCollection) | **PATCH** /v3/collections/{collection_id} | Update a collection. |
 | [**v3PatchCollectionBinaries**](CollectionsApi.md#v3PatchCollectionBinaries) | **PATCH** /v3/collections/{collection_id}/binaries | Replace the binaries in a collection. |
@@ -879,6 +880,109 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **404** | Not Found |  -  |
+| **422** | Unprocessable Entity |  -  |
+| **500** | Internal Server Error |  -  |
+
+<a id="v3ListCollectionAnalyses"></a>
+# **v3ListCollectionAnalyses**
+> ListAnalysesOutputBody v3ListCollectionAnalyses(collectionId, searchTerm, analysisScope, status, modelName, usernames, sha256Hash, binaryId, platform, architecture, pageSize, nextPageToken, orderBy, order)
+
+List the analyses in a collection
+
+Returns a page of the analyses of the collection&#39;s binaries, in the same shape and with the same filters, ordering and pagination as &#x60;GET /v3/analyses&#x60;. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+
+### Example
+```java
+// Import classes:
+import ai.reveng.invoker.ApiClient;
+import ai.reveng.invoker.ApiException;
+import ai.reveng.invoker.Configuration;
+import ai.reveng.invoker.auth.*;
+import ai.reveng.invoker.models.*;
+import ai.reveng.api.CollectionsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.reveng.ai");
+    
+    // Configure API key authorization: APIKey
+    ApiKeyAuth APIKey = (ApiKeyAuth) defaultClient.getAuthentication("APIKey");
+    APIKey.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKey.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: bearerAuth
+    HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+    bearerAuth.setBearerToken("BEARER TOKEN");
+
+    CollectionsApi apiInstance = new CollectionsApi(defaultClient);
+    Long collectionId = 56L; // Long | Collection ID
+    String searchTerm = "searchTerm_example"; // String | 
+    List<String> analysisScope = Arrays.asList(); // List<String> | Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to
+    List<String> status = Arrays.asList(); // List<String> | 
+    List<String> modelName = Arrays.asList(); // List<String> | 
+    List<String> usernames = Arrays.asList(); // List<String> | 
+    String sha256Hash = "sha256Hash_example"; // String | 
+    Long binaryId = 56L; // Long | Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort
+    List<String> platform = Arrays.asList(); // List<String> | Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter
+    List<String> architecture = Arrays.asList(); // List<String> | Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter
+    Long pageSize = 20L; // Long | 
+    String nextPageToken = "nextPageToken_example"; // String | Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).
+    String orderBy = "created"; // String | 
+    String order = "ASC"; // String | 
+    try {
+      ListAnalysesOutputBody result = apiInstance.v3ListCollectionAnalyses(collectionId, searchTerm, analysisScope, status, modelName, usernames, sha256Hash, binaryId, platform, architecture, pageSize, nextPageToken, orderBy, order);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CollectionsApi#v3ListCollectionAnalyses");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **collectionId** | **Long**| Collection ID | |
+| **searchTerm** | **String**|  | [optional] |
+| **analysisScope** | [**List&lt;String&gt;**](String.md)| Leave empty to search your own, your team&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to | [optional] [enum: PRIVATE, PUBLIC, TEAM, SHARED_WITH_ME] |
+| **status** | [**List&lt;String&gt;**](String.md)|  | [optional] [enum: Uploaded, Queued, Complete, Error, Processing] |
+| **modelName** | [**List&lt;String&gt;**](String.md)|  | [optional] |
+| **usernames** | [**List&lt;String&gt;**](String.md)|  | [optional] |
+| **sha256Hash** | **String**|  | [optional] |
+| **binaryId** | **Long**| Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort | [optional] |
+| **platform** | [**List&lt;String&gt;**](String.md)| Restrict to binaries running on one of these operating-system platforms. Matches the uploader&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter | [optional] [enum: windows, linux, android] |
+| **architecture** | [**List&lt;String&gt;**](String.md)| Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter | [optional] [enum: x86_64, x86_32, arm_64] |
+| **pageSize** | **Long**|  | [optional] [default to 20] |
+| **nextPageToken** | **String**| Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). | [optional] |
+| **orderBy** | **String**|  | [optional] [default to created] [enum: created, binary_name, binary_size] |
+| **order** | **String**|  | [optional] [default to DESC] [enum: ASC, DESC] |
+
+### Return type
+
+[**ListAnalysesOutputBody**](ListAnalysesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
 | **500** | Internal Server Error |  -  |
