@@ -63,7 +63,7 @@ public class TriggerRenameUnnamedFunctionsInputBody {
   }
 
   /**
-   * Stop after this many functions. Omit to process every unnamed function in the analysis.
+   * Stop after this many functions. Omit it by sending an empty object to process every unnamed function in the analysis.
    * minimum: 1
    * @return limit
    */

@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**analysisScope** | [**AnalysisScopeEnum**](#AnalysisScopeEnum) | Visibility of the new analysis. Defaults to TEAM for an investigation shared with a team, and to PRIVATE otherwise. |  [optional] |
-|**operations** | **List&lt;AnalyseEvidenceOperation&gt;** | Operations to run on the file. Leave out static-analysis to only run it in the sandbox. The server always adds an unpack attempt. Each operation&#39;s prerequisites must also be requested. |  |
+|**operations** | **List&lt;AnalyseEvidenceOperation&gt;** | Operations to run on the file. Leave out static-analysis to only run it in the sandbox. An unpack is always run too. Each operation&#39;s prerequisites must also be requested. |  |
 
 
 

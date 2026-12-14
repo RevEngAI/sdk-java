@@ -4292,8 +4292,8 @@ public class AnalysesCoreApi {
     }
 
     /**
-     * List a global variable&#39;s replaced values.
-     * Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * List a global variable&#39;s versions.
+     * Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param analysisId Analysis ID (required)
      * @param vaddr Virtual address of the global variable. (required)
      * @return GetGlobalHistoryOutputBody
@@ -4315,8 +4315,8 @@ public class AnalysesCoreApi {
     }
 
     /**
-     * List a global variable&#39;s replaced values.
-     * Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * List a global variable&#39;s versions.
+     * Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param analysisId Analysis ID (required)
      * @param vaddr Virtual address of the global variable. (required)
      * @return ApiResponse&lt;GetGlobalHistoryOutputBody&gt;
@@ -4339,8 +4339,8 @@ public class AnalysesCoreApi {
     }
 
     /**
-     * List a global variable&#39;s replaced values. (asynchronously)
-     * Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
+     * List a global variable&#39;s versions. (asynchronously)
+     * Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied
      * @param analysisId Analysis ID (required)
      * @param vaddr Virtual address of the global variable. (required)
      * @param _callback The callback to be executed when the API call finishes

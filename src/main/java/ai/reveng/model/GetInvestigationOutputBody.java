@@ -130,6 +130,11 @@ public class GetInvestigationOutputBody {
   @javax.annotation.Nonnull
   private OffsetDateTime createdAt;
 
+  public static final String SERIALIZED_NAME_HEAD_SEQ = "head_seq";
+  @SerializedName(SERIALIZED_NAME_HEAD_SEQ)
+  @javax.annotation.Nonnull
+  private Long headSeq;
+
   public static final String SERIALIZED_NAME_INVESTIGATION_ID = "investigation_id";
   @SerializedName(SERIALIZED_NAME_INVESTIGATION_ID)
   @javax.annotation.Nonnull
@@ -437,6 +442,25 @@ public class GetInvestigationOutputBody {
   }
 
 
+  public GetInvestigationOutputBody headSeq(@javax.annotation.Nonnull Long headSeq) {
+    this.headSeq = headSeq;
+    return this;
+  }
+
+  /**
+   * Highest seq of the investigation&#39;s event stream, or 0 when it has none. Subscribe to live events after it.
+   * @return headSeq
+   */
+  @javax.annotation.Nonnull
+  public Long getHeadSeq() {
+    return headSeq;
+  }
+
+  public void setHeadSeq(@javax.annotation.Nonnull Long headSeq) {
+    this.headSeq = headSeq;
+  }
+
+
   public GetInvestigationOutputBody investigationId(@javax.annotation.Nonnull Long investigationId) {
     this.investigationId = investigationId;
     return this;
@@ -685,6 +709,7 @@ public class GetInvestigationOutputBody {
         Objects.equals(this.budget, getInvestigationOutputBody.budget) &&
         Objects.equals(this.caseType, getInvestigationOutputBody.caseType) &&
         Objects.equals(this.createdAt, getInvestigationOutputBody.createdAt) &&
+        Objects.equals(this.headSeq, getInvestigationOutputBody.headSeq) &&
         Objects.equals(this.investigationId, getInvestigationOutputBody.investigationId) &&
         Objects.equals(this.name, getInvestigationOutputBody.name) &&
         Objects.equals(this.ownerId, getInvestigationOutputBody.ownerId) &&
@@ -700,7 +725,7 @@ public class GetInvestigationOutputBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(analysisIds, budget, caseType, createdAt, investigationId, name, ownerId, ownerUsername, rollup, scope, severity, status, teamId, updatedAt, additionalProperties);
+    return Objects.hash(analysisIds, budget, caseType, createdAt, headSeq, investigationId, name, ownerId, ownerUsername, rollup, scope, severity, status, teamId, updatedAt, additionalProperties);
   }
 
   @Override
@@ -711,6 +736,7 @@ public class GetInvestigationOutputBody {
     sb.append("    budget: ").append(toIndentedString(budget)).append("\n");
     sb.append("    caseType: ").append(toIndentedString(caseType)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    headSeq: ").append(toIndentedString(headSeq)).append("\n");
     sb.append("    investigationId: ").append(toIndentedString(investigationId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    ownerId: ").append(toIndentedString(ownerId)).append("\n");
@@ -740,10 +766,10 @@ public class GetInvestigationOutputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("analysis_ids", "budget", "case_type", "created_at", "investigation_id", "name", "owner_id", "owner_username", "rollup", "scope", "severity", "status", "team_id", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("analysis_ids", "budget", "case_type", "created_at", "head_seq", "investigation_id", "name", "owner_id", "owner_username", "rollup", "scope", "severity", "status", "team_id", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("analysis_ids", "budget", "case_type", "created_at", "investigation_id", "name", "owner_id", "owner_username", "rollup", "scope", "severity", "status", "team_id", "updated_at"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("analysis_ids", "budget", "case_type", "created_at", "head_seq", "investigation_id", "name", "owner_id", "owner_username", "rollup", "scope", "severity", "status", "team_id", "updated_at"));
   }
 
   /**

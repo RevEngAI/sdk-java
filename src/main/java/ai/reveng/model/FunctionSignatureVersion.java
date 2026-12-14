@@ -52,6 +52,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class FunctionSignatureVersion {
+  public static final String SERIALIZED_NAME_SOURCE_ANALYSIS_ID = "source_analysis_id";
+  @SerializedName(SERIALIZED_NAME_SOURCE_ANALYSIS_ID)
+  @javax.annotation.Nullable
+  private Long sourceAnalysisId;
+
   public static final String SERIALIZED_NAME_UPDATED_AT = "updated_at";
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   @javax.annotation.Nullable
@@ -69,6 +74,25 @@ public class FunctionSignatureVersion {
 
   public FunctionSignatureVersion() {
   }
+
+  public FunctionSignatureVersion sourceAnalysisId(@javax.annotation.Nullable Long sourceAnalysisId) {
+    this.sourceAnalysisId = sourceAnalysisId;
+    return this;
+  }
+
+  /**
+   * ID of the analysis the source function belongs to, when it could be resolved.
+   * @return sourceAnalysisId
+   */
+  @javax.annotation.Nullable
+  public Long getSourceAnalysisId() {
+    return sourceAnalysisId;
+  }
+
+  public void setSourceAnalysisId(@javax.annotation.Nullable Long sourceAnalysisId) {
+    this.sourceAnalysisId = sourceAnalysisId;
+  }
+
 
   public FunctionSignatureVersion updatedAt(@javax.annotation.Nullable OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
@@ -181,7 +205,8 @@ public class FunctionSignatureVersion {
       return false;
     }
     FunctionSignatureVersion functionSignatureVersion = (FunctionSignatureVersion) o;
-    return Objects.equals(this.updatedAt, functionSignatureVersion.updatedAt) &&
+    return Objects.equals(this.sourceAnalysisId, functionSignatureVersion.sourceAnalysisId) &&
+        Objects.equals(this.updatedAt, functionSignatureVersion.updatedAt) &&
         Objects.equals(this.updatedBy, functionSignatureVersion.updatedBy) &&
         Objects.equals(this.value, functionSignatureVersion.value)&&
         Objects.equals(this.additionalProperties, functionSignatureVersion.additionalProperties);
@@ -189,13 +214,14 @@ public class FunctionSignatureVersion {
 
   @Override
   public int hashCode() {
-    return Objects.hash(updatedAt, updatedBy, value, additionalProperties);
+    return Objects.hash(sourceAnalysisId, updatedAt, updatedBy, value, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class FunctionSignatureVersion {\n");
+    sb.append("    sourceAnalysisId: ").append(toIndentedString(sourceAnalysisId)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
@@ -218,7 +244,7 @@ public class FunctionSignatureVersion {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("updated_at", "updated_by", "value"));
+    openapiFields = new HashSet<String>(Arrays.asList("source_analysis_id", "updated_at", "updated_by", "value"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("value"));

@@ -11,6 +11,7 @@
 |**budget** | **BudgetBody** |  |  |
 |**caseType** | [**CaseTypeEnum**](#CaseTypeEnum) |  |  |
 |**createdAt** | **OffsetDateTime** |  |  |
+|**headSeq** | **Long** | Highest seq of the investigation&#39;s event stream, or 0 when it has none. Subscribe to live events after it. |  |
 |**investigationId** | **Long** |  |  |
 |**name** | **String** |  |  |
 |**ownerId** | **Long** |  |  |

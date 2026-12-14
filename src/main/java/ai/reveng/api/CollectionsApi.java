@@ -43,6 +43,7 @@ import ai.reveng.model.CreateCollectionInputBody;
 import ai.reveng.model.CreateCollectionOutputBody;
 import ai.reveng.model.Filters;
 import ai.reveng.model.GetCollectionOutputBody;
+import ai.reveng.model.ListAnalysesOutputBody;
 import ai.reveng.model.ListCollectionsOutputBody;
 import ai.reveng.model.Order;
 import ai.reveng.model.PatchCollectionBinariesInputBody;
@@ -1791,6 +1792,253 @@ public class CollectionsApi {
 
         okhttp3.Call localVarCall = v3GetCollectionValidateBeforeCall(collectionId, includeTags, includeBinaries, pageSize, pageNumber, binarySearchStr, _callback);
         Type localVarReturnType = new TypeToken<GetCollectionOutputBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3ListCollectionAnalyses
+     * @param collectionId Collection ID (required)
+     * @param searchTerm  (optional)
+     * @param analysisScope Leave empty to search your own, your team&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to (optional)
+     * @param status  (optional)
+     * @param modelName  (optional)
+     * @param usernames  (optional)
+     * @param sha256Hash  (optional)
+     * @param binaryId Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort (optional)
+     * @param platform Restrict to binaries running on one of these operating-system platforms. Matches the uploader&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter (optional)
+     * @param architecture Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter (optional)
+     * @param pageSize  (optional, default to 20)
+     * @param nextPageToken Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). (optional)
+     * @param orderBy  (optional, default to created)
+     * @param order  (optional, default to DESC)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListCollectionAnalysesCall(@javax.annotation.Nonnull Long collectionId, @javax.annotation.Nullable String searchTerm, @javax.annotation.Nullable List<String> analysisScope, @javax.annotation.Nullable List<String> status, @javax.annotation.Nullable List<String> modelName, @javax.annotation.Nullable List<String> usernames, @javax.annotation.Nullable String sha256Hash, @javax.annotation.Nullable Long binaryId, @javax.annotation.Nullable List<String> platform, @javax.annotation.Nullable List<String> architecture, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable String orderBy, @javax.annotation.Nullable String order, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/collections/{collection_id}/analyses"
+            .replace("{" + "collection_id" + "}", localVarApiClient.escapeString(collectionId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (searchTerm != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search_term", searchTerm));
+        }
+
+        if (analysisScope != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "analysis_scope", analysisScope));
+        }
+
+        if (status != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "status", status));
+        }
+
+        if (modelName != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "model_name", modelName));
+        }
+
+        if (usernames != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "usernames", usernames));
+        }
+
+        if (sha256Hash != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sha256_hash", sha256Hash));
+        }
+
+        if (binaryId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("binary_id", binaryId));
+        }
+
+        if (platform != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "platform", platform));
+        }
+
+        if (architecture != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "architecture", architecture));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page_size", pageSize));
+        }
+
+        if (nextPageToken != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("next_page_token", nextPageToken));
+        }
+
+        if (orderBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("order_by", orderBy));
+        }
+
+        if (order != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("order", order));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3ListCollectionAnalysesValidateBeforeCall(@javax.annotation.Nonnull Long collectionId, @javax.annotation.Nullable String searchTerm, @javax.annotation.Nullable List<String> analysisScope, @javax.annotation.Nullable List<String> status, @javax.annotation.Nullable List<String> modelName, @javax.annotation.Nullable List<String> usernames, @javax.annotation.Nullable String sha256Hash, @javax.annotation.Nullable Long binaryId, @javax.annotation.Nullable List<String> platform, @javax.annotation.Nullable List<String> architecture, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable String orderBy, @javax.annotation.Nullable String order, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'collectionId' is set
+        if (collectionId == null) {
+            throw new ApiException("Missing the required parameter 'collectionId' when calling v3ListCollectionAnalyses(Async)");
+        }
+
+        return v3ListCollectionAnalysesCall(collectionId, searchTerm, analysisScope, status, modelName, usernames, sha256Hash, binaryId, platform, architecture, pageSize, nextPageToken, orderBy, order, _callback);
+
+    }
+
+    /**
+     * List the analyses in a collection
+     * Returns a page of the analyses of the collection&#39;s binaries, in the same shape and with the same filters, ordering and pagination as &#x60;GET /v3/analyses&#x60;. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param collectionId Collection ID (required)
+     * @param searchTerm  (optional)
+     * @param analysisScope Leave empty to search your own, your team&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to (optional)
+     * @param status  (optional)
+     * @param modelName  (optional)
+     * @param usernames  (optional)
+     * @param sha256Hash  (optional)
+     * @param binaryId Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort (optional)
+     * @param platform Restrict to binaries running on one of these operating-system platforms. Matches the uploader&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter (optional)
+     * @param architecture Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter (optional)
+     * @param pageSize  (optional, default to 20)
+     * @param nextPageToken Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). (optional)
+     * @param orderBy  (optional, default to created)
+     * @param order  (optional, default to DESC)
+     * @return ListAnalysesOutputBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListAnalysesOutputBody v3ListCollectionAnalyses(@javax.annotation.Nonnull Long collectionId, @javax.annotation.Nullable String searchTerm, @javax.annotation.Nullable List<String> analysisScope, @javax.annotation.Nullable List<String> status, @javax.annotation.Nullable List<String> modelName, @javax.annotation.Nullable List<String> usernames, @javax.annotation.Nullable String sha256Hash, @javax.annotation.Nullable Long binaryId, @javax.annotation.Nullable List<String> platform, @javax.annotation.Nullable List<String> architecture, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable String orderBy, @javax.annotation.Nullable String order) throws ApiException {
+        ApiResponse<ListAnalysesOutputBody> localVarResp = v3ListCollectionAnalysesWithHttpInfo(collectionId, searchTerm, analysisScope, status, modelName, usernames, sha256Hash, binaryId, platform, architecture, pageSize, nextPageToken, orderBy, order);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the analyses in a collection
+     * Returns a page of the analyses of the collection&#39;s binaries, in the same shape and with the same filters, ordering and pagination as &#x60;GET /v3/analyses&#x60;. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param collectionId Collection ID (required)
+     * @param searchTerm  (optional)
+     * @param analysisScope Leave empty to search your own, your team&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to (optional)
+     * @param status  (optional)
+     * @param modelName  (optional)
+     * @param usernames  (optional)
+     * @param sha256Hash  (optional)
+     * @param binaryId Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort (optional)
+     * @param platform Restrict to binaries running on one of these operating-system platforms. Matches the uploader&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter (optional)
+     * @param architecture Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter (optional)
+     * @param pageSize  (optional, default to 20)
+     * @param nextPageToken Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). (optional)
+     * @param orderBy  (optional, default to created)
+     * @param order  (optional, default to DESC)
+     * @return ApiResponse&lt;ListAnalysesOutputBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListAnalysesOutputBody> v3ListCollectionAnalysesWithHttpInfo(@javax.annotation.Nonnull Long collectionId, @javax.annotation.Nullable String searchTerm, @javax.annotation.Nullable List<String> analysisScope, @javax.annotation.Nullable List<String> status, @javax.annotation.Nullable List<String> modelName, @javax.annotation.Nullable List<String> usernames, @javax.annotation.Nullable String sha256Hash, @javax.annotation.Nullable Long binaryId, @javax.annotation.Nullable List<String> platform, @javax.annotation.Nullable List<String> architecture, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable String orderBy, @javax.annotation.Nullable String order) throws ApiException {
+        okhttp3.Call localVarCall = v3ListCollectionAnalysesValidateBeforeCall(collectionId, searchTerm, analysisScope, status, modelName, usernames, sha256Hash, binaryId, platform, architecture, pageSize, nextPageToken, orderBy, order, null);
+        Type localVarReturnType = new TypeToken<ListAnalysesOutputBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the analyses in a collection (asynchronously)
+     * Returns a page of the analyses of the collection&#39;s binaries, in the same shape and with the same filters, ordering and pagination as &#x60;GET /v3/analyses&#x60;. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found
+     * @param collectionId Collection ID (required)
+     * @param searchTerm  (optional)
+     * @param analysisScope Leave empty to search your own, your team&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to (optional)
+     * @param status  (optional)
+     * @param modelName  (optional)
+     * @param usernames  (optional)
+     * @param sha256Hash  (optional)
+     * @param binaryId Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort (optional)
+     * @param platform Restrict to binaries running on one of these operating-system platforms. Matches the uploader&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter (optional)
+     * @param architecture Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter (optional)
+     * @param pageSize  (optional, default to 20)
+     * @param nextPageToken Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). (optional)
+     * @param orderBy  (optional, default to created)
+     * @param order  (optional, default to DESC)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3ListCollectionAnalysesAsync(@javax.annotation.Nonnull Long collectionId, @javax.annotation.Nullable String searchTerm, @javax.annotation.Nullable List<String> analysisScope, @javax.annotation.Nullable List<String> status, @javax.annotation.Nullable List<String> modelName, @javax.annotation.Nullable List<String> usernames, @javax.annotation.Nullable String sha256Hash, @javax.annotation.Nullable Long binaryId, @javax.annotation.Nullable List<String> platform, @javax.annotation.Nullable List<String> architecture, @javax.annotation.Nullable Long pageSize, @javax.annotation.Nullable String nextPageToken, @javax.annotation.Nullable String orderBy, @javax.annotation.Nullable String order, final ApiCallback<ListAnalysesOutputBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3ListCollectionAnalysesValidateBeforeCall(collectionId, searchTerm, analysisScope, status, modelName, usernames, sha256Hash, binaryId, platform, architecture, pageSize, nextPageToken, orderBy, order, _callback);
+        Type localVarReturnType = new TypeToken<ListAnalysesOutputBody>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
