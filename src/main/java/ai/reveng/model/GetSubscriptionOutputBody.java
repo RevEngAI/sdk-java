@@ -15,6 +15,7 @@ package ai.reveng.model;
 import java.util.Objects;
 import ai.reveng.model.PriceSummary;
 import ai.reveng.model.ProductSummary;
+import ai.reveng.model.TrialSummary;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -200,6 +201,11 @@ public class GetSubscriptionOutputBody {
   @javax.annotation.Nonnull
   private TierEnum tier;
 
+  public static final String SERIALIZED_NAME_TRIAL = "trial";
+  @SerializedName(SERIALIZED_NAME_TRIAL)
+  @javax.annotation.Nullable
+  private TrialSummary trial;
+
   public GetSubscriptionOutputBody() {
   }
 
@@ -316,6 +322,25 @@ public class GetSubscriptionOutputBody {
     this.tier = tier;
   }
 
+
+  public GetSubscriptionOutputBody trial(@javax.annotation.Nullable TrialSummary trial) {
+    this.trial = trial;
+    return this;
+  }
+
+  /**
+   * The user&#39;s active trial (NONE only).
+   * @return trial
+   */
+  @javax.annotation.Nullable
+  public TrialSummary getTrial() {
+    return trial;
+  }
+
+  public void setTrial(@javax.annotation.Nullable TrialSummary trial) {
+    this.trial = trial;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -376,13 +401,14 @@ public class GetSubscriptionOutputBody {
         Objects.equals(this.product, getSubscriptionOutputBody.product) &&
         Objects.equals(this.renewsAt, getSubscriptionOutputBody.renewsAt) &&
         Objects.equals(this.status, getSubscriptionOutputBody.status) &&
-        Objects.equals(this.tier, getSubscriptionOutputBody.tier)&&
+        Objects.equals(this.tier, getSubscriptionOutputBody.tier) &&
+        Objects.equals(this.trial, getSubscriptionOutputBody.trial)&&
         Objects.equals(this.additionalProperties, getSubscriptionOutputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(endsAt, price, product, renewsAt, status, tier, additionalProperties);
+    return Objects.hash(endsAt, price, product, renewsAt, status, tier, trial, additionalProperties);
   }
 
   @Override
@@ -395,6 +421,7 @@ public class GetSubscriptionOutputBody {
     sb.append("    renewsAt: ").append(toIndentedString(renewsAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
+    sb.append("    trial: ").append(toIndentedString(trial)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -414,7 +441,7 @@ public class GetSubscriptionOutputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("ends_at", "price", "product", "renews_at", "status", "tier"));
+    openapiFields = new HashSet<String>(Arrays.asList("ends_at", "price", "product", "renews_at", "status", "tier", "trial"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("status", "tier"));

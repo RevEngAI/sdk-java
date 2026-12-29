@@ -59,6 +59,11 @@ public class RenameInputBody {
   @javax.annotation.Nonnull
   private String newName;
 
+  public static final String SERIALIZED_NAME_SOURCE_FUNCTION_ID = "source_function_id";
+  @SerializedName(SERIALIZED_NAME_SOURCE_FUNCTION_ID)
+  @javax.annotation.Nullable
+  private Long sourceFunctionId;
+
   /**
    * Source that triggered the rename
    */
@@ -167,6 +172,26 @@ public class RenameInputBody {
   }
 
 
+  public RenameInputBody sourceFunctionId(@javax.annotation.Nullable Long sourceFunctionId) {
+    this.sourceFunctionId = sourceFunctionId;
+    return this;
+  }
+
+  /**
+   * ID of the function this name was transferred from. The caller must be able to read it.
+   * minimum: 1
+   * @return sourceFunctionId
+   */
+  @javax.annotation.Nullable
+  public Long getSourceFunctionId() {
+    return sourceFunctionId;
+  }
+
+  public void setSourceFunctionId(@javax.annotation.Nullable Long sourceFunctionId) {
+    this.sourceFunctionId = sourceFunctionId;
+  }
+
+
   public RenameInputBody sourceType(@javax.annotation.Nullable SourceTypeEnum sourceType) {
     this.sourceType = sourceType;
     return this;
@@ -242,13 +267,14 @@ public class RenameInputBody {
     RenameInputBody renameInputBody = (RenameInputBody) o;
     return Objects.equals(this.newMangledName, renameInputBody.newMangledName) &&
         Objects.equals(this.newName, renameInputBody.newName) &&
+        Objects.equals(this.sourceFunctionId, renameInputBody.sourceFunctionId) &&
         Objects.equals(this.sourceType, renameInputBody.sourceType)&&
         Objects.equals(this.additionalProperties, renameInputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(newMangledName, newName, sourceType, additionalProperties);
+    return Objects.hash(newMangledName, newName, sourceFunctionId, sourceType, additionalProperties);
   }
 
   @Override
@@ -257,6 +283,7 @@ public class RenameInputBody {
     sb.append("class RenameInputBody {\n");
     sb.append("    newMangledName: ").append(toIndentedString(newMangledName)).append("\n");
     sb.append("    newName: ").append(toIndentedString(newName)).append("\n");
+    sb.append("    sourceFunctionId: ").append(toIndentedString(sourceFunctionId)).append("\n");
     sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -277,7 +304,7 @@ public class RenameInputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("new_mangled_name", "new_name", "source_type"));
+    openapiFields = new HashSet<String>(Arrays.asList("new_mangled_name", "new_name", "source_function_id", "source_type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("new_name"));

@@ -175,7 +175,7 @@ public class ConversationBody {
   }
 
   /**
-   * The user who started the conversation, and the only one who can send messages in it.
+   * The user who started the conversation.
    * @return starterId
    */
   @javax.annotation.Nonnull

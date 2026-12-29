@@ -13,6 +13,7 @@
 |**renewsAt** | **OffsetDateTime** | Next billing date (ACTIVE only). |  [optional] |
 |**status** | [**StatusEnum**](#StatusEnum) | Subscription state. |  |
 |**tier** | [**TierEnum**](#TierEnum) | User&#39;s effective tier. |  |
+|**trial** | **TrialSummary** | The user&#39;s active trial (NONE only). |  [optional] |
 
 
 

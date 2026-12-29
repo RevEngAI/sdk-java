@@ -55,10 +55,10 @@ public class AgentRunUpdatedData {
   private String failureReason;
 
   /**
-   * Gets or Sets _new
+   * Gets or Sets status
    */
-  @JsonAdapter(NewEnum.Adapter.class)
-  public enum NewEnum {
+  @JsonAdapter(StatusEnum.Adapter.class)
+  public enum StatusEnum {
     PENDING("PENDING"),
     
     RUNNING("RUNNING"),
@@ -71,7 +71,7 @@ public class AgentRunUpdatedData {
 
     private String value;
 
-    NewEnum(String value) {
+    StatusEnum(String value) {
       this.value = value;
     }
 
@@ -84,8 +84,8 @@ public class AgentRunUpdatedData {
       return String.valueOf(value);
     }
 
-    public static NewEnum fromValue(String value) {
-      for (NewEnum b : NewEnum.values()) {
+    public static StatusEnum fromValue(String value) {
+      for (StatusEnum b : StatusEnum.values()) {
         if (b.value.equals(value)) {
           return b;
         }
@@ -93,92 +93,29 @@ public class AgentRunUpdatedData {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
-    public static class Adapter extends TypeAdapter<NewEnum> {
+    public static class Adapter extends TypeAdapter<StatusEnum> {
       @Override
-      public void write(final JsonWriter jsonWriter, final NewEnum enumeration) throws IOException {
+      public void write(final JsonWriter jsonWriter, final StatusEnum enumeration) throws IOException {
         jsonWriter.value(enumeration.getValue());
       }
 
       @Override
-      public NewEnum read(final JsonReader jsonReader) throws IOException {
+      public StatusEnum read(final JsonReader jsonReader) throws IOException {
         String value =  jsonReader.nextString();
-        return NewEnum.fromValue(value);
+        return StatusEnum.fromValue(value);
       }
     }
 
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       String value = jsonElement.getAsString();
-      NewEnum.fromValue(value);
+      StatusEnum.fromValue(value);
     }
   }
 
-  public static final String SERIALIZED_NAME_NEW = "new";
-  @SerializedName(SERIALIZED_NAME_NEW)
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nonnull
-  private NewEnum _new;
-
-  /**
-   * Gets or Sets old
-   */
-  @JsonAdapter(OldEnum.Adapter.class)
-  public enum OldEnum {
-    PENDING("PENDING"),
-    
-    RUNNING("RUNNING"),
-    
-    COMPLETED("COMPLETED"),
-    
-    FAILED("FAILED"),
-    
-    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
-
-    private String value;
-
-    OldEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static OldEnum fromValue(String value) {
-      for (OldEnum b : OldEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      return null;
-    }
-
-    public static class Adapter extends TypeAdapter<OldEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final OldEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public OldEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return OldEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      String value = jsonElement.getAsString();
-      OldEnum.fromValue(value);
-    }
-  }
-
-  public static final String SERIALIZED_NAME_OLD = "old";
-  @SerializedName(SERIALIZED_NAME_OLD)
-  @javax.annotation.Nullable
-  private OldEnum old;
+  private StatusEnum status;
 
   public static final String SERIALIZED_NAME_TASK_NAME = "task_name";
   @SerializedName(SERIALIZED_NAME_TASK_NAME)
@@ -207,41 +144,22 @@ public class AgentRunUpdatedData {
   }
 
 
-  public AgentRunUpdatedData _new(@javax.annotation.Nonnull NewEnum _new) {
-    this._new = _new;
+  public AgentRunUpdatedData status(@javax.annotation.Nonnull StatusEnum status) {
+    this.status = status;
     return this;
   }
 
   /**
-   * Get _new
-   * @return _new
+   * Get status
+   * @return status
    */
   @javax.annotation.Nonnull
-  public NewEnum getNew() {
-    return _new;
+  public StatusEnum getStatus() {
+    return status;
   }
 
-  public void setNew(@javax.annotation.Nonnull NewEnum _new) {
-    this._new = _new;
-  }
-
-
-  public AgentRunUpdatedData old(@javax.annotation.Nullable OldEnum old) {
-    this.old = old;
-    return this;
-  }
-
-  /**
-   * Get old
-   * @return old
-   */
-  @javax.annotation.Nullable
-  public OldEnum getOld() {
-    return old;
-  }
-
-  public void setOld(@javax.annotation.Nullable OldEnum old) {
-    this.old = old;
+  public void setStatus(@javax.annotation.Nonnull StatusEnum status) {
+    this.status = status;
   }
 
 
@@ -319,15 +237,14 @@ public class AgentRunUpdatedData {
     }
     AgentRunUpdatedData agentRunUpdatedData = (AgentRunUpdatedData) o;
     return Objects.equals(this.failureReason, agentRunUpdatedData.failureReason) &&
-        Objects.equals(this._new, agentRunUpdatedData._new) &&
-        Objects.equals(this.old, agentRunUpdatedData.old) &&
+        Objects.equals(this.status, agentRunUpdatedData.status) &&
         Objects.equals(this.taskName, agentRunUpdatedData.taskName)&&
         Objects.equals(this.additionalProperties, agentRunUpdatedData.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(failureReason, _new, old, taskName, additionalProperties);
+    return Objects.hash(failureReason, status, taskName, additionalProperties);
   }
 
   @Override
@@ -335,8 +252,7 @@ public class AgentRunUpdatedData {
     StringBuilder sb = new StringBuilder();
     sb.append("class AgentRunUpdatedData {\n");
     sb.append("    failureReason: ").append(toIndentedString(failureReason)).append("\n");
-    sb.append("    _new: ").append(toIndentedString(_new)).append("\n");
-    sb.append("    old: ").append(toIndentedString(old)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    taskName: ").append(toIndentedString(taskName)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -357,10 +273,10 @@ public class AgentRunUpdatedData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("failure_reason", "new", "old", "task_name"));
+    openapiFields = new HashSet<String>(Arrays.asList("failure_reason", "status", "task_name"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("failure_reason", "new", "old", "task_name"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("failure_reason", "status", "task_name"));
   }
 
   /**
@@ -386,18 +302,11 @@ public class AgentRunUpdatedData {
       if ((jsonObj.get("failure_reason") != null && !jsonObj.get("failure_reason").isJsonNull()) && !jsonObj.get("failure_reason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `failure_reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("failure_reason").toString()));
       }
-      if (!jsonObj.get("new").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `new` to be a primitive type in the JSON string but got `%s`", jsonObj.get("new").toString()));
+      if (!jsonObj.get("status").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
       }
-      // validate the required field `new`
-      NewEnum.validateJsonElement(jsonObj.get("new"));
-      if ((jsonObj.get("old") != null && !jsonObj.get("old").isJsonNull()) && !jsonObj.get("old").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `old` to be a primitive type in the JSON string but got `%s`", jsonObj.get("old").toString()));
-      }
-      if (jsonObj.get("old") != null && !jsonObj.get("old").isJsonNull()) {
-      // validate the required field `old`
-      OldEnum.validateJsonElement(jsonObj.get("old"));
-      }
+      // validate the required field `status`
+      StatusEnum.validateJsonElement(jsonObj.get("status"));
       if (!jsonObj.get("task_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `task_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("task_name").toString()));
       }

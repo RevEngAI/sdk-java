@@ -49,11 +49,6 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CreateConversationInputBody {
-  public static final String SERIALIZED_NAME_ANALYSIS_ID = "analysis_id";
-  @SerializedName(SERIALIZED_NAME_ANALYSIS_ID)
-  @javax.annotation.Nullable
-  private Long analysisId;
-
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
   @javax.annotation.Nullable
@@ -62,33 +57,13 @@ public class CreateConversationInputBody {
   public CreateConversationInputBody() {
   }
 
-  public CreateConversationInputBody analysisId(@javax.annotation.Nullable Long analysisId) {
-    this.analysisId = analysisId;
-    return this;
-  }
-
-  /**
-   * Scopes the conversation to one of the investigation&#39;s analyses. Omit it to cover the whole investigation.
-   * minimum: 0
-   * @return analysisId
-   */
-  @javax.annotation.Nullable
-  public Long getAnalysisId() {
-    return analysisId;
-  }
-
-  public void setAnalysisId(@javax.annotation.Nullable Long analysisId) {
-    this.analysisId = analysisId;
-  }
-
-
   public CreateConversationInputBody title(@javax.annotation.Nullable String title) {
     this.title = title;
     return this;
   }
 
   /**
-   * A title for the conversation. When empty, one is generated from the first message.
+   * A title for the conversation. When empty, one is generated from the first message. Ignored when the investigation already has its conversation.
    * @return title
    */
   @javax.annotation.Nullable
@@ -155,21 +130,19 @@ public class CreateConversationInputBody {
       return false;
     }
     CreateConversationInputBody createConversationInputBody = (CreateConversationInputBody) o;
-    return Objects.equals(this.analysisId, createConversationInputBody.analysisId) &&
-        Objects.equals(this.title, createConversationInputBody.title)&&
+    return Objects.equals(this.title, createConversationInputBody.title)&&
         Objects.equals(this.additionalProperties, createConversationInputBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(analysisId, title, additionalProperties);
+    return Objects.hash(title, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateConversationInputBody {\n");
-    sb.append("    analysisId: ").append(toIndentedString(analysisId)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -190,7 +163,7 @@ public class CreateConversationInputBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("analysis_id", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("title"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

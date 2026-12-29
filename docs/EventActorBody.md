@@ -10,6 +10,7 @@
 |**kind** | [**KindEnum**](#KindEnum) |  |  |
 |**taskId** | **String** |  |  [optional] |
 |**userId** | **Long** |  |  [optional] |
+|**username** | **String** | The username of the user in user_id. Absent when there is no user, or the user no longer exists. |  [optional] |
 
 
 

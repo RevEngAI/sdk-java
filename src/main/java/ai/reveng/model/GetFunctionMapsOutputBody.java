@@ -169,7 +169,7 @@ public class GetFunctionMapsOutputBody {
   }
 
   /**
-   * Virtual address (as a string key) to mangled function name. Empty string for a function with no mangled name.
+   * Virtual address (as a string key) to function name: the mangled name, or the function name for a function with no mangled name.
    * @return nameMap
    */
   @javax.annotation.Nonnull

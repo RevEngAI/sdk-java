@@ -19,7 +19,7 @@ All URIs are relative to *https://api.reveng.ai*
 
 Cancel an active run
 
-Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
+Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
 
 ### Example
 ```java
@@ -85,7 +85,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **400** | Bad Request |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |
@@ -97,7 +96,7 @@ public class Example {
 
 Approve or reject a pending tool confirmation
 
-Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
 
 ### Example
 ```java
@@ -165,7 +164,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **400** | Bad Request |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **422** | Unprocessable Entity |  -  |

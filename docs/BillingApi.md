@@ -146,7 +146,7 @@ public class Example {
 | **analysisId** | **Long**| Only entries for this analysis. Cannot be combined with without_analysis | [optional] |
 | **withoutAnalysis** | **Boolean**| Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id | [optional] |
 | **direction** | [**List&lt;String&gt;**](String.md)| Only entries in one of these directions. Leave empty for all | [optional] [enum: charge, refund, set] |
-| **kind** | [**List&lt;String&gt;**](String.md)| Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all | [optional] [enum: binary-analysis, ai-decomp, agent-run, chat, opening-balance, signup-grant, admin-set, tier-reset, stripe-invoice, stripe-subscription, stripe-cancellation] |
+| **kind** | [**List&lt;String&gt;**](String.md)| Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all | [optional] [enum: binary-analysis, ai-decomp, agent-run, chat, opening-balance, signup-grant, admin-set, tier-reset, stripe-invoice, stripe-subscription, stripe-cancellation, trial-grant, trial-end] |
 | **refundStatus** | **String**| refunded keeps only refunded charges and their refunds; not_refunded drops them | [optional] [default to any] [enum: any, refunded, not_refunded] |
 | **from** | **OffsetDateTime**| Only entries at or after this time, in RFC 3339 | [optional] |
 | **to** | **OffsetDateTime**| Only entries before this time, in RFC 3339. Must be after from | [optional] |

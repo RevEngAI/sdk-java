@@ -120,6 +120,11 @@ public class EventActorBody {
   @javax.annotation.Nullable
   private Long userId;
 
+  public static final String SERIALIZED_NAME_USERNAME = "username";
+  @SerializedName(SERIALIZED_NAME_USERNAME)
+  @javax.annotation.Nullable
+  private String username;
+
   public EventActorBody() {
   }
 
@@ -179,6 +184,25 @@ public class EventActorBody {
     this.userId = userId;
   }
 
+
+  public EventActorBody username(@javax.annotation.Nullable String username) {
+    this.username = username;
+    return this;
+  }
+
+  /**
+   * The username of the user in user_id. Absent when there is no user, or the user no longer exists.
+   * @return username
+   */
+  @javax.annotation.Nullable
+  public String getUsername() {
+    return username;
+  }
+
+  public void setUsername(@javax.annotation.Nullable String username) {
+    this.username = username;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -236,13 +260,14 @@ public class EventActorBody {
     EventActorBody eventActorBody = (EventActorBody) o;
     return Objects.equals(this.kind, eventActorBody.kind) &&
         Objects.equals(this.taskId, eventActorBody.taskId) &&
-        Objects.equals(this.userId, eventActorBody.userId)&&
+        Objects.equals(this.userId, eventActorBody.userId) &&
+        Objects.equals(this.username, eventActorBody.username)&&
         Objects.equals(this.additionalProperties, eventActorBody.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, taskId, userId, additionalProperties);
+    return Objects.hash(kind, taskId, userId, username, additionalProperties);
   }
 
   @Override
@@ -252,6 +277,7 @@ public class EventActorBody {
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
+    sb.append("    username: ").append(toIndentedString(username)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -271,7 +297,7 @@ public class EventActorBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("kind", "task_id", "user_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("kind", "task_id", "user_id", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("kind"));
@@ -304,6 +330,9 @@ public class EventActorBody {
       KindEnum.validateJsonElement(jsonObj.get("kind"));
       if ((jsonObj.get("task_id") != null && !jsonObj.get("task_id").isJsonNull()) && !jsonObj.get("task_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `task_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("task_id").toString()));
+      }
+      if ((jsonObj.get("username") != null && !jsonObj.get("username").isJsonNull()) && !jsonObj.get("username").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `username` to be a primitive type in the JSON string but got `%s`", jsonObj.get("username").toString()));
       }
   }
 

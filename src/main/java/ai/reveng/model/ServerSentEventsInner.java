@@ -30,6 +30,7 @@ import ai.reveng.model.EventTOOLCALLEND;
 import ai.reveng.model.EventTOOLCALLPROGRESS;
 import ai.reveng.model.EventTOOLCALLRESULT;
 import ai.reveng.model.EventTOOLCALLSTART;
+import ai.reveng.model.EventTOOLCONFIRMATIONANSWERED;
 import ai.reveng.model.EventTOOLCONFIRMATIONREQUIRED;
 import ai.reveng.model.SseEventToolConfirmationRequiredData;
 import com.google.gson.TypeAdapter;
@@ -104,6 +105,7 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
             final TypeAdapter<EventTOOLCALLPROGRESS> adapterEventTOOLCALLPROGRESS = gson.getDelegateAdapter(this, TypeToken.get(EventTOOLCALLPROGRESS.class));
             final TypeAdapter<EventTOOLCALLRESULT> adapterEventTOOLCALLRESULT = gson.getDelegateAdapter(this, TypeToken.get(EventTOOLCALLRESULT.class));
             final TypeAdapter<EventTOOLCALLSTART> adapterEventTOOLCALLSTART = gson.getDelegateAdapter(this, TypeToken.get(EventTOOLCALLSTART.class));
+            final TypeAdapter<EventTOOLCONFIRMATIONANSWERED> adapterEventTOOLCONFIRMATIONANSWERED = gson.getDelegateAdapter(this, TypeToken.get(EventTOOLCONFIRMATIONANSWERED.class));
             final TypeAdapter<EventTOOLCONFIRMATIONREQUIRED> adapterEventTOOLCONFIRMATIONREQUIRED = gson.getDelegateAdapter(this, TypeToken.get(EventTOOLCONFIRMATIONREQUIRED.class));
 
             return (TypeAdapter<T>) new TypeAdapter<ServerSentEventsInner>() {
@@ -216,13 +218,19 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `EventTOOLCONFIRMATIONANSWERED`
+                    if (value.getActualInstance() instanceof EventTOOLCONFIRMATIONANSWERED) {
+                        JsonElement element = adapterEventTOOLCONFIRMATIONANSWERED.toJsonTree((EventTOOLCONFIRMATIONANSWERED)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `EventTOOLCONFIRMATIONREQUIRED`
                     if (value.getActualInstance() instanceof EventTOOLCONFIRMATIONREQUIRED) {
                         JsonElement element = adapterEventTOOLCONFIRMATIONREQUIRED.toJsonTree((EventTOOLCONFIRMATIONREQUIRED)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED");
                 }
 
                 @Override
@@ -438,6 +446,18 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventTOOLCALLSTART failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'EventTOOLCALLSTART'", e);
                     }
+                    // deserialize EventTOOLCONFIRMATIONANSWERED
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EventTOOLCONFIRMATIONANSWERED.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEventTOOLCONFIRMATIONANSWERED;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EventTOOLCONFIRMATIONANSWERED'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventTOOLCONFIRMATIONANSWERED failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EventTOOLCONFIRMATIONANSWERED'", e);
+                    }
                     // deserialize EventTOOLCONFIRMATIONREQUIRED
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -493,6 +513,7 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
         schemas.put("EventTOOLCALLPROGRESS", EventTOOLCALLPROGRESS.class);
         schemas.put("EventTOOLCALLRESULT", EventTOOLCALLRESULT.class);
         schemas.put("EventTOOLCALLSTART", EventTOOLCALLSTART.class);
+        schemas.put("EventTOOLCONFIRMATIONANSWERED", EventTOOLCONFIRMATIONANSWERED.class);
         schemas.put("EventTOOLCONFIRMATIONREQUIRED", EventTOOLCONFIRMATIONREQUIRED.class);
     }
 
@@ -504,7 +525,7 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED
+     * EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -595,19 +616,24 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof EventTOOLCONFIRMATIONANSWERED) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof EventTOOLCONFIRMATIONREQUIRED) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED");
+        throw new RuntimeException("Invalid instance type. Must be EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED
+     * EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED
      *
-     * @return The actual instance (EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED)
+     * @return The actual instance (EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -820,6 +846,18 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `EventTOOLCONFIRMATIONANSWERED`. If the actual instance is not `EventTOOLCONFIRMATIONANSWERED`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EventTOOLCONFIRMATIONANSWERED`
+     * @throws ClassCastException if the instance is not `EventTOOLCONFIRMATIONANSWERED`
+     */
+    @SuppressWarnings("unchecked")
+    public EventTOOLCONFIRMATIONANSWERED getEventTOOLCONFIRMATIONANSWERED() throws ClassCastException {
+        return (EventTOOLCONFIRMATIONANSWERED)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `EventTOOLCONFIRMATIONREQUIRED`. If the actual instance is not `EventTOOLCONFIRMATIONREQUIRED`,
      * the ClassCastException will be thrown.
      *
@@ -977,6 +1015,14 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventTOOLCALLSTART failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with EventTOOLCONFIRMATIONANSWERED
+        try {
+            EventTOOLCONFIRMATIONANSWERED.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventTOOLCONFIRMATIONANSWERED failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with EventTOOLCONFIRMATIONREQUIRED
         try {
             EventTOOLCONFIRMATIONREQUIRED.validateJsonElement(jsonElement);
@@ -986,7 +1032,7 @@ public class ServerSentEventsInner extends AbstractOpenApiSchema {
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for ServerSentEventsInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for ServerSentEventsInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

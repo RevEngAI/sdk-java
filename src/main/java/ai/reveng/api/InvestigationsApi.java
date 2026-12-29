@@ -46,6 +46,7 @@ import ai.reveng.model.ListFindingsOutputBody;
 import ai.reveng.model.ListInvestigationsOutputBody;
 import ai.reveng.model.ListSpendOutputBody;
 import ai.reveng.model.OperationInvestigationExportMetadataInvestigationExportResult;
+import ai.reveng.model.PatchEvidenceInputBody;
 import ai.reveng.model.PatchInvestigationInputBody;
 import ai.reveng.model.SetBudgetInputBody;
 import ai.reveng.model.WSClientMessage;
@@ -488,8 +489,8 @@ public class InvestigationsApi {
     }
 
     /**
-     * Start a conversation in an investigation.
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation.
+     * Returns the investigation&#39;s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param investigationId  (required)
      * @param createConversationInputBody  (required)
      * @return ConversationBody
@@ -510,8 +511,8 @@ public class InvestigationsApi {
     }
 
     /**
-     * Start a conversation in an investigation.
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation.
+     * Returns the investigation&#39;s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param investigationId  (required)
      * @param createConversationInputBody  (required)
      * @return ApiResponse&lt;ConversationBody&gt;
@@ -533,8 +534,8 @@ public class InvestigationsApi {
     }
 
     /**
-     * Start a conversation in an investigation. (asynchronously)
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation. (asynchronously)
+     * Returns the investigation&#39;s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
      * @param investigationId  (required)
      * @param createConversationInputBody  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3180,6 +3181,173 @@ public class InvestigationsApi {
 
         okhttp3.Call localVarCall = v3PatchInvestigationValidateBeforeCall(investigationId, patchInvestigationInputBody, _callback);
         Type localVarReturnType = new TypeToken<InvestigationBody>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for v3PatchInvestigationEvidence
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param patchEvidenceInputBody  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3PatchInvestigationEvidenceCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nonnull PatchEvidenceInputBody patchEvidenceInputBody, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = patchEvidenceInputBody;
+
+        // create path and map variables
+        String localVarPath = "/v3/investigations/{investigation_id}/evidence/{evidence_id}"
+            .replace("{" + "investigation_id" + "}", localVarApiClient.escapeString(investigationId.toString()))
+            .replace("{" + "evidence_id" + "}", localVarApiClient.escapeString(evidenceId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKey", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call v3PatchInvestigationEvidenceValidateBeforeCall(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nonnull PatchEvidenceInputBody patchEvidenceInputBody, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'investigationId' is set
+        if (investigationId == null) {
+            throw new ApiException("Missing the required parameter 'investigationId' when calling v3PatchInvestigationEvidence(Async)");
+        }
+
+        // verify the required parameter 'evidenceId' is set
+        if (evidenceId == null) {
+            throw new ApiException("Missing the required parameter 'evidenceId' when calling v3PatchInvestigationEvidence(Async)");
+        }
+
+        // verify the required parameter 'patchEvidenceInputBody' is set
+        if (patchEvidenceInputBody == null) {
+            throw new ApiException("Missing the required parameter 'patchEvidenceInputBody' when calling v3PatchInvestigationEvidence(Async)");
+        }
+
+        return v3PatchInvestigationEvidenceCall(investigationId, evidenceId, patchEvidenceInputBody, _callback);
+
+    }
+
+    /**
+     * Rename a piece of evidence of an investigation.
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file&#39;s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can&#39;t be renamed. Only the owner can rename evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param patchEvidenceInputBody  (required)
+     * @return EvidenceBody
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public EvidenceBody v3PatchInvestigationEvidence(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nonnull PatchEvidenceInputBody patchEvidenceInputBody) throws ApiException {
+        ApiResponse<EvidenceBody> localVarResp = v3PatchInvestigationEvidenceWithHttpInfo(investigationId, evidenceId, patchEvidenceInputBody);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Rename a piece of evidence of an investigation.
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file&#39;s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can&#39;t be renamed. Only the owner can rename evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param patchEvidenceInputBody  (required)
+     * @return ApiResponse&lt;EvidenceBody&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<EvidenceBody> v3PatchInvestigationEvidenceWithHttpInfo(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nonnull PatchEvidenceInputBody patchEvidenceInputBody) throws ApiException {
+        okhttp3.Call localVarCall = v3PatchInvestigationEvidenceValidateBeforeCall(investigationId, evidenceId, patchEvidenceInputBody, null);
+        Type localVarReturnType = new TypeToken<EvidenceBody>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Rename a piece of evidence of an investigation. (asynchronously)
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file&#39;s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can&#39;t be renamed. Only the owner can rename evidence.  **Error codes:** - &#x60;404&#x60; [&#x60;NOT_FOUND&#x60;](/errors/NOT_FOUND) — Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;400&#x60; [&#x60;BAD_REQUEST&#x60;](/errors/BAD_REQUEST) — Bad Request - &#x60;422&#x60; [&#x60;VALIDATION_FAILED&#x60;](/errors/VALIDATION_FAILED) — Validation Failed
+     * @param investigationId  (required)
+     * @param evidenceId  (required)
+     * @param patchEvidenceInputBody  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call v3PatchInvestigationEvidenceAsync(@javax.annotation.Nonnull Long investigationId, @javax.annotation.Nonnull Long evidenceId, @javax.annotation.Nonnull PatchEvidenceInputBody patchEvidenceInputBody, final ApiCallback<EvidenceBody> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = v3PatchInvestigationEvidenceValidateBeforeCall(investigationId, evidenceId, patchEvidenceInputBody, _callback);
+        Type localVarReturnType = new TypeToken<EvidenceBody>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

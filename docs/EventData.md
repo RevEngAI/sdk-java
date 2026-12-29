@@ -19,7 +19,7 @@ The payload of the event type in type.
 |**messageId** | **String** |  |  [optional] |
 |**delta** | **String** |  |  [optional] |
 |**toolArgs** | **String** |  |  [optional] |
-|**toolCallId** | **String** |  |  [optional] |
+|**toolCallId** | **String** |  |  |
 |**toolName** | **String** |  |  [optional] |
 |**binaryName** | **String** |  |  |
 |**functionName** | **String** |  |  [optional] |
@@ -39,6 +39,7 @@ The payload of the event type in type.
 |**investigationId** | **Long** |  |  |
 |**taskId** | **String** |  |  |
 |**updatedAt** | **OffsetDateTime** |  |  |
+|**approved** | **Boolean** |  |  |
 
 
 

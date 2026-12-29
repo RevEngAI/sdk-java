@@ -64,6 +64,11 @@ public class BatchRenameItem {
   @javax.annotation.Nonnull
   private String newName;
 
+  public static final String SERIALIZED_NAME_SOURCE_FUNCTION_ID = "source_function_id";
+  @SerializedName(SERIALIZED_NAME_SOURCE_FUNCTION_ID)
+  @javax.annotation.Nullable
+  private Long sourceFunctionId;
+
   public BatchRenameItem() {
   }
 
@@ -124,6 +129,26 @@ public class BatchRenameItem {
     this.newName = newName;
   }
 
+
+  public BatchRenameItem sourceFunctionId(@javax.annotation.Nullable Long sourceFunctionId) {
+    this.sourceFunctionId = sourceFunctionId;
+    return this;
+  }
+
+  /**
+   * ID of the function this name was transferred from. The caller must be able to read it.
+   * minimum: 1
+   * @return sourceFunctionId
+   */
+  @javax.annotation.Nullable
+  public Long getSourceFunctionId() {
+    return sourceFunctionId;
+  }
+
+  public void setSourceFunctionId(@javax.annotation.Nullable Long sourceFunctionId) {
+    this.sourceFunctionId = sourceFunctionId;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -181,13 +206,14 @@ public class BatchRenameItem {
     BatchRenameItem batchRenameItem = (BatchRenameItem) o;
     return Objects.equals(this.functionId, batchRenameItem.functionId) &&
         Objects.equals(this.newMangledName, batchRenameItem.newMangledName) &&
-        Objects.equals(this.newName, batchRenameItem.newName)&&
+        Objects.equals(this.newName, batchRenameItem.newName) &&
+        Objects.equals(this.sourceFunctionId, batchRenameItem.sourceFunctionId)&&
         Objects.equals(this.additionalProperties, batchRenameItem.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(functionId, newMangledName, newName, additionalProperties);
+    return Objects.hash(functionId, newMangledName, newName, sourceFunctionId, additionalProperties);
   }
 
   @Override
@@ -197,6 +223,7 @@ public class BatchRenameItem {
     sb.append("    functionId: ").append(toIndentedString(functionId)).append("\n");
     sb.append("    newMangledName: ").append(toIndentedString(newMangledName)).append("\n");
     sb.append("    newName: ").append(toIndentedString(newName)).append("\n");
+    sb.append("    sourceFunctionId: ").append(toIndentedString(sourceFunctionId)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -216,7 +243,7 @@ public class BatchRenameItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("function_id", "new_mangled_name", "new_name"));
+    openapiFields = new HashSet<String>(Arrays.asList("function_id", "new_mangled_name", "new_name", "source_function_id"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("function_id", "new_name"));

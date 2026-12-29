@@ -13,9 +13,11 @@
 package ai.reveng.model;
 
 import java.util.Objects;
+import ai.reveng.model.ChatDelta;
 import ai.reveng.model.ErrorMessage;
 import ai.reveng.model.EventMessage;
 import ai.reveng.model.InvestigationEventItem;
+import ai.reveng.model.LiveMessage;
 import ai.reveng.model.SubscribedMessage;
 import ai.reveng.model.UnsubscribedMessage;
 import com.google.gson.TypeAdapter;
@@ -75,6 +77,7 @@ public class WSServerMessage extends AbstractOpenApiSchema {
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
             final TypeAdapter<EventMessage> adapterEventMessage = gson.getDelegateAdapter(this, TypeToken.get(EventMessage.class));
             final TypeAdapter<SubscribedMessage> adapterSubscribedMessage = gson.getDelegateAdapter(this, TypeToken.get(SubscribedMessage.class));
+            final TypeAdapter<LiveMessage> adapterLiveMessage = gson.getDelegateAdapter(this, TypeToken.get(LiveMessage.class));
             final TypeAdapter<UnsubscribedMessage> adapterUnsubscribedMessage = gson.getDelegateAdapter(this, TypeToken.get(UnsubscribedMessage.class));
             final TypeAdapter<ErrorMessage> adapterErrorMessage = gson.getDelegateAdapter(this, TypeToken.get(ErrorMessage.class));
 
@@ -98,6 +101,12 @@ public class WSServerMessage extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `LiveMessage`
+                    if (value.getActualInstance() instanceof LiveMessage) {
+                        JsonElement element = adapterLiveMessage.toJsonTree((LiveMessage)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `UnsubscribedMessage`
                     if (value.getActualInstance() instanceof UnsubscribedMessage) {
                         JsonElement element = adapterUnsubscribedMessage.toJsonTree((UnsubscribedMessage)value.getActualInstance());
@@ -110,7 +119,7 @@ public class WSServerMessage extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage");
                 }
 
                 @Override
@@ -145,6 +154,18 @@ public class WSServerMessage extends AbstractOpenApiSchema {
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SubscribedMessage failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'SubscribedMessage'", e);
+                    }
+                    // deserialize LiveMessage
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        LiveMessage.validateJsonElement(jsonElement);
+                        actualAdapter = adapterLiveMessage;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'LiveMessage'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LiveMessage failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'LiveMessage'", e);
                     }
                     // deserialize UnsubscribedMessage
                     try {
@@ -198,6 +219,7 @@ public class WSServerMessage extends AbstractOpenApiSchema {
     static {
         schemas.put("EventMessage", EventMessage.class);
         schemas.put("SubscribedMessage", SubscribedMessage.class);
+        schemas.put("LiveMessage", LiveMessage.class);
         schemas.put("UnsubscribedMessage", UnsubscribedMessage.class);
         schemas.put("ErrorMessage", ErrorMessage.class);
     }
@@ -210,7 +232,7 @@ public class WSServerMessage extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage
+     * ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -226,6 +248,11 @@ public class WSServerMessage extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof LiveMessage) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof UnsubscribedMessage) {
             super.setActualInstance(instance);
             return;
@@ -236,14 +263,14 @@ public class WSServerMessage extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage");
+        throw new RuntimeException("Invalid instance type. Must be ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage
+     * ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage
      *
-     * @return The actual instance (ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage)
+     * @return The actual instance (ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -273,6 +300,18 @@ public class WSServerMessage extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public SubscribedMessage getSubscribedMessage() throws ClassCastException {
         return (SubscribedMessage)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `LiveMessage`. If the actual instance is not `LiveMessage`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `LiveMessage`
+     * @throws ClassCastException if the instance is not `LiveMessage`
+     */
+    @SuppressWarnings("unchecked")
+    public LiveMessage getLiveMessage() throws ClassCastException {
+        return (LiveMessage)super.getActualInstance();
     }
 
     /**
@@ -325,6 +364,14 @@ public class WSServerMessage extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SubscribedMessage failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with LiveMessage
+        try {
+            LiveMessage.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LiveMessage failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with UnsubscribedMessage
         try {
             UnsubscribedMessage.validateJsonElement(jsonElement);
@@ -342,7 +389,7 @@ public class WSServerMessage extends AbstractOpenApiSchema {
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

@@ -11,7 +11,7 @@
 |**conversationUuid** | **String** | Use with the /v2/conversations endpoints to read, stream and send messages. |  |
 |**createdAt** | **OffsetDateTime** |  |  |
 |**investigationId** | **Long** |  |  |
-|**starterId** | **Long** | The user who started the conversation, and the only one who can send messages in it. |  |
+|**starterId** | **Long** | The user who started the conversation. |  |
 |**starterUsername** | **String** |  |  |
 |**title** | **String** |  |  |
 |**updatedAt** | **OffsetDateTime** | When the conversation was last active: its newest message or event, or a change such as a new title. |  |

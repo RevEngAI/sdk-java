@@ -13,13 +13,16 @@
 package ai.reveng.model;
 
 import java.util.Objects;
+import ai.reveng.model.AnalysisRequirement;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,6 +52,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ExtractedBinary {
+  public static final String SERIALIZED_NAME_ANALYSIS_REQUIREMENTS = "analysis_requirements";
+  @SerializedName(SERIALIZED_NAME_ANALYSIS_REQUIREMENTS)
+  @javax.annotation.Nullable
+  private List<AnalysisRequirement> analysisRequirements;
+
   public static final String SERIALIZED_NAME_FILENAME = "filename";
   @SerializedName(SERIALIZED_NAME_FILENAME)
   @javax.annotation.Nonnull
@@ -66,6 +74,33 @@ public class ExtractedBinary {
 
   public ExtractedBinary() {
   }
+
+  public ExtractedBinary analysisRequirements(@javax.annotation.Nullable List<AnalysisRequirement> analysisRequirements) {
+    this.analysisRequirements = analysisRequirements;
+    return this;
+  }
+
+  public ExtractedBinary addAnalysisRequirementsItem(AnalysisRequirement analysisRequirementsItem) {
+    if (this.analysisRequirements == null) {
+      this.analysisRequirements = new ArrayList<>();
+    }
+    this.analysisRequirements.add(analysisRequirementsItem);
+    return this;
+  }
+
+  /**
+   * Ways to unblock POST /v3/analyses for this file if it cannot be statically analysed as-is; empty if no requirement applies, null if they could not be determined.
+   * @return analysisRequirements
+   */
+  @javax.annotation.Nullable
+  public List<AnalysisRequirement> getAnalysisRequirements() {
+    return analysisRequirements;
+  }
+
+  public void setAnalysisRequirements(@javax.annotation.Nullable List<AnalysisRequirement> analysisRequirements) {
+    this.analysisRequirements = analysisRequirements;
+  }
+
 
   public ExtractedBinary filename(@javax.annotation.Nonnull String filename) {
     this.filename = filename;
@@ -178,7 +213,8 @@ public class ExtractedBinary {
       return false;
     }
     ExtractedBinary extractedBinary = (ExtractedBinary) o;
-    return Objects.equals(this.filename, extractedBinary.filename) &&
+    return Objects.equals(this.analysisRequirements, extractedBinary.analysisRequirements) &&
+        Objects.equals(this.filename, extractedBinary.filename) &&
         Objects.equals(this.sha256Hash, extractedBinary.sha256Hash) &&
         Objects.equals(this.size, extractedBinary.size)&&
         Objects.equals(this.additionalProperties, extractedBinary.additionalProperties);
@@ -186,13 +222,14 @@ public class ExtractedBinary {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filename, sha256Hash, size, additionalProperties);
+    return Objects.hash(analysisRequirements, filename, sha256Hash, size, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExtractedBinary {\n");
+    sb.append("    analysisRequirements: ").append(toIndentedString(analysisRequirements)).append("\n");
     sb.append("    filename: ").append(toIndentedString(filename)).append("\n");
     sb.append("    sha256Hash: ").append(toIndentedString(sha256Hash)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
@@ -215,10 +252,10 @@ public class ExtractedBinary {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("filename", "sha_256_hash", "size"));
+    openapiFields = new HashSet<String>(Arrays.asList("analysis_requirements", "filename", "sha_256_hash", "size"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("filename", "sha_256_hash", "size"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("analysis_requirements", "filename", "sha_256_hash", "size"));
   }
 
   /**
@@ -241,6 +278,12 @@ public class ExtractedBinary {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the required json array is present
+      if (jsonObj.get("analysis_requirements") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("analysis_requirements").isJsonArray() && !jsonObj.get("analysis_requirements").isJsonNull()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `analysis_requirements` to be an array in the JSON string but got `%s`", jsonObj.get("analysis_requirements").toString()));
+      }
       if (!jsonObj.get("filename").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `filename` to be a primitive type in the JSON string but got `%s`", jsonObj.get("filename").toString()));
       }
