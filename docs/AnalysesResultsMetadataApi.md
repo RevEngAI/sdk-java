@@ -291,7 +291,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **analysisId** | **Long**| Analysis ID | |
-| **type** | **String**| What the feedback is about | [enum: function-matching, agent-triage, agent-capabilities, agent-report-analysis, agent-remediation, agent-protocols, agent-secrets, agent-cryptography] |
+| **type** | **String**| What the feedback is about | [enum: function-matching, agent-triage, agent-capabilities, agent-report-analysis, agent-remediation, agent-protocols, agent-secrets, agent-cryptography, agent-fileio] |
 
 ### Return type
 
@@ -600,7 +600,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **analysisId** | **Long**| Analysis ID | |
-| **type** | **String**| What the feedback is about | [enum: function-matching, agent-triage, agent-capabilities, agent-report-analysis, agent-remediation, agent-protocols, agent-secrets, agent-cryptography] |
+| **type** | **String**| What the feedback is about | [enum: function-matching, agent-triage, agent-capabilities, agent-report-analysis, agent-remediation, agent-protocols, agent-secrets, agent-cryptography, agent-fileio] |
 | **feedbackSubmission** | [**FeedbackSubmission**](FeedbackSubmission.md)|  | |
 
 ### Return type

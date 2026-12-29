@@ -33,6 +33,7 @@ import ai.reveng.model.ToolCallEndData;
 import ai.reveng.model.ToolCallProgressData;
 import ai.reveng.model.ToolCallResultData;
 import ai.reveng.model.ToolCallStartData;
+import ai.reveng.model.ToolConfirmationAnsweredData;
 import ai.reveng.model.ToolConfirmationRequiredData;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -110,6 +111,7 @@ public class EventData extends AbstractOpenApiSchema {
             final TypeAdapter<ToolConfirmationRequiredData> adapterToolConfirmationRequiredData = gson.getDelegateAdapter(this, TypeToken.get(ToolConfirmationRequiredData.class));
             final TypeAdapter<ToolCallProgressData> adapterToolCallProgressData = gson.getDelegateAdapter(this, TypeToken.get(ToolCallProgressData.class));
             final TypeAdapter<AgentRunUpdateData> adapterAgentRunUpdateData = gson.getDelegateAdapter(this, TypeToken.get(AgentRunUpdateData.class));
+            final TypeAdapter<ToolConfirmationAnsweredData> adapterToolConfirmationAnsweredData = gson.getDelegateAdapter(this, TypeToken.get(ToolConfirmationAnsweredData.class));
 
             return (TypeAdapter<T>) new TypeAdapter<EventData>() {
                 @Override
@@ -227,7 +229,13 @@ public class EventData extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData");
+                    // check if the actual instance is of the type `ToolConfirmationAnsweredData`
+                    if (value.getActualInstance() instanceof ToolConfirmationAnsweredData) {
+                        JsonElement element = adapterToolConfirmationAnsweredData.toJsonTree((ToolConfirmationAnsweredData)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData");
                 }
 
                 @Override
@@ -472,6 +480,19 @@ public class EventData extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AgentRunUpdateData failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AgentRunUpdateData'", e);
                     }
+                    // deserialize ToolConfirmationAnsweredData
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ToolConfirmationAnsweredData.validateJsonElement(jsonElement);
+                        actualAdapter = adapterToolConfirmationAnsweredData;
+                        EventData ret = new EventData();
+                        ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
+                        return ret;
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ToolConfirmationAnsweredData failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ToolConfirmationAnsweredData'", e);
+                    }
 
                     throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for EventData: no class matches result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s", errorMessages, jsonElement.toString()));
                 }
@@ -510,6 +531,7 @@ public class EventData extends AbstractOpenApiSchema {
         schemas.put("ToolConfirmationRequiredData", ToolConfirmationRequiredData.class);
         schemas.put("ToolCallProgressData", ToolCallProgressData.class);
         schemas.put("AgentRunUpdateData", AgentRunUpdateData.class);
+        schemas.put("ToolConfirmationAnsweredData", ToolConfirmationAnsweredData.class);
     }
 
     @Override
@@ -520,7 +542,7 @@ public class EventData extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the anyOf child schema, check
      * the instance parameter is valid against the anyOf child schemas:
-     * AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData
+     * AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData
      *
      * It could be an instance of the 'anyOf' schemas.
      */
@@ -616,14 +638,19 @@ public class EventData extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData");
+        if (instance instanceof ToolConfirmationAnsweredData) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData
+     * AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData
      *
-     * @return The actual instance (AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData)
+     * @return The actual instance (AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -830,6 +857,17 @@ public class EventData extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `ToolConfirmationAnsweredData`. If the actual instance is not `ToolConfirmationAnsweredData`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ToolConfirmationAnsweredData`
+     * @throws ClassCastException if the instance is not `ToolConfirmationAnsweredData`
+     */
+    public ToolConfirmationAnsweredData getToolConfirmationAnsweredData() throws ClassCastException {
+        return (ToolConfirmationAnsweredData)super.getActualInstance();
+    }
+
+    /**
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
@@ -982,7 +1020,15 @@ public class EventData extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AgentRunUpdateData failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for EventData with anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s", errorMessages, jsonElement.toString()));
+        // validate the json string with ToolConfirmationAnsweredData
+        try {
+            ToolConfirmationAnsweredData.validateJsonElement(jsonElement);
+            return;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ToolConfirmationAnsweredData failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for EventData with anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s", errorMessages, jsonElement.toString()));
     }
 
     /**

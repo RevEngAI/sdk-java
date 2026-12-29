@@ -50,6 +50,11 @@ import ai.reveng.invoker.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CreditTransactionBody {
+  public static final String SERIALIZED_NAME_AGENT_TYPE = "agent_type";
+  @SerializedName(SERIALIZED_NAME_AGENT_TYPE)
+  @javax.annotation.Nullable
+  private String agentType;
+
   public static final String SERIALIZED_NAME_AMOUNT = "amount";
   @SerializedName(SERIALIZED_NAME_AMOUNT)
   @javax.annotation.Nullable
@@ -173,6 +178,10 @@ public class CreditTransactionBody {
     
     STRIPE_CANCELLATION("stripe-cancellation"),
     
+    TRIAL_GRANT("trial-grant"),
+    
+    TRIAL_END("trial-end"),
+    
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
@@ -245,6 +254,25 @@ public class CreditTransactionBody {
 
   public CreditTransactionBody() {
   }
+
+  public CreditTransactionBody agentType(@javax.annotation.Nullable String agentType) {
+    this.agentType = agentType;
+    return this;
+  }
+
+  /**
+   * The agent an agent-run charge paid for, such as TRIAGE or SECRETS. Null for other kinds, and once the analysed binary has been purged
+   * @return agentType
+   */
+  @javax.annotation.Nullable
+  public String getAgentType() {
+    return agentType;
+  }
+
+  public void setAgentType(@javax.annotation.Nullable String agentType) {
+    this.agentType = agentType;
+  }
+
 
   public CreditTransactionBody amount(@javax.annotation.Nullable Long amount) {
     this.amount = amount;
@@ -547,7 +575,8 @@ public class CreditTransactionBody {
       return false;
     }
     CreditTransactionBody creditTransactionBody = (CreditTransactionBody) o;
-    return Objects.equals(this.amount, creditTransactionBody.amount) &&
+    return Objects.equals(this.agentType, creditTransactionBody.agentType) &&
+        Objects.equals(this.amount, creditTransactionBody.amount) &&
         Objects.equals(this.analysisDeleted, creditTransactionBody.analysisDeleted) &&
         Objects.equals(this.analysisId, creditTransactionBody.analysisId) &&
         Objects.equals(this.analysisName, creditTransactionBody.analysisName) &&
@@ -565,13 +594,14 @@ public class CreditTransactionBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, analysisDeleted, analysisId, analysisName, balanceAfter, balanceBefore, balanceChange, direction, kind, occurredAt, refunded, refundedAt, transactionId, additionalProperties);
+    return Objects.hash(agentType, amount, analysisDeleted, analysisId, analysisName, balanceAfter, balanceBefore, balanceChange, direction, kind, occurredAt, refunded, refundedAt, transactionId, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreditTransactionBody {\n");
+    sb.append("    agentType: ").append(toIndentedString(agentType)).append("\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    analysisDeleted: ").append(toIndentedString(analysisDeleted)).append("\n");
     sb.append("    analysisId: ").append(toIndentedString(analysisId)).append("\n");
@@ -604,10 +634,10 @@ public class CreditTransactionBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("amount", "analysis_deleted", "analysis_id", "analysis_name", "balance_after", "balance_before", "balance_change", "direction", "kind", "occurred_at", "refunded", "refunded_at", "transaction_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("agent_type", "amount", "analysis_deleted", "analysis_id", "analysis_name", "balance_after", "balance_before", "balance_change", "direction", "kind", "occurred_at", "refunded", "refunded_at", "transaction_id"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("amount", "analysis_deleted", "analysis_id", "analysis_name", "balance_after", "balance_before", "balance_change", "direction", "kind", "occurred_at", "refunded", "refunded_at", "transaction_id"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("agent_type", "amount", "analysis_deleted", "analysis_id", "analysis_name", "balance_after", "balance_before", "balance_change", "direction", "kind", "occurred_at", "refunded", "refunded_at", "transaction_id"));
   }
 
   /**
@@ -630,6 +660,9 @@ public class CreditTransactionBody {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("agent_type") != null && !jsonObj.get("agent_type").isJsonNull()) && !jsonObj.get("agent_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `agent_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("agent_type").toString()));
+      }
       if ((jsonObj.get("analysis_name") != null && !jsonObj.get("analysis_name").isJsonNull()) && !jsonObj.get("analysis_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `analysis_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("analysis_name").toString()));
       }

@@ -76,6 +76,11 @@ public class WorkflowDayBody {
   @javax.annotation.Nonnull
   private AgentCompletedBody executionScan;
 
+  public static final String SERIALIZED_NAME_FILEIO = "fileio";
+  @SerializedName(SERIALIZED_NAME_FILEIO)
+  @javax.annotation.Nonnull
+  private AgentCompletedBody fileio;
+
   public static final String SERIALIZED_NAME_FILESYSTEM_SCAN = "filesystem_scan";
   @SerializedName(SERIALIZED_NAME_FILESYSTEM_SCAN)
   @javax.annotation.Nonnull
@@ -216,6 +221,25 @@ public class WorkflowDayBody {
 
   public void setExecutionScan(@javax.annotation.Nonnull AgentCompletedBody executionScan) {
     this.executionScan = executionScan;
+  }
+
+
+  public WorkflowDayBody fileio(@javax.annotation.Nonnull AgentCompletedBody fileio) {
+    this.fileio = fileio;
+    return this;
+  }
+
+  /**
+   * FILEIO agent-task stats for the day
+   * @return fileio
+   */
+  @javax.annotation.Nonnull
+  public AgentCompletedBody getFileio() {
+    return fileio;
+  }
+
+  public void setFileio(@javax.annotation.Nonnull AgentCompletedBody fileio) {
+    this.fileio = fileio;
   }
 
 
@@ -449,6 +473,7 @@ public class WorkflowDayBody {
         Objects.equals(this.cryptographyBinary, workflowDayBody.cryptographyBinary) &&
         Objects.equals(this.date, workflowDayBody.date) &&
         Objects.equals(this.executionScan, workflowDayBody.executionScan) &&
+        Objects.equals(this.fileio, workflowDayBody.fileio) &&
         Objects.equals(this.filesystemScan, workflowDayBody.filesystemScan) &&
         Objects.equals(this.networkingScan, workflowDayBody.networkingScan) &&
         Objects.equals(this.protocols, workflowDayBody.protocols) &&
@@ -463,7 +488,7 @@ public class WorkflowDayBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(analyseCapabilities, cryptoScan, cryptographyBinary, date, executionScan, filesystemScan, networkingScan, protocols, remediation, renameUnnamedFunctions, reportAnalysis, secrets, securityScan, triage, additionalProperties);
+    return Objects.hash(analyseCapabilities, cryptoScan, cryptographyBinary, date, executionScan, fileio, filesystemScan, networkingScan, protocols, remediation, renameUnnamedFunctions, reportAnalysis, secrets, securityScan, triage, additionalProperties);
   }
 
   @Override
@@ -475,6 +500,7 @@ public class WorkflowDayBody {
     sb.append("    cryptographyBinary: ").append(toIndentedString(cryptographyBinary)).append("\n");
     sb.append("    date: ").append(toIndentedString(date)).append("\n");
     sb.append("    executionScan: ").append(toIndentedString(executionScan)).append("\n");
+    sb.append("    fileio: ").append(toIndentedString(fileio)).append("\n");
     sb.append("    filesystemScan: ").append(toIndentedString(filesystemScan)).append("\n");
     sb.append("    networkingScan: ").append(toIndentedString(networkingScan)).append("\n");
     sb.append("    protocols: ").append(toIndentedString(protocols)).append("\n");
@@ -503,10 +529,10 @@ public class WorkflowDayBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("analyse_capabilities", "crypto_scan", "cryptography_binary", "date", "execution_scan", "filesystem_scan", "networking_scan", "protocols", "remediation", "rename_unnamed_functions", "report_analysis", "secrets", "security_scan", "triage"));
+    openapiFields = new HashSet<String>(Arrays.asList("analyse_capabilities", "crypto_scan", "cryptography_binary", "date", "execution_scan", "fileio", "filesystem_scan", "networking_scan", "protocols", "remediation", "rename_unnamed_functions", "report_analysis", "secrets", "security_scan", "triage"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("analyse_capabilities", "crypto_scan", "cryptography_binary", "date", "execution_scan", "filesystem_scan", "networking_scan", "protocols", "remediation", "rename_unnamed_functions", "report_analysis", "secrets", "security_scan", "triage"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("analyse_capabilities", "crypto_scan", "cryptography_binary", "date", "execution_scan", "fileio", "filesystem_scan", "networking_scan", "protocols", "remediation", "rename_unnamed_functions", "report_analysis", "secrets", "security_scan", "triage"));
   }
 
   /**

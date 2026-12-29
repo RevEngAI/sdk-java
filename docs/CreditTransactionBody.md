@@ -7,6 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**agentType** | **String** | The agent an agent-run charge paid for, such as TRIAGE or SECRETS. Null for other kinds, and once the analysed binary has been purged |  |
 |**amount** | **Long** | Units charged or refunded (1000 units &#x3D; 1 credit). Null for a set |  |
 |**analysisDeleted** | **Boolean** | True when the analysis the charge paid for has been deleted, whether or not it has been purged yet |  |
 |**analysisId** | **Long** | Analysis the charge paid for. Null for user-level charges and sets |  |
@@ -49,6 +50,8 @@
 | STRIPE_INVOICE | &quot;stripe-invoice&quot; |
 | STRIPE_SUBSCRIPTION | &quot;stripe-subscription&quot; |
 | STRIPE_CANCELLATION | &quot;stripe-cancellation&quot; |
+| TRIAL_GRANT | &quot;trial-grant&quot; |
+| TRIAL_END | &quot;trial-end&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

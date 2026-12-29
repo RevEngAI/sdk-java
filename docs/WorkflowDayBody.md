@@ -12,6 +12,7 @@
 |**cryptographyBinary** | **AgentCompletedBody** | CRYPTOGRAPHY_BINARY agent-task stats for the day |  |
 |**date** | **String** | Day this entry covers |  |
 |**executionScan** | **AgentCompletedBody** | EXECUTION agent-task stats for the day |  |
+|**fileio** | **AgentCompletedBody** | FILEIO agent-task stats for the day |  |
 |**filesystemScan** | **AgentCompletedBody** | FILESYSTEM agent-task stats for the day |  |
 |**networkingScan** | **AgentCompletedBody** | NETWORKING agent-task stats for the day |  |
 |**protocols** | **AgentCompletedBody** | PROTOCOLS agent-task stats for the day |  |

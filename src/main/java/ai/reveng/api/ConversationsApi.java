@@ -90,7 +90,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
@@ -155,7 +154,7 @@ public class ConversationsApi {
 
     /**
      * Cancel an active run
-     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
+     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
      * @param id Conversation UUID (required)
      * @return StatusResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -164,7 +163,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
@@ -178,7 +176,7 @@ public class ConversationsApi {
 
     /**
      * Cancel an active run
-     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
+     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
      * @param id Conversation UUID (required)
      * @return ApiResponse&lt;StatusResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -187,7 +185,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
@@ -202,7 +199,7 @@ public class ConversationsApi {
 
     /**
      * Cancel an active run (asynchronously)
-     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
+     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_ACTIVE_RUN&#x60;](/errors/NO_ACTIVE_RUN) — No Active Run
      * @param id Conversation UUID (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -212,7 +209,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
@@ -238,7 +234,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
@@ -309,7 +304,7 @@ public class ConversationsApi {
 
     /**
      * Approve or reject a pending tool confirmation
-     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
      * @param id Conversation UUID (required)
      * @param confirmToolInputBody  (required)
      * @return StatusResponse
@@ -319,7 +314,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
@@ -333,7 +327,7 @@ public class ConversationsApi {
 
     /**
      * Approve or reject a pending tool confirmation
-     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
      * @param id Conversation UUID (required)
      * @param confirmToolInputBody  (required)
      * @return ApiResponse&lt;StatusResponse&gt;
@@ -343,7 +337,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
@@ -358,7 +351,7 @@ public class ConversationsApi {
 
     /**
      * Approve or reject a pending tool confirmation (asynchronously)
-     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;400&#x60; [&#x60;INVALID_CONVERSATION_ID&#x60;](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a &#x60;TOOL_CONFIRMATION_REQUIRED&#x60; event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - &#x60;404&#x60; [&#x60;CONVERSATION_NOT_FOUND&#x60;](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - &#x60;403&#x60; [&#x60;ACCESS_DENIED&#x60;](/errors/ACCESS_DENIED) — Access Denied - &#x60;404&#x60; [&#x60;NO_PENDING_CONFIRMATION&#x60;](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
      * @param id Conversation UUID (required)
      * @param confirmToolInputBody  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -369,7 +362,6 @@ public class ConversationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>

@@ -474,7 +474,7 @@ public class EvidenceBody {
   }
 
   /**
-   * The name a file was added under, which it keeps once analysed, or else the binary&#39;s name for an analysis.
+   * The file&#39;s name when the evidence holds a file, analysed or not: the name it was added under, or the one the owner gave it since. Otherwise the name of the analysis&#39;s binary.
    * @return name
    */
   @javax.annotation.Nonnull

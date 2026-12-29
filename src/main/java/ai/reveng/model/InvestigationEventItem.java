@@ -13,15 +13,27 @@
 package ai.reveng.model;
 
 import java.util.Objects;
-import ai.reveng.model.AgentRunUpdatedData;
 import ai.reveng.model.AgentRunUpdatedEvent;
+import ai.reveng.model.ChatMessageEvent;
+import ai.reveng.model.ChatRunEvent;
+import ai.reveng.model.ChatToolCallEvent;
+import ai.reveng.model.ChatToolConfirmationData;
+import ai.reveng.model.ChatToolConfirmationEvent;
+import ai.reveng.model.ChatToolResultEvent;
 import ai.reveng.model.EventActorBody;
+import ai.reveng.model.EvidenceAddedEvent;
+import ai.reveng.model.EvidenceAnalysisAttachedEvent;
+import ai.reveng.model.EvidenceExtractionChangedEvent;
+import ai.reveng.model.EvidenceRemovedEvent;
+import ai.reveng.model.EvidenceRenamedEvent;
+import ai.reveng.model.FindingAddedEvent;
 import ai.reveng.model.InvestigationCaseTypeChangedEvent;
 import ai.reveng.model.InvestigationCreatedEvent;
 import ai.reveng.model.InvestigationNameChangedEvent;
 import ai.reveng.model.InvestigationScopeChangedEvent;
 import ai.reveng.model.InvestigationSeverityChangedEvent;
 import ai.reveng.model.InvestigationStatusChangedEvent;
+import ai.reveng.model.SandboxRunUpdatedEvent;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -85,6 +97,18 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
             final TypeAdapter<InvestigationCaseTypeChangedEvent> adapterInvestigationCaseTypeChangedEvent = gson.getDelegateAdapter(this, TypeToken.get(InvestigationCaseTypeChangedEvent.class));
             final TypeAdapter<InvestigationNameChangedEvent> adapterInvestigationNameChangedEvent = gson.getDelegateAdapter(this, TypeToken.get(InvestigationNameChangedEvent.class));
             final TypeAdapter<AgentRunUpdatedEvent> adapterAgentRunUpdatedEvent = gson.getDelegateAdapter(this, TypeToken.get(AgentRunUpdatedEvent.class));
+            final TypeAdapter<SandboxRunUpdatedEvent> adapterSandboxRunUpdatedEvent = gson.getDelegateAdapter(this, TypeToken.get(SandboxRunUpdatedEvent.class));
+            final TypeAdapter<FindingAddedEvent> adapterFindingAddedEvent = gson.getDelegateAdapter(this, TypeToken.get(FindingAddedEvent.class));
+            final TypeAdapter<EvidenceAddedEvent> adapterEvidenceAddedEvent = gson.getDelegateAdapter(this, TypeToken.get(EvidenceAddedEvent.class));
+            final TypeAdapter<EvidenceAnalysisAttachedEvent> adapterEvidenceAnalysisAttachedEvent = gson.getDelegateAdapter(this, TypeToken.get(EvidenceAnalysisAttachedEvent.class));
+            final TypeAdapter<EvidenceExtractionChangedEvent> adapterEvidenceExtractionChangedEvent = gson.getDelegateAdapter(this, TypeToken.get(EvidenceExtractionChangedEvent.class));
+            final TypeAdapter<EvidenceRemovedEvent> adapterEvidenceRemovedEvent = gson.getDelegateAdapter(this, TypeToken.get(EvidenceRemovedEvent.class));
+            final TypeAdapter<EvidenceRenamedEvent> adapterEvidenceRenamedEvent = gson.getDelegateAdapter(this, TypeToken.get(EvidenceRenamedEvent.class));
+            final TypeAdapter<ChatRunEvent> adapterChatRunEvent = gson.getDelegateAdapter(this, TypeToken.get(ChatRunEvent.class));
+            final TypeAdapter<ChatMessageEvent> adapterChatMessageEvent = gson.getDelegateAdapter(this, TypeToken.get(ChatMessageEvent.class));
+            final TypeAdapter<ChatToolCallEvent> adapterChatToolCallEvent = gson.getDelegateAdapter(this, TypeToken.get(ChatToolCallEvent.class));
+            final TypeAdapter<ChatToolResultEvent> adapterChatToolResultEvent = gson.getDelegateAdapter(this, TypeToken.get(ChatToolResultEvent.class));
+            final TypeAdapter<ChatToolConfirmationEvent> adapterChatToolConfirmationEvent = gson.getDelegateAdapter(this, TypeToken.get(ChatToolConfirmationEvent.class));
 
             return (TypeAdapter<T>) new TypeAdapter<InvestigationEventItem>() {
                 @Override
@@ -136,7 +160,79 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent");
+                    // check if the actual instance is of the type `SandboxRunUpdatedEvent`
+                    if (value.getActualInstance() instanceof SandboxRunUpdatedEvent) {
+                        JsonElement element = adapterSandboxRunUpdatedEvent.toJsonTree((SandboxRunUpdatedEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FindingAddedEvent`
+                    if (value.getActualInstance() instanceof FindingAddedEvent) {
+                        JsonElement element = adapterFindingAddedEvent.toJsonTree((FindingAddedEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EvidenceAddedEvent`
+                    if (value.getActualInstance() instanceof EvidenceAddedEvent) {
+                        JsonElement element = adapterEvidenceAddedEvent.toJsonTree((EvidenceAddedEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EvidenceAnalysisAttachedEvent`
+                    if (value.getActualInstance() instanceof EvidenceAnalysisAttachedEvent) {
+                        JsonElement element = adapterEvidenceAnalysisAttachedEvent.toJsonTree((EvidenceAnalysisAttachedEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EvidenceExtractionChangedEvent`
+                    if (value.getActualInstance() instanceof EvidenceExtractionChangedEvent) {
+                        JsonElement element = adapterEvidenceExtractionChangedEvent.toJsonTree((EvidenceExtractionChangedEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EvidenceRemovedEvent`
+                    if (value.getActualInstance() instanceof EvidenceRemovedEvent) {
+                        JsonElement element = adapterEvidenceRemovedEvent.toJsonTree((EvidenceRemovedEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EvidenceRenamedEvent`
+                    if (value.getActualInstance() instanceof EvidenceRenamedEvent) {
+                        JsonElement element = adapterEvidenceRenamedEvent.toJsonTree((EvidenceRenamedEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ChatRunEvent`
+                    if (value.getActualInstance() instanceof ChatRunEvent) {
+                        JsonElement element = adapterChatRunEvent.toJsonTree((ChatRunEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ChatMessageEvent`
+                    if (value.getActualInstance() instanceof ChatMessageEvent) {
+                        JsonElement element = adapterChatMessageEvent.toJsonTree((ChatMessageEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ChatToolCallEvent`
+                    if (value.getActualInstance() instanceof ChatToolCallEvent) {
+                        JsonElement element = adapterChatToolCallEvent.toJsonTree((ChatToolCallEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ChatToolResultEvent`
+                    if (value.getActualInstance() instanceof ChatToolResultEvent) {
+                        JsonElement element = adapterChatToolResultEvent.toJsonTree((ChatToolResultEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ChatToolConfirmationEvent`
+                    if (value.getActualInstance() instanceof ChatToolConfirmationEvent) {
+                        JsonElement element = adapterChatToolConfirmationEvent.toJsonTree((ChatToolConfirmationEvent)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent");
                 }
 
                 @Override
@@ -232,6 +328,150 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AgentRunUpdatedEvent failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AgentRunUpdatedEvent'", e);
                     }
+                    // deserialize SandboxRunUpdatedEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SandboxRunUpdatedEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSandboxRunUpdatedEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SandboxRunUpdatedEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SandboxRunUpdatedEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SandboxRunUpdatedEvent'", e);
+                    }
+                    // deserialize FindingAddedEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FindingAddedEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFindingAddedEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FindingAddedEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FindingAddedEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FindingAddedEvent'", e);
+                    }
+                    // deserialize EvidenceAddedEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EvidenceAddedEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEvidenceAddedEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EvidenceAddedEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceAddedEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EvidenceAddedEvent'", e);
+                    }
+                    // deserialize EvidenceAnalysisAttachedEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EvidenceAnalysisAttachedEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEvidenceAnalysisAttachedEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EvidenceAnalysisAttachedEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceAnalysisAttachedEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EvidenceAnalysisAttachedEvent'", e);
+                    }
+                    // deserialize EvidenceExtractionChangedEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EvidenceExtractionChangedEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEvidenceExtractionChangedEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EvidenceExtractionChangedEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceExtractionChangedEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EvidenceExtractionChangedEvent'", e);
+                    }
+                    // deserialize EvidenceRemovedEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EvidenceRemovedEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEvidenceRemovedEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EvidenceRemovedEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceRemovedEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EvidenceRemovedEvent'", e);
+                    }
+                    // deserialize EvidenceRenamedEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EvidenceRenamedEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEvidenceRenamedEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EvidenceRenamedEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceRenamedEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EvidenceRenamedEvent'", e);
+                    }
+                    // deserialize ChatRunEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ChatRunEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterChatRunEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ChatRunEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatRunEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ChatRunEvent'", e);
+                    }
+                    // deserialize ChatMessageEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ChatMessageEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterChatMessageEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ChatMessageEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatMessageEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ChatMessageEvent'", e);
+                    }
+                    // deserialize ChatToolCallEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ChatToolCallEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterChatToolCallEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ChatToolCallEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatToolCallEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ChatToolCallEvent'", e);
+                    }
+                    // deserialize ChatToolResultEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ChatToolResultEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterChatToolResultEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ChatToolResultEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatToolResultEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ChatToolResultEvent'", e);
+                    }
+                    // deserialize ChatToolConfirmationEvent
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ChatToolConfirmationEvent.validateJsonElement(jsonElement);
+                        actualAdapter = adapterChatToolConfirmationEvent;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ChatToolConfirmationEvent'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatToolConfirmationEvent failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ChatToolConfirmationEvent'", e);
+                    }
 
                     if (match == 1) {
                         InvestigationEventItem ret = new InvestigationEventItem();
@@ -265,6 +505,18 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
         schemas.put("InvestigationCaseTypeChangedEvent", InvestigationCaseTypeChangedEvent.class);
         schemas.put("InvestigationNameChangedEvent", InvestigationNameChangedEvent.class);
         schemas.put("AgentRunUpdatedEvent", AgentRunUpdatedEvent.class);
+        schemas.put("SandboxRunUpdatedEvent", SandboxRunUpdatedEvent.class);
+        schemas.put("FindingAddedEvent", FindingAddedEvent.class);
+        schemas.put("EvidenceAddedEvent", EvidenceAddedEvent.class);
+        schemas.put("EvidenceAnalysisAttachedEvent", EvidenceAnalysisAttachedEvent.class);
+        schemas.put("EvidenceExtractionChangedEvent", EvidenceExtractionChangedEvent.class);
+        schemas.put("EvidenceRemovedEvent", EvidenceRemovedEvent.class);
+        schemas.put("EvidenceRenamedEvent", EvidenceRenamedEvent.class);
+        schemas.put("ChatRunEvent", ChatRunEvent.class);
+        schemas.put("ChatMessageEvent", ChatMessageEvent.class);
+        schemas.put("ChatToolCallEvent", ChatToolCallEvent.class);
+        schemas.put("ChatToolResultEvent", ChatToolResultEvent.class);
+        schemas.put("ChatToolConfirmationEvent", ChatToolConfirmationEvent.class);
     }
 
     @Override
@@ -275,7 +527,7 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent
+     * AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -316,14 +568,74 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent");
+        if (instance instanceof SandboxRunUpdatedEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FindingAddedEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EvidenceAddedEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EvidenceAnalysisAttachedEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EvidenceExtractionChangedEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EvidenceRemovedEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EvidenceRenamedEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ChatRunEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ChatMessageEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ChatToolCallEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ChatToolResultEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ChatToolConfirmationEvent) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent
+     * AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent
      *
-     * @return The actual instance (AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent)
+     * @return The actual instance (AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -416,6 +728,150 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `SandboxRunUpdatedEvent`. If the actual instance is not `SandboxRunUpdatedEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SandboxRunUpdatedEvent`
+     * @throws ClassCastException if the instance is not `SandboxRunUpdatedEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public SandboxRunUpdatedEvent getSandboxRunUpdatedEvent() throws ClassCastException {
+        return (SandboxRunUpdatedEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FindingAddedEvent`. If the actual instance is not `FindingAddedEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FindingAddedEvent`
+     * @throws ClassCastException if the instance is not `FindingAddedEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public FindingAddedEvent getFindingAddedEvent() throws ClassCastException {
+        return (FindingAddedEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EvidenceAddedEvent`. If the actual instance is not `EvidenceAddedEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EvidenceAddedEvent`
+     * @throws ClassCastException if the instance is not `EvidenceAddedEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public EvidenceAddedEvent getEvidenceAddedEvent() throws ClassCastException {
+        return (EvidenceAddedEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EvidenceAnalysisAttachedEvent`. If the actual instance is not `EvidenceAnalysisAttachedEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EvidenceAnalysisAttachedEvent`
+     * @throws ClassCastException if the instance is not `EvidenceAnalysisAttachedEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public EvidenceAnalysisAttachedEvent getEvidenceAnalysisAttachedEvent() throws ClassCastException {
+        return (EvidenceAnalysisAttachedEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EvidenceExtractionChangedEvent`. If the actual instance is not `EvidenceExtractionChangedEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EvidenceExtractionChangedEvent`
+     * @throws ClassCastException if the instance is not `EvidenceExtractionChangedEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public EvidenceExtractionChangedEvent getEvidenceExtractionChangedEvent() throws ClassCastException {
+        return (EvidenceExtractionChangedEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EvidenceRemovedEvent`. If the actual instance is not `EvidenceRemovedEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EvidenceRemovedEvent`
+     * @throws ClassCastException if the instance is not `EvidenceRemovedEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public EvidenceRemovedEvent getEvidenceRemovedEvent() throws ClassCastException {
+        return (EvidenceRemovedEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EvidenceRenamedEvent`. If the actual instance is not `EvidenceRenamedEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EvidenceRenamedEvent`
+     * @throws ClassCastException if the instance is not `EvidenceRenamedEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public EvidenceRenamedEvent getEvidenceRenamedEvent() throws ClassCastException {
+        return (EvidenceRenamedEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ChatRunEvent`. If the actual instance is not `ChatRunEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ChatRunEvent`
+     * @throws ClassCastException if the instance is not `ChatRunEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public ChatRunEvent getChatRunEvent() throws ClassCastException {
+        return (ChatRunEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ChatMessageEvent`. If the actual instance is not `ChatMessageEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ChatMessageEvent`
+     * @throws ClassCastException if the instance is not `ChatMessageEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public ChatMessageEvent getChatMessageEvent() throws ClassCastException {
+        return (ChatMessageEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ChatToolCallEvent`. If the actual instance is not `ChatToolCallEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ChatToolCallEvent`
+     * @throws ClassCastException if the instance is not `ChatToolCallEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public ChatToolCallEvent getChatToolCallEvent() throws ClassCastException {
+        return (ChatToolCallEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ChatToolResultEvent`. If the actual instance is not `ChatToolResultEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ChatToolResultEvent`
+     * @throws ClassCastException if the instance is not `ChatToolResultEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public ChatToolResultEvent getChatToolResultEvent() throws ClassCastException {
+        return (ChatToolResultEvent)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ChatToolConfirmationEvent`. If the actual instance is not `ChatToolConfirmationEvent`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ChatToolConfirmationEvent`
+     * @throws ClassCastException if the instance is not `ChatToolConfirmationEvent`
+     */
+    @SuppressWarnings("unchecked")
+    public ChatToolConfirmationEvent getChatToolConfirmationEvent() throws ClassCastException {
+        return (ChatToolConfirmationEvent)super.getActualInstance();
+    }
+
+    /**
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
@@ -481,8 +937,104 @@ public class InvestigationEventItem extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AgentRunUpdatedEvent failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with SandboxRunUpdatedEvent
+        try {
+            SandboxRunUpdatedEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SandboxRunUpdatedEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FindingAddedEvent
+        try {
+            FindingAddedEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FindingAddedEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EvidenceAddedEvent
+        try {
+            EvidenceAddedEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceAddedEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EvidenceAnalysisAttachedEvent
+        try {
+            EvidenceAnalysisAttachedEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceAnalysisAttachedEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EvidenceExtractionChangedEvent
+        try {
+            EvidenceExtractionChangedEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceExtractionChangedEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EvidenceRemovedEvent
+        try {
+            EvidenceRemovedEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceRemovedEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EvidenceRenamedEvent
+        try {
+            EvidenceRenamedEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EvidenceRenamedEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ChatRunEvent
+        try {
+            ChatRunEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatRunEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ChatMessageEvent
+        try {
+            ChatMessageEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatMessageEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ChatToolCallEvent
+        try {
+            ChatToolCallEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatToolCallEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ChatToolResultEvent
+        try {
+            ChatToolResultEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatToolResultEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ChatToolConfirmationEvent
+        try {
+            ChatToolConfirmationEvent.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ChatToolConfirmationEvent failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

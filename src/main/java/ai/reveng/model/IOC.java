@@ -145,7 +145,7 @@ public class IOC {
   }
 
   /**
-   * Where in the binary it was found, usually a hex address. Null when the agent did not report one.
+   * Where in the binary it was found, usually a hex address. Null when none was recorded.
    * @return source
    */
   @javax.annotation.Nullable
